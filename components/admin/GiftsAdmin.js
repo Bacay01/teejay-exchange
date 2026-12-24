@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Eye, EyeOff, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Eye, EyeOff, Link2, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import GiftEditor from "./GiftEditor";
+import ImportFromLink from "./ImportFromLink";
 import GiftImage from "../shop/GiftImage";
 import { PageHead, naira } from "./ui";
 import { CATEGORIES, labelOf, priceNow } from "@/lib/catalog";
@@ -16,7 +17,18 @@ const TABS = [
 
 export default function GiftsAdmin() {
   const gifts = useGifts();
-  const [editing, setEditing] = useState(null); // null | "new" | gift
+  const [editing, setEditing] = useState(null); // null | "new" | gift | { prefill }
+  const [importing, setImporting] = useState(null); // null | "" | shared link
+
+  // Shared from another app (Android share sheet) lands here as ?import=<link>
+  useEffect(() => {
+    const shared = new URLSearchParams(window.location.search).get("import");
+    if (shared) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- read the shared link once on arrival
+      setImporting(shared.slice(0, 1000));
+      window.history.replaceState(null, "", "/admin/gifts");
+    }
+  }, []);
   const [tab, setTab] = useState("all");
   const [q, setQ] = useState("");
   const [confirm, setConfirm] = useState(null);
@@ -27,10 +39,31 @@ export default function GiftsAdmin() {
     return gifts.filter(t.match).filter((g) => !n || g.name.toLowerCase().includes(n));
   }, [gifts, tab, q]);
 
-  if (editing) {
+  if (importing !== null) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
-        <GiftEditor gift={editing === "new" ? null : editing} onDone={() => setEditing(null)} />
+        <ImportFromLink
+          initial={importing}
+          onBack={() => setImporting(null)}
+          onReady={(prefill) => {
+            setImporting(null);
+            setEditing({ prefill });
+          }}
+        />
+      </div>
+    );
+  }
+
+  if (editing) {
+    const isPrefill = editing !== "new" && editing.prefill;
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+        <GiftEditor
+          key={isPrefill ? "prefill" : editing === "new" ? "new" : editing.id}
+          gift={editing === "new" || isPrefill ? null : editing}
+          prefill={isPrefill ? editing.prefill : undefined}
+          onDone={() => setEditing(null)}
+        />
       </div>
     );
   }
@@ -38,9 +71,14 @@ export default function GiftsAdmin() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
       <PageHead eyebrow="Gifts" title="Gift catalogue">
-        <button type="button" onClick={() => setEditing("new")} className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-700">
-          <Plus className="size-4" aria-hidden /> Add a gift
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => setImporting("")} className="inline-flex h-11 items-center gap-2 rounded-full bg-gift px-5 text-sm font-semibold text-white hover:bg-gift-700">
+            <Link2 className="size-4" aria-hidden /> Add from link
+          </button>
+          <button type="button" onClick={() => setEditing("new")} className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-700">
+            <Plus className="size-4" aria-hidden /> Add a gift
+          </button>
+        </div>
       </PageHead>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">

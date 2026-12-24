@@ -13,7 +13,7 @@ import { compressImage } from "@/lib/compress-image";
 import { newGiftId, saveGift } from "@/lib/gifts-store";
 import { checkGift } from "@/app/admin/(panel)/gifts/actions";
 
-const BLANK = { name: "", price: "", salePrice: "", category: "", occasions: [], recipients: [], description: "", inStock: true, visible: true, store: "", photos: [] };
+const BLANK = { name: "", price: "", salePrice: "", category: "", occasions: [], recipients: [], description: "", inStock: true, visible: true, store: "", sourceUrl: "", photos: [] };
 
 function Toggle({ checked, onChange, label, hint }) {
   return (
@@ -48,8 +48,13 @@ function Multi({ legend, options, value, onChange, error, name }) {
   );
 }
 
-export default function GiftEditor({ gift, onDone }) {
-  const [form, setForm] = useState(gift ? { ...BLANK, ...gift, price: String(gift.price ?? ""), salePrice: gift.salePrice ? String(gift.salePrice) : "" } : BLANK);
+export default function GiftEditor({ gift, prefill, onDone }) {
+  const [form, setForm] = useState(
+    gift
+      ? { ...BLANK, ...gift, price: String(gift.price ?? ""), salePrice: gift.salePrice ? String(gift.salePrice) : "" }
+      : { ...BLANK, ...(prefill?.fields || {}) }
+  );
+  const ref = prefill?.reference;
   const [errors, setErrors] = useState({});
   const [busyPhoto, setBusyPhoto] = useState(false);
   const [pending, start] = useTransition();
@@ -102,6 +107,24 @@ export default function GiftEditor({ gift, onDone }) {
         <ArrowLeft className="size-4" aria-hidden /> All gifts
       </button>
       <h1 className="font-display text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)] font-bold tracking-[-0.02em] text-ink">{gift ? "Edit gift" : "Add a gift"}</h1>
+
+      {prefill?.note && <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-800">{prefill.note}</p>}
+
+      {ref && (ref.image || ref.price) && (
+        <section className="flex gap-4 rounded-[1.5rem] border border-dashed border-brand/30 bg-brand-50/50 p-4">
+          {ref.image && (
+            <div className="size-24 shrink-0 overflow-hidden rounded-xl bg-paper">
+              {/* eslint-disable-next-line @next/next/no-img-element -- the shop's photo, shown to the admin only as a reference */}
+              <img src={ref.image} alt="" referrerPolicy="no-referrer" className="size-full object-contain" />
+            </div>
+          )}
+          <div className="min-w-0 text-sm leading-relaxed">
+            <p className="font-semibold text-ink">From {ref.store}: for your reference only</p>
+            {ref.price && <p className="text-body">Store price: <strong className="font-semibold text-ink">{ref.currency} {ref.price.toLocaleString("en-GB", { maximumFractionDigits: 2 })}</strong>. Set your own price in naira below.</p>}
+            <p className="mt-1 text-muted">This photo isn&apos;t added to your shop. It belongs to the store, so upload your own photo of the gift.</p>
+          </div>
+        </section>
+      )}
 
       <section className="rounded-[1.5rem] border border-line bg-paper p-5 xs:p-6">
         <p className="text-[15px] font-semibold text-ink">Photos</p>
@@ -158,6 +181,9 @@ export default function GiftEditor({ gift, onDone }) {
             </select>
           </Field>
         </div>
+        <Field id="sourceUrl" label="Link to buy it" optional hint="Only you see this." error={errors.sourceUrl}>
+          <input {...inputProps("sourceUrl", errors.sourceUrl, true)} type="url" inputMode="url" maxLength={1000} value={form.sourceUrl} onChange={(e) => set("sourceUrl", e.target.value.trim())} placeholder="https://www.amazon.co.uk/…" />
+        </Field>
         <Field id="description" label="Description" optional error={errors.description}>
           <textarea {...textareaProps("description", errors.description)} maxLength={600} value={form.description} onChange={(e) => set("description", e.target.value)} placeholder="Size, colour, what's in the box…" />
         </Field>
