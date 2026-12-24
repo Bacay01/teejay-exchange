@@ -52,10 +52,14 @@ export function SettingsAdmin() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
       <PageHead eyebrow="Settings" title="Settings" />
-      <Link href="/admin/gifts" className="mt-8 flex items-center justify-between rounded-[1.5rem] border border-line bg-paper px-5 py-4 font-semibold text-ink hover:border-brand hover:text-brand lg:hidden">
-        Gift catalogue
-        <ChevronRight className="size-5" aria-hidden />
-      </Link>
+      <div className="mt-8 space-y-2 lg:hidden">
+        {[["/admin/gifts", "Gift catalogue"], ["/admin/customers", "Customers"]].map(([href, label]) => (
+          <Link key={href} href={href} className="flex items-center justify-between rounded-[1.5rem] border border-line bg-paper px-5 py-4 font-semibold text-ink hover:border-brand hover:text-brand">
+            {label}
+            <ChevronRight className="size-5" aria-hidden />
+          </Link>
+        ))}
+      </div>
       <dl className="mt-4 lg:mt-8 divide-y divide-line rounded-[1.5rem] border border-line bg-paper px-5">
         {[
           ["Business name", SITE.name],

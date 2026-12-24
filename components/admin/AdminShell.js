@@ -3,16 +3,18 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { Inbox, LayoutDashboard, LogOut, Menu, Package, Settings, Tags, Users } from "lucide-react";
+import { Headset, Inbox, LayoutDashboard, LogOut, Menu, Package, Settings, Tags, Users } from "lucide-react";
 import TJMark from "../brand/TJMark";
 import { adminSignOut, useAdmin } from "@/lib/admin-session";
 import { useHydrated } from "@/lib/session";
 import { useRequests } from "@/lib/local-requests";
+import { unreadFor, useChats } from "@/lib/support-store";
 
 export const ADMIN_NAV = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/requests", label: "Requests", icon: Inbox, badge: "new" },
   { href: "/admin/orders", label: "Orders", icon: Package },
+  { href: "/admin/support", label: "Support", icon: Headset, badge: "chats" },
   { href: "/admin/gifts", label: "Gifts", icon: Tags },
   { href: "/admin/customers", label: "Customers", icon: Users },
   { href: "/admin/settings", label: "Settings", icon: Settings },
@@ -23,8 +25,8 @@ const MOBILE_NAV = [
   { ...ADMIN_NAV[0], label: "Home" },
   ADMIN_NAV[1],
   ADMIN_NAV[2],
-  ADMIN_NAV[4],
-  { href: "/admin/settings", label: "More", icon: Menu, also: ["/admin/gifts"] },
+  ADMIN_NAV[3],
+  { href: "/admin/settings", label: "More", icon: Menu, also: ["/admin/gifts", "/admin/customers"] },
 ];
 
 const isActive = (path, href) => (href === "/admin" ? path === "/admin" : path.startsWith(href));
@@ -36,6 +38,8 @@ export default function AdminShell({ children }) {
   const admin = useAdmin();
   const requests = useRequests();
   const newCount = requests.filter((r) => r.status === "received").length;
+  const chatCount = useChats().reduce((s, c) => s + unreadFor(c, "agent"), 0);
+  const badgeFor = (b) => (b === "new" ? newCount : b === "chats" ? chatCount : 0);
 
   useEffect(() => {
     if (hydrated && !admin) router.replace("/admin/login");
@@ -74,9 +78,9 @@ export default function AdminShell({ children }) {
                 <span className="text-[15px] font-medium whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover/rail:opacity-100 group-focus-within/rail:opacity-100">
                   {label}
                 </span>
-                {badge && newCount > 0 && (
+                {badge && badgeFor(badge) > 0 && (
                   <span className={`absolute top-2 left-8 grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px] font-bold ${on ? "bg-white text-brand" : "bg-gift text-white"}`}>
-                    {newCount}
+                    {badgeFor(badge)}
                   </span>
                 )}
               </Link>
@@ -111,8 +115,8 @@ export default function AdminShell({ children }) {
             <Link key={href} href={href} aria-current={on ? "page" : undefined} className={`relative flex h-16 min-w-0 flex-col items-center justify-center gap-1 text-[11px] font-semibold ${on ? "text-brand" : "text-muted"}`}>
               <Icon className="size-5" aria-hidden />
               {label}
-              {badge && newCount > 0 && (
-                <span className="absolute top-2 left-[calc(50%+4px)] grid h-4.5 min-w-4.5 place-items-center rounded-full bg-gift px-1 text-[10px] font-bold text-white">{newCount}</span>
+              {badge && badgeFor(badge) > 0 && (
+                <span className="absolute top-2 left-[calc(50%+4px)] grid h-4.5 min-w-4.5 place-items-center rounded-full bg-gift px-1 text-[10px] font-bold text-white">{badgeFor(badge)}</span>
               )}
             </Link>
           );

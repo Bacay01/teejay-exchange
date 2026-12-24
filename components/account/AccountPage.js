@@ -42,6 +42,15 @@ function SignedIn({ user }) {
           </h1>
           <p className="mt-2 text-body">{user.phone}</p>
         </div>
+        <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event("tj-open-help"))}
+          className="inline-flex h-11 items-center gap-2 rounded-full bg-brand-50 px-4 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
+        >
+          <MessageCircle className="size-4" aria-hidden />
+          Help
+        </button>
         <button
           type="button"
           onClick={signOut}
@@ -50,6 +59,7 @@ function SignedIn({ user }) {
           <LogOut className="size-4" aria-hidden />
           Sign out
         </button>
+        </div>
       </div>
 
       {giftReady && (

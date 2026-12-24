@@ -220,3 +220,10 @@ html.tj-splash:not(.tj-done) [data-hmark] { opacity: 0; animation: tj-show 0.01s
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .gift-in { animation: tj-rise 0.55s var(--ease-out-soft) calc(var(--i, 0) * 60ms) both; }
 @media (prefers-reduced-motion: reduce) { .gift-in { animation: none; } }
+
+/* ---------- support chat ---------- */
+@keyframes tj-dot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
+.chat-typing > span { animation: tj-dot 1.2s ease-in-out infinite; }
+.chat-typing > span:nth-child(2) { animation-delay: 0.15s; }
+.chat-typing > span:nth-child(3) { animation-delay: 0.3s; }
+@media (prefers-reduced-motion: reduce) { .chat-typing > span { animation: none; } }
