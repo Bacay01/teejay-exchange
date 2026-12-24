@@ -1,4 +1,4 @@
-import { GiftsAdmin } from "@/components/admin/SimplePages";
+import GiftsAdmin from "@/components/admin/GiftsAdmin";
 
 export const metadata = { title: "Gifts · Admin" };
 

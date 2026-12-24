@@ -8,7 +8,7 @@ import TJMark from "../brand/TJMark";
 import { WELCOME_GIFT } from "../WelcomeGift";
 import { signOut, useHydrated, useUser } from "@/lib/session";
 import { setStatus, updateRequest, useRequests } from "@/lib/local-requests";
-import { pickOption } from "@/app/account/actions";
+import { pickOption } from "@/app/(site)/account/actions";
 import { naira } from "../admin/ui";
 import { TRACK_STEPS } from "@/lib/track";
 import { waLink } from "@/lib/site";

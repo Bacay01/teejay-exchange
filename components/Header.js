@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, MessageCircle } from "lucide-react";
+import { Menu, MessageCircle, ShoppingBag } from "lucide-react";
 import Logo from "./brand/Logo";
 import MenuDrawer from "./MenuDrawer";
 import { useHydrated, useUser } from "@/lib/session";
+import { useCart } from "@/lib/cart";
 import { NAV, waLink } from "@/lib/site";
 
 export default function Header() {
@@ -13,6 +14,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const user = useUser();
   const hydrated = useHydrated();
+  const cartCount = useCart().reduce((s, x) => s + x.qty, 0);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -53,6 +55,12 @@ export default function Header() {
               <MessageCircle className="size-[18px]" aria-hidden />
               Chat with us
             </a>
+            <Link href="/cart" aria-label={`Cart${cartCount ? `, ${cartCount} item${cartCount > 1 ? "s" : ""}` : ""}`} className="relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-brand-50">
+              <ShoppingBag className="size-[22px]" aria-hidden />
+              {hydrated && cartCount > 0 && (
+                <span className="absolute top-1 right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-gift px-1 text-[11px] font-bold text-white">{cartCount}</span>
+              )}
+            </Link>
             {hydrated &&
               (user ? (
                 <Link

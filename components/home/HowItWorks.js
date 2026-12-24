@@ -19,13 +19,13 @@ const STEPS = [
   },
 ];
 
-export default function HowItWorks() {
+export default function HowItWorks({ eyebrow = true }) {
   const last = STEPS.length - 1;
   return (
     <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-20 bg-brand-50/50 py-20 sm:py-24 lg:py-28">
       <div className="wrap">
         <div className="max-w-2xl">
-          <p className="text-[13px] font-semibold tracking-wider text-gift uppercase">How it works</p>
+          {eyebrow && <p className="text-[13px] font-semibold tracking-wider text-gift uppercase">How it works</p>}
           <h2
             id="how-title"
             className="mt-3 font-display text-[clamp(1.75rem,1.2rem+2.4vw,2.75rem)] leading-tight font-bold tracking-[-0.02em] text-balance text-ink"

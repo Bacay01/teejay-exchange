@@ -23,7 +23,7 @@ export default function OrdersPage() {
         {COLS.map((col) => {
           const items = all.filter((r) => r.status === col);
           return (
-            <section key={col} aria-label={label(col)} className="rounded-[1.5rem] bg-paper p-3 ring-1 ring-line">
+            <section key={col} aria-label={label(col)} className="min-w-0 rounded-[1.5rem] bg-paper p-3 ring-1 ring-line">
               <div className="flex items-center justify-between px-2 py-2">
                 <h2 className="font-display text-[15px] font-bold text-ink">{label(col)}</h2>
                 <span className="grid h-6 min-w-6 place-items-center rounded-full bg-brand-50 px-2 text-xs font-bold text-brand">{items.length}</span>

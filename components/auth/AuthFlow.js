@@ -8,7 +8,7 @@ import { Field, inputProps } from "../find/Field";
 import CodeInput from "./CodeInput";
 import TJMark from "../brand/TJMark";
 import WelcomeGift, { WELCOME_GIFT } from "../WelcomeGift";
-import { startLogin, startSignup, verifyCode } from "@/app/signup/actions";
+import { startLogin, startSignup, verifyCode } from "@/app/(site)/signup/actions";
 import { getAccount, saveAccount, signIn } from "@/lib/session";
 import { loginSchema, signupSchema } from "@/lib/auth-schemas";
 import { fieldErrors } from "@/lib/schemas";

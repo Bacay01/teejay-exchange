@@ -139,6 +139,8 @@ export default function MenuDrawer({ open, onClose }) {
                 </div>
               </div>
 
+              <Link href="/gifts" onClick={onClose} className={LINK}>Shop all gifts</Link>
+              <Link href="/saved" onClick={onClose} className={LINK}>Saved gifts</Link>
               <Link href="/find" onClick={onClose} className={LINK}>
                 Find me a gift
                 <span className="ml-2 size-2 rounded-full bg-gift" aria-hidden />

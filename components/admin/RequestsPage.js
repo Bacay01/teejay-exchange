@@ -44,7 +44,7 @@ export default function RequestsPage() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start">
         {/* list */}
-        <section className={`rounded-[1.5rem] border border-line bg-paper ${current ? "hidden lg:block" : ""}`}>
+        <section className={`min-w-0 rounded-[1.5rem] border border-line bg-paper ${current ? "hidden lg:block" : ""}`}>
           <div className="space-y-3 border-b border-line p-3">
             <div role="tablist" aria-label="Filter requests" className="grid grid-cols-3 gap-1 rounded-full bg-brand-50 p-1">
               {TABS.map((t) => {
@@ -91,7 +91,7 @@ export default function RequestsPage() {
         </section>
 
         {/* detail */}
-        <section className={current ? "" : "hidden lg:block"}>
+        <section className={`min-w-0 ${current ? "" : "hidden lg:block"}`}>
           {!current ? (
             <div className="grid min-h-80 place-items-center rounded-[1.5rem] border border-dashed border-line p-8 text-center text-body">
               Choose a request to see the details and send gift options.
@@ -110,7 +110,7 @@ function Row({ label, value }) {
   return (
     <div className="flex justify-between gap-4 py-2 text-sm">
       <dt className="text-muted">{label}</dt>
-      <dd className="text-right font-semibold text-ink">{value}</dd>
+      <dd className="min-w-0 text-right font-semibold break-words text-ink">{value}</dd>
     </div>
   );
 }
@@ -130,7 +130,7 @@ function Detail({ r, onBack }) {
         <StatusPill status={r.status} />
       </div>
 
-      <div className="grid gap-6 p-5 md:grid-cols-2">
+      <div className="grid gap-6 p-5 md:grid-cols-2 [&>*]:min-w-0">
         <div>
           <p className="text-sm font-semibold text-ink">Customer</p>
           <dl className="mt-2 divide-y divide-line">
@@ -154,6 +154,25 @@ function Detail({ r, onBack }) {
             <Row label="Pictures" value={r.photos ? `${r.photos} (uploads come with the backend)` : ""} />
           </dl>
         </div>
+        {r.items && (
+          <div className="md:col-span-2">
+            <p className="text-sm font-semibold text-ink">Order from the shop</p>
+            <ul className="mt-2 divide-y divide-line rounded-2xl border border-line">
+              {r.items.map((it) => (
+                <li key={it.id} className="flex justify-between gap-4 px-4 py-2.5 text-sm">
+                  <span className="text-ink">{it.qty} × {it.name}</span>
+                  <span className="font-semibold text-ink tabular-nums">{naira(it.price * it.qty)}</span>
+                </li>
+              ))}
+            </ul>
+            <dl className="mt-3 divide-y divide-line">
+              <Row label="Address" value={r.address} />
+              <Row label="Their phone" value={r.recipientPhone} />
+              <Row label="Card message" value={r.cardMessage} />
+              <Row label="Welcome gift" value={r.welcomeGift ? "Add gift wrap and card" : ""} />
+            </dl>
+          </div>
+        )}
         {r.likes && (
           <div className="md:col-span-2">
             <p className="text-sm font-semibold text-ink">What they like</p>
@@ -175,7 +194,7 @@ function Detail({ r, onBack }) {
             <p className="mt-1 mb-4 text-sm text-body">
               {chosen ? "They chose this one. Move it along in Orders." : "Waiting for the customer to pick one."}
             </p>
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="grid gap-3 sm:grid-cols-2 [&>*]:min-w-0">
               {(r.options || []).map((o) => (
                 <li key={o.id} className={`flex gap-3 rounded-2xl border p-3 ${o.id === r.chosen ? "border-brand bg-brand-50" : "border-line"}`}>
                   <div className="size-14 shrink-0 overflow-hidden rounded-xl bg-brand-50">

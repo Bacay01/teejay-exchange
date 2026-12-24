@@ -67,7 +67,9 @@ export default function Footer() {
       <div className="border-t border-line">
         <div className="wrap flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© TeeJay Exchange</p>
-          <p>Gifts delivered worldwide</p>
+          <p>
+            Gifts delivered worldwide · <Link href="/credits" className="hover:text-brand">Photo credits</Link>
+          </p>
         </div>
       </div>
     </footer>

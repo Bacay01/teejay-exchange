@@ -198,3 +198,25 @@ html.tj-splash:not(.tj-done) [data-hmark] { opacity: 0; animation: tj-show 0.01s
 }
 .acc-in { animation: tj-rise 0.5s var(--ease-out-soft) calc(var(--i, 0) * 80ms) both; }
 @media (prefers-reduced-motion: reduce) { .skel, .acc-in { animation: none; } }
+
+/* ---------- admin dashboard ---------- */
+@keyframes tj-blur-in { from { opacity: 0; filter: blur(6px); transform: translateY(6px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes tj-draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes tj-grow-x { from { transform: scaleX(0); } }
+.dash-in { animation: tj-blur-in 0.5s var(--ease-out-soft) calc(var(--i, 0) * 70ms) both; }
+.trend-line { stroke-dasharray: 1; animation: tj-draw-line 1.1s var(--ease-in-out-soft) both; }
+.share-seg { transform-origin: left; animation: tj-grow-x 0.6s var(--ease-out-soft) calc(var(--i, 0) * 80ms) both; }
+@media (prefers-reduced-motion: reduce) { .dash-in, .trend-line, .share-seg { animation: none; } }
+
+/* ---------- pull to refresh ---------- */
+@keyframes tj-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.9); } }
+@keyframes tj-drop { from { opacity: 0; transform: translateY(-10px) scale(0.96); } }
+.ptr-spin { animation: tj-breathe 0.8s ease-in-out infinite; }
+.ptr-pop { animation: tj-drop 0.35s var(--ease-out-soft) both; }
+@media (prefers-reduced-motion: reduce) { .ptr-spin, .ptr-pop { animation: none; } }
+
+/* ---------- shop ---------- */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.gift-in { animation: tj-rise 0.55s var(--ease-out-soft) calc(var(--i, 0) * 60ms) both; }
+@media (prefers-reduced-motion: reduce) { .gift-in { animation: none; } }

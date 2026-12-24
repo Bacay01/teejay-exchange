@@ -1,8 +1,8 @@
 import { Inter, Montserrat } from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import Splash from "@/components/Splash";
-import SiteOnly from "@/components/SiteOnly";
+import RegisterSW from "@/components/pwa/RegisterSW";
+import PullToRefresh from "@/components/pwa/PullToRefresh";
+import SeedCatalog from "@/components/shop/SeedCatalog";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -21,6 +21,8 @@ export const metadata = {
   description:
     "Send a gift to anyone, anywhere in the world. Tell us who it's for and your budget, see real photos, and we deliver it to their door.",
   applicationName: "TeeJay Exchange",
+  appleWebApp: { capable: true, title: "TeeJay", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport = {
@@ -41,14 +43,10 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
       </head>
       <body className="min-h-dvh">
+        <RegisterSW />
+        <SeedCatalog />
         <Splash />
-        <SiteOnly>
-          <Header />
-        </SiteOnly>
-        <main>{children}</main>
-        <SiteOnly>
-          <Footer />
-        </SiteOnly>
+        <PullToRefresh>{children}</PullToRefresh>
       </body>
     </html>
   );

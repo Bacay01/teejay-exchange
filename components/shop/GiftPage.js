@@ -1,0 +1,159 @@
+"use client";
+
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useRef, useState } from "react";
+import { ArrowLeft, Check, Heart, Minus, Plus, ShoppingBag } from "lucide-react";
+import GiftImage from "./GiftImage";
+import GiftCard from "./GiftCard";
+import { naira } from "../admin/ui";
+import { CATEGORIES, labelOf, priceNow } from "@/lib/catalog";
+import { OCCASIONS, RECIPIENTS } from "@/lib/site";
+import { useGifts } from "@/lib/gifts-store";
+import { addToCart, toggleSaved, useSaved } from "@/lib/cart";
+import { useHydrated } from "@/lib/session";
+
+export default function GiftPage() {
+  const { id } = useParams();
+  const hydrated = useHydrated();
+  const all = useGifts();
+  const saved = useSaved();
+  const g = all.find((x) => x.id === id && x.visible);
+  const [qty, setQty] = useState(1);
+  const [slide, setSlide] = useState(0);
+  const [added, setAdded] = useState(false);
+  const track = useRef(null);
+
+  if (!hydrated) return <GiftSkeleton />;
+  if (!g) {
+    return (
+      <div className="wrap py-24 text-center">
+        <h1 className="font-display text-2xl font-bold text-ink">This gift isn&apos;t available</h1>
+        <p className="mt-3 text-body">It may have sold out or been removed.</p>
+        <Link href="/gifts" className="mt-8 inline-flex h-12 items-center rounded-full bg-brand px-6 font-semibold text-white">Browse gifts</Link>
+      </div>
+    );
+  }
+
+  const photos = g.photos?.length ? g.photos : [null];
+  const sale = g.salePrice && g.salePrice < g.price;
+  const isSaved = saved.includes(g.id);
+  const related = all
+    .filter((x) => x.visible && x.id !== g.id && (x.category === g.category || x.occasions?.some((o) => g.occasions?.includes(o))))
+    .slice(0, 4);
+
+  const goTo = (i) => {
+    setSlide(i);
+    const el = track.current;
+    el?.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+  };
+
+  const add = () => {
+    addToCart(g.id, qty);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1800);
+  };
+
+  return (
+    <div className="wrap pt-6 pb-20 sm:pt-10 lg:pb-28">
+      <Link href="/gifts" className="inline-flex items-center gap-2 text-sm font-semibold text-body hover:text-brand">
+        <ArrowLeft className="size-4" aria-hidden /> All gifts
+      </Link>
+
+      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
+        {/* gallery: swipe on phones, thumbnails on bigger screens */}
+        <div className="min-w-0">
+          <div
+            ref={track}
+            onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+            className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-[1.5rem]"
+            data-no-ptr
+            aria-label="Gift photos"
+          >
+            {photos.map((src, i) => (
+              <div key={i} className="w-full shrink-0 snap-center">
+                <GiftImage src={src} alt={`${g.name}, photo ${i + 1}`} className="aspect-[4/5]" sizes="(min-width: 1024px) 55vw, 100vw" priority={i === 0} />
+              </div>
+            ))}
+          </div>
+          {photos.length > 1 && (
+            <div className="mt-3 flex items-center justify-center gap-2 sm:justify-start">
+              {photos.map((src, i) => (
+                <button key={i} type="button" onClick={() => goTo(i)} aria-label={`Show photo ${i + 1}`} aria-current={slide === i} className={`overflow-hidden rounded-xl transition-all ${slide === i ? "ring-2 ring-brand" : "opacity-60 hover:opacity-100"}`}>
+                  <GiftImage src={src} alt="" sizes="64px" className="hidden size-16 sm:block" />
+                  <span className={`block h-2 rounded-full sm:hidden ${slide === i ? "w-6 bg-brand" : "w-2 bg-line"}`} />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="min-w-0 lg:pt-4">
+          <p className="text-sm font-medium text-muted">{labelOf(CATEGORIES, g.category)}</p>
+          <h1 className="mt-1 font-display text-[clamp(1.7rem,1.2rem+2vw,2.6rem)] leading-tight font-bold tracking-[-0.02em] text-ink">{g.name}</h1>
+          <p className="mt-4 flex flex-wrap items-baseline gap-x-3">
+            <span className={`font-display text-3xl font-bold ${sale ? "text-gift" : "text-ink"}`}>{naira(priceNow(g))}</span>
+            {sale && <span className="text-lg text-muted line-through">{naira(g.price)}</span>}
+          </p>
+          <p className={`mt-2 inline-flex items-center gap-1.5 text-sm font-semibold ${g.inStock ? "text-emerald-700" : "text-gift"}`}>
+            {g.inStock ? <><Check className="size-4" aria-hidden /> In stock</> : "Out of stock"}
+          </p>
+
+          {g.description && <p className="mt-6 max-w-prose leading-relaxed whitespace-pre-line text-body">{g.description}</p>}
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {[...(g.occasions || []).map((s) => labelOf(OCCASIONS, s)), ...(g.recipients || []).map((s) => labelOf(RECIPIENTS, s))].map((t) => (
+              <span key={t} className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand">{t}</span>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="inline-flex h-13 items-center rounded-full border border-line" role="group" aria-label="Quantity">
+              <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="One less" className="grid size-13 place-items-center rounded-full text-ink hover:text-brand disabled:opacity-30" disabled={qty <= 1}><Minus className="size-4" aria-hidden /></button>
+              <span className="w-8 text-center font-semibold text-ink tabular-nums" aria-live="polite">{qty}</span>
+              <button type="button" onClick={() => setQty((q) => Math.min(10, q + 1))} aria-label="One more" className="grid size-13 place-items-center rounded-full text-ink hover:text-brand disabled:opacity-30" disabled={qty >= 10}><Plus className="size-4" aria-hidden /></button>
+            </div>
+            <button type="button" onClick={add} disabled={!g.inStock} className="order-last inline-flex h-13 min-w-[10rem] flex-1 basis-full items-center justify-center gap-2 rounded-full bg-gift px-5 font-semibold whitespace-nowrap min-[400px]:order-none min-[400px]:basis-0 text-white shadow-lg shadow-gift/25 transition-colors hover:bg-gift-700 disabled:bg-line disabled:text-muted disabled:shadow-none">
+              {added ? <Check className="size-5" aria-hidden /> : <ShoppingBag className="size-5" aria-hidden />}
+              {added ? "Added to cart" : g.inStock ? "Add to cart" : "Out of stock"}
+            </button>
+            <button type="button" onClick={() => toggleSaved(g.id)} aria-pressed={isSaved} aria-label={isSaved ? "Remove from saved" : "Save this gift"} className="grid size-13 shrink-0 place-items-center rounded-full border border-line hover:border-gift">
+              <Heart className={`size-5 ${isSaved ? "fill-gift text-gift" : "text-ink"}`} aria-hidden />
+            </button>
+          </div>
+          {added && (
+            <Link href="/cart" className="mt-3 inline-block text-sm font-semibold text-brand hover:underline">View cart</Link>
+          )}
+
+          <div className="mt-8 rounded-2xl bg-brand-50/60 p-4 text-sm leading-relaxed text-body">
+            Not quite right?{" "}
+            <Link href="/find" className="font-semibold text-brand hover:underline">Tell us who it&apos;s for</Link> and we&apos;ll send you real photos of other ideas.
+          </div>
+        </div>
+      </div>
+
+      {related.length > 0 && (
+        <section className="mt-20" aria-labelledby="related">
+          <h2 id="related" className="font-display text-2xl font-bold tracking-[-0.01em] text-ink">You may also like</h2>
+          <ul className="mt-6 grid grid-cols-1 gap-x-4 gap-y-8 min-[340px]:grid-cols-2 md:grid-cols-4">
+            {related.map((r, i) => <GiftCard key={r.id} g={r} i={i} saved={saved.includes(r.id)} />)}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
+export function GiftSkeleton() {
+  return (
+    <div className="wrap grid gap-8 pt-16 pb-20 lg:grid-cols-2" aria-busy="true">
+      <span className="skel block aspect-square rounded-[1.5rem]" />
+      <div className="space-y-4 pt-4">
+        <span className="skel block h-4 w-24 rounded-full" />
+        <span className="skel block h-10 w-3/4 rounded-xl" />
+        <span className="skel block h-8 w-32 rounded-xl" />
+        <span className="skel block h-24 rounded-2xl" />
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,187 @@
+"use client";
+
+import { useRef, useState, useTransition } from "react";
+import { ArrowLeft, ImagePlus, Loader2, Star, X } from "lucide-react";
+import { Field, inputProps, textareaProps } from "../find/Field";
+import { CATEGORIES, MAX_GIFT_PHOTOS } from "@/lib/catalog";
+import { OCCASIONS, RECIPIENTS } from "@/lib/site";
+import { STORE_NAMES } from "@/lib/admin-schemas";
+import { PHOTO_TYPES, MAX_PHOTO_MB } from "@/lib/find-options";
+import { giftSchema } from "@/lib/gift-schema";
+import { fieldErrors } from "@/lib/schemas";
+import { compressImage } from "@/lib/compress-image";
+import { newGiftId, saveGift } from "@/lib/gifts-store";
+import { checkGift } from "@/app/admin/(panel)/gifts/actions";
+
+const BLANK = { name: "", price: "", salePrice: "", category: "", occasions: [], recipients: [], description: "", inStock: true, visible: true, store: "", photos: [] };
+
+function Toggle({ checked, onChange, label, hint }) {
+  return (
+    <label className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-line px-4 py-3">
+      <span>
+        <span className="block text-[15px] font-semibold text-ink">{label}</span>
+        {hint && <span className="block text-sm text-muted">{hint}</span>}
+      </span>
+      <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
+      <span className="relative h-7 w-12 shrink-0 rounded-full bg-line transition-colors peer-checked:bg-brand peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand after:absolute after:top-1 after:left-1 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-5" aria-hidden />
+    </label>
+  );
+}
+
+function Multi({ legend, options, value, onChange, error, name }) {
+  const flip = (slug) => onChange(value.includes(slug) ? value.filter((x) => x !== slug) : [...value, slug]);
+  return (
+    <fieldset aria-invalid={error ? true : undefined}>
+      <legend className="text-[15px] font-semibold text-ink">{legend}</legend>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {options.map((o) => {
+          const on = value.includes(o.slug);
+          return (
+            <button key={o.slug} type="button" name={name} aria-pressed={on} onClick={() => flip(o.slug)} className={`min-h-10 rounded-full border px-3.5 text-sm font-medium transition-colors ${on ? "border-brand bg-brand text-white" : "border-line text-body hover:border-brand/40"}`}>
+              {o.label}
+            </button>
+          );
+        })}
+      </div>
+      {error && <p className="mt-2 text-sm font-medium text-error">{error}</p>}
+    </fieldset>
+  );
+}
+
+export default function GiftEditor({ gift, onDone }) {
+  const [form, setForm] = useState(gift ? { ...BLANK, ...gift, price: String(gift.price ?? ""), salePrice: gift.salePrice ? String(gift.salePrice) : "" } : BLANK);
+  const [errors, setErrors] = useState({});
+  const [busyPhoto, setBusyPhoto] = useState(false);
+  const [pending, start] = useTransition();
+  const fileRef = useRef(null);
+
+  const set = (k, v) => {
+    setForm((f) => ({ ...f, [k]: v }));
+    if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));
+  };
+
+  const addPhotos = async (files) => {
+    const room = MAX_GIFT_PHOTOS - form.photos.length;
+    const picked = Array.from(files).slice(0, room);
+    setBusyPhoto(true);
+    const out = [];
+    for (const f of picked) {
+      if (!PHOTO_TYPES.includes(f.type)) { setErrors((e) => ({ ...e, photos: "Use JPG, PNG or WEBP pictures." })); continue; }
+      if (f.size > MAX_PHOTO_MB * 1024 * 1024) { setErrors((e) => ({ ...e, photos: `Each picture must be under ${MAX_PHOTO_MB} MB.` })); continue; }
+      try { out.push(await compressImage(f, 900, 0.74)); } catch {}
+    }
+    setBusyPhoto(false);
+    if (out.length) set("photos", [...form.photos, ...out]);
+    if (fileRef.current) fileRef.current.value = "";
+  };
+
+  const makeCover = (i) => set("photos", [form.photos[i], ...form.photos.filter((_, j) => j !== i)]);
+
+  const save = (e) => {
+    e.preventDefault();
+    const payload = { ...form, photos: form.photos.length };
+    const local = giftSchema.safeParse(payload);
+    if (!local.success) {
+      const errs = fieldErrors(local);
+      setErrors(errs);
+      requestAnimationFrame(() => document.querySelector(`[name="${Object.keys(errs)[0]}"]`)?.focus());
+      return;
+    }
+    start(async () => {
+      const res = await checkGift(payload);
+      if (!res.ok) return setErrors(res.errors);
+      const ok = saveGift({ ...res.gift, id: gift?.id || newGiftId(), photos: form.photos, sample: false });
+      if (!ok) return setErrors({ form: "This browser is out of space for photos. Remove a few gifts or use smaller photos. (The backend removes this limit.)" });
+      onDone();
+    });
+  };
+
+  return (
+    <form onSubmit={save} noValidate className="space-y-7">
+      <button type="button" onClick={onDone} className="inline-flex items-center gap-2 text-sm font-semibold text-body hover:text-brand">
+        <ArrowLeft className="size-4" aria-hidden /> All gifts
+      </button>
+      <h1 className="font-display text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)] font-bold tracking-[-0.02em] text-ink">{gift ? "Edit gift" : "Add a gift"}</h1>
+
+      <section className="rounded-[1.5rem] border border-line bg-paper p-5 xs:p-6">
+        <p className="text-[15px] font-semibold text-ink">Photos</p>
+        <p className="mt-1 text-sm text-muted">Up to 4. The first one is the cover.</p>
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {form.photos.map((src, i) => (
+            <li key={src.slice(-32) + i} className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-brand-50">
+              {/* eslint-disable-next-line @next/next/no-img-element -- admin's own upload */}
+              <img src={src} alt="" className="size-full object-cover" />
+              {i === 0 ? (
+                <span className="absolute bottom-2 left-2 rounded-full bg-ink/75 px-2 py-0.5 text-[11px] font-semibold text-white">Cover</span>
+              ) : (
+                <button type="button" onClick={() => makeCover(i)} className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-paper/90 px-2 py-0.5 text-[11px] font-semibold text-ink"><Star className="size-3" aria-hidden />Make cover</button>
+              )}
+              <button type="button" onClick={() => set("photos", form.photos.filter((_, j) => j !== i))} aria-label="Remove photo" className="absolute top-2 right-2 grid size-8 place-items-center rounded-full bg-ink/70 text-white hover:bg-ink"><X className="size-4" aria-hidden /></button>
+            </li>
+          ))}
+          {form.photos.length < MAX_GIFT_PHOTOS && (
+            <li>
+              <button type="button" name="photos" onClick={() => fileRef.current?.click()} className={`flex aspect-[4/5] w-full flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed text-sm font-medium transition-colors hover:border-brand hover:text-brand ${errors.photos ? "border-error text-error" : "border-line text-muted"}`}>
+                {busyPhoto ? <Loader2 className="size-6 animate-spin" aria-hidden /> : <ImagePlus className="size-6" aria-hidden />}
+                Add photos
+              </button>
+            </li>
+          )}
+        </ul>
+        <input ref={fileRef} type="file" multiple accept={PHOTO_TYPES.join(",")} className="sr-only" tabIndex={-1} onChange={(e) => addPhotos(e.target.files)} />
+        {errors.photos && <p className="mt-2 text-sm font-medium text-error">{errors.photos}</p>}
+      </section>
+
+      <section className="space-y-5 rounded-[1.5rem] border border-line bg-paper p-5 xs:p-6">
+        <Field id="name" label="Gift name" error={errors.name}>
+          <input {...inputProps("name", errors.name)} maxLength={80} value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Rose gold watch" />
+        </Field>
+        <div className="grid gap-5 min-[420px]:grid-cols-2">
+          <Field id="price" label="Price (₦)" error={errors.price}>
+            <input {...inputProps("price", errors.price)} inputMode="numeric" value={form.price} onChange={(e) => set("price", e.target.value.replace(/\D/g, ""))} placeholder="45000" />
+          </Field>
+          <Field id="salePrice" label="Sale price (₦)" optional error={errors.salePrice}>
+            <input {...inputProps("salePrice", errors.salePrice)} inputMode="numeric" value={form.salePrice} onChange={(e) => set("salePrice", e.target.value.replace(/\D/g, ""))} placeholder="39000" />
+          </Field>
+        </div>
+        <div className="grid gap-5 min-[420px]:grid-cols-2">
+          <Field id="category" label="Category" error={errors.category}>
+            <select {...inputProps("category", errors.category)} value={form.category} onChange={(e) => set("category", e.target.value)}>
+              <option value="" disabled>Choose</option>
+              {CATEGORIES.map((c) => <option key={c.slug} value={c.slug}>{c.label}</option>)}
+            </select>
+          </Field>
+          <Field id="store" label="Where you buy it" hint="Only you see this." error={errors.store}>
+            <select {...inputProps("store", errors.store, true)} value={form.store} onChange={(e) => set("store", e.target.value)}>
+              <option value="" disabled>Choose</option>
+              {STORE_NAMES.map((s) => <option key={s} value={s}>{s}</option>)}
+            </select>
+          </Field>
+        </div>
+        <Field id="description" label="Description" optional error={errors.description}>
+          <textarea {...textareaProps("description", errors.description)} maxLength={600} value={form.description} onChange={(e) => set("description", e.target.value)} placeholder="Size, colour, what's in the box…" />
+        </Field>
+      </section>
+
+      <section className="space-y-6 rounded-[1.5rem] border border-line bg-paper p-5 xs:p-6">
+        <Multi name="occasions" legend="Occasions" options={OCCASIONS} value={form.occasions} onChange={(v) => set("occasions", v)} error={errors.occasions} />
+        <Multi name="recipients" legend="Who it's for" options={RECIPIENTS} value={form.recipients} onChange={(v) => set("recipients", v)} error={errors.recipients} />
+      </section>
+
+      <section className="grid gap-3 sm:grid-cols-2">
+        <Toggle label="In stock" hint="Out of stock gifts can't be added to a cart." checked={form.inStock} onChange={(v) => set("inStock", v)} />
+        <Toggle label="Show in the shop" hint="Turn off to keep it as a draft." checked={form.visible} onChange={(v) => set("visible", v)} />
+      </section>
+
+      {errors.form && <p role="alert" className="rounded-2xl bg-gift-50 px-4 py-3 text-sm font-medium text-error">{errors.form}</p>}
+
+      <div className="sticky bottom-20 z-10 flex gap-3 lg:bottom-4">
+        <button type="submit" disabled={pending || busyPhoto} className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-white shadow-lg shadow-brand/20 hover:bg-brand-700 disabled:opacity-60 sm:flex-none">
+          {pending && <Loader2 className="size-5 animate-spin" aria-hidden />}
+          {gift ? "Save changes" : "Add gift"}
+        </button>
+        <button type="button" onClick={onDone} className="h-12 rounded-full border border-line bg-paper px-5 font-semibold text-body hover:border-brand hover:text-brand">Cancel</button>
+      </div>
+    </form>
+  );
+}

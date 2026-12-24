@@ -1,0 +1,109 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { Eye, EyeOff, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import GiftEditor from "./GiftEditor";
+import GiftImage from "../shop/GiftImage";
+import { PageHead, naira } from "./ui";
+import { CATEGORIES, labelOf, priceNow } from "@/lib/catalog";
+import { loadDemoGifts, removeGift, setVisible, useGifts } from "@/lib/gifts-store";
+
+const TABS = [
+  { key: "all", label: "All", match: () => true },
+  { key: "live", label: "In the shop", match: (g) => g.visible },
+  { key: "hidden", label: "Hidden", match: (g) => !g.visible },
+];
+
+export default function GiftsAdmin() {
+  const gifts = useGifts();
+  const [editing, setEditing] = useState(null); // null | "new" | gift
+  const [tab, setTab] = useState("all");
+  const [q, setQ] = useState("");
+  const [confirm, setConfirm] = useState(null);
+
+  const list = useMemo(() => {
+    const t = TABS.find((x) => x.key === tab);
+    const n = q.trim().toLowerCase();
+    return gifts.filter(t.match).filter((g) => !n || g.name.toLowerCase().includes(n));
+  }, [gifts, tab, q]);
+
+  if (editing) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+        <GiftEditor gift={editing === "new" ? null : editing} onDone={() => setEditing(null)} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+      <PageHead eyebrow="Gifts" title="Gift catalogue">
+        <button type="button" onClick={() => setEditing("new")} className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-700">
+          <Plus className="size-4" aria-hidden /> Add a gift
+        </button>
+      </PageHead>
+
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div role="tablist" aria-label="Filter gifts" className="inline-flex rounded-full bg-paper p-1 ring-1 ring-line">
+          {TABS.map((t) => (
+            <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)} className={`h-9 rounded-full px-3.5 text-[13px] font-semibold ${tab === t.key ? "bg-ink text-white" : "text-body hover:text-brand"}`}>
+              {t.label} <span className={tab === t.key ? "text-white/60" : "text-muted"}>{gifts.filter(t.match).length}</span>
+            </button>
+          ))}
+        </div>
+        <label className="relative min-w-0 flex-1 sm:max-w-xs">
+          <span className="sr-only">Search gifts</span>
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" aria-hidden />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search gifts" className="h-11 w-full rounded-full border border-line bg-paper pr-4 pl-10 text-[15px] focus:border-brand focus:ring-4 focus:ring-brand/10 focus:outline-none focus-visible:outline-none" />
+        </label>
+      </div>
+
+      {gifts.length === 0 ? (
+        <div className="mt-8 rounded-[1.5rem] border border-dashed border-line bg-paper px-6 py-14 text-center">
+          <p className="font-display text-lg font-bold text-ink">No gifts yet</p>
+          <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-body">Add your first gift with photos and a price. It shows in the shop straight away.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            <button type="button" onClick={() => setEditing("new")} className="h-11 rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-700">Add a gift</button>
+            <button type="button" onClick={loadDemoGifts} className="h-11 rounded-full border border-line px-5 text-sm font-semibold text-body hover:border-brand hover:text-brand">Load demo gifts</button>
+          </div>
+        </div>
+      ) : (
+        <ul className="mt-6 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {list.map((g, i) => (
+            <li key={g.id} className="acc-in overflow-hidden rounded-[1.25rem] border border-line bg-paper" style={{ "--i": Math.min(i, 8) }}>
+              <div className="relative">
+                <GiftImage src={g.photos?.[0]} alt={g.name} className="aspect-[4/3]" />
+                <span className={`absolute top-2.5 left-2.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${g.visible ? "bg-paper/90 text-brand" : "bg-ink/75 text-white"}`}>{g.visible ? "In the shop" : "Hidden"}</span>
+                {g.sample && <span className="absolute bottom-2.5 left-2.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700">Sample: set the real price</span>}
+                {!g.inStock && <span className="absolute top-2.5 right-2.5 rounded-full bg-gift px-2.5 py-1 text-[11px] font-semibold text-white">Out of stock</span>}
+              </div>
+              <div className="p-4">
+                <p className="truncate font-semibold text-ink">{g.name}</p>
+                <p className="mt-0.5 text-sm text-body">
+                  {naira(priceNow(g))}
+                  {g.salePrice && <span className="ml-1.5 text-muted line-through">{naira(g.price)}</span>}
+                </p>
+                <p className="mt-0.5 truncate text-xs text-muted">{labelOf(CATEGORIES, g.category)} · buys from {g.store}</p>
+                <div className="mt-3 flex items-center gap-2">
+                  <button type="button" onClick={() => setEditing(g)} className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-brand-50 text-xs font-semibold text-brand hover:bg-brand hover:text-white">
+                    <Pencil className="size-3.5" aria-hidden /> Edit
+                  </button>
+                  <button type="button" onClick={() => setVisible(g.id, !g.visible)} aria-label={g.visible ? `Hide ${g.name}` : `Show ${g.name}`} className="grid size-9 place-items-center rounded-full border border-line text-muted hover:border-brand hover:text-brand">
+                    {g.visible ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
+                  </button>
+                  {confirm === g.id ? (
+                    <button type="button" onClick={() => { removeGift(g.id); setConfirm(null); }} onBlur={() => setConfirm(null)} autoFocus className="h-9 rounded-full bg-gift px-3 text-xs font-semibold text-white">Delete?</button>
+                  ) : (
+                    <button type="button" onClick={() => setConfirm(g.id)} aria-label={`Delete ${g.name}`} className="grid size-9 place-items-center rounded-full border border-line text-muted hover:border-gift hover:text-gift">
+                      <Trash2 className="size-4" aria-hidden />
+                    </button>
+                  )}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
