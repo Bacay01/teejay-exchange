@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0423f4;
+  --color-brand-700: #0319c2;
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #dde4ff;
+  --color-gift: #f0344a;
+  --color-gift-700: #d21d34;
+  --color-gift-50: #fff0f2;
+  --color-ink: #0b0b0b;
+  --color-body: #3d4252;
+  --color-muted: #6b7080;
+  --color-line: #e6e8f0;
+  --color-paper: #ffffff;
+  --color-error: #b42318;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --breakpoint-xs: 22.5rem; /* 360px: most phones, above the Fold cover screen */
+  --breakpoint-3xl: 120rem; /* 1920px: TVs and big monitors */
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+/* Bigger type on TVs and very large screens, so it reads from the sofa */
+@media (min-width: 1920px) { html { font-size: 112.5%; } }
+@media (min-width: 2560px) { html { font-size: 131.25%; } }
+
+body {
+  background: var(--color-paper);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none; /* our own pull-to-refresh comes later */
+}
+
+::selection { background: var(--color-brand); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+/* Page gutter that works from the 280px Fold cover screen up to a TV */
+.wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+/* ---------- hero entrance ---------- */
+@keyframes tj-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: tj-rise 0.7s var(--ease-out-soft) var(--d, 0s) both; }
+html.tj-splash .rise { animation-delay: calc(var(--d, 0s) + 1.5s); }
+
+/* ---------- splash: TJ draws itself, fills, then flies to the header ---------- */
+.splash { display: none; }
+html.tj-splash .splash {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  place-items: center;
+  background: var(--color-paper);
+  animation: tj-bg-out 0.4s var(--ease-in-out-soft) 1.4s forwards;
+}
+html.tj-splash body { overflow: hidden; }
+html.tj-done .splash { display: none; }
+html.tj-done body { overflow: auto; }
+
+.splash-mark { position: relative; width: clamp(5.5rem, 22vw, 8rem); color: var(--color-brand); transform-origin: 0 0; }
+.splash-mark svg { display: block; width: 100%; height: auto; overflow: visible; }
+.splash-mark .lines path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tj-draw 0.65s var(--ease-in-out-soft) forwards;
+}
+.splash-mark .lines path:nth-child(2) { animation-delay: 0.08s; }
+.splash-mark .lines path:nth-child(3) { animation-delay: 0.16s; }
+.splash-mark .solid { opacity: 0; animation: tj-fill 0.28s ease-out 0.62s forwards; }
+.splash-mark[data-fallback] { animation: tj-fade 0.25s ease 1.45s forwards; }
+
+.splash-word {
+  margin-top: 1.25rem;
+  text-align: center;
+  opacity: 0;
+  animation: tj-rise 0.4s var(--ease-out-soft) 0.78s forwards, tj-fade 0.2s ease 1.28s forwards;
+}
+
+/* the header logo waits until the splash logo lands on it */
+html.tj-splash:not(.tj-done) [data-hmark] { opacity: 0; animation: tj-show 0.01s linear 1.8s forwards; }
+
+@keyframes tj-draw { to { stroke-dashoffset: 0; } }
+@keyframes tj-fill { to { opacity: 1; } }
+@keyframes tj-fade { to { opacity: 0; } }
+@keyframes tj-show { to { opacity: 1; } }
+@keyframes tj-bg-out { to { background: transparent; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+  html.tj-splash .splash { display: none; }
+}
+
+/* ---------- how it works: steps arrive one by one ---------- */
+.step-card {
+  transition: transform 0.35s var(--ease-out-soft), border-color 0.25s, box-shadow 0.35s;
+}
+.step-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-brand-100);
+  box-shadow: 0 20px 40px -24px rgb(4 35 244 / 0.35);
+}
+.step-num { display: block; overflow: hidden; }
+.step-num > span { display: block; }
+.step-bar { transform-origin: left; }
+.step-track-fill { transform-origin: left; transform: scaleX(1); }
+
+.js [data-reveal]:not([data-in]) .step { opacity: 0; transform: translateY(28px); }
+.js [data-reveal]:not([data-in]) .step-num > span { transform: translateY(105%); }
+.js [data-reveal]:not([data-in]) .step-bar { transform: scaleX(0); }
+.js [data-reveal]:not([data-in]) .step-text { opacity: 0; }
+.js [data-reveal]:not([data-in]) .step-track-fill { transform: scaleX(0); }
+.js [data-reveal]:not([data-in]) .step-dot { background: var(--color-paper); border-color: var(--color-line); }
+
+[data-reveal][data-in] .step {
+  animation: tj-rise 0.7s var(--ease-out-soft) calc(var(--i) * 140ms) both;
+}
+[data-reveal][data-in] .step-num > span {
+  transition: transform 0.7s var(--ease-out-soft) calc(var(--i) * 140ms + 120ms);
+}
+[data-reveal][data-in] .step-bar {
+  transition: transform 0.6s var(--ease-out-soft) calc(var(--i) * 140ms + 300ms);
+}
+[data-reveal][data-in] .step-text {
+  transition: opacity 0.6s ease calc(var(--i) * 140ms + 260ms);
+}
+[data-reveal][data-in] .step-track-fill {
+  transition: transform 1.1s var(--ease-in-out-soft) 0.2s;
+}
+[data-reveal][data-in] .step-dot {
+  transition: background-color 0.3s, border-color 0.3s;
+  transition-delay: calc(var(--i) * 260ms + 200ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] .step,
+  .js [data-reveal] .step-num > span,
+  .js [data-reveal] .step-bar,
+  .js [data-reveal] .step-text,
+  .js [data-reveal] .step-track-fill,
+  .js [data-reveal] .step-dot { opacity: 1; transform: none; animation: none; transition: none; }
+  .step-card:hover { transform: none; }
+}
+
+/* ---------- request sent ---------- */
+@keyframes tj-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.sent-pop { animation: tj-pop 0.55s var(--ease-out-soft) both; }
+@media (prefers-reduced-motion: reduce) { .sent-pop { animation: none; } }
+
+/* ---------- tracking timeline ---------- */
+@keyframes tj-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.7); } }
+@keyframes tj-grow { from { transform: scaleY(0); } }
+.tl-pulse { animation: tj-pulse 1.6s ease-in-out infinite; }
+.track-in { animation: tj-rise 0.5s var(--ease-out-soft) both; }
+.track-in .tl-step { animation: tj-rise 0.5s var(--ease-out-soft) calc(var(--i) * 90ms + 150ms) both; }
+.track-in .tl-fill:not(.scale-y-0) { animation: tj-grow 0.5s var(--ease-out-soft) calc(var(--i) * 90ms + 300ms) both; }
+@media (prefers-reduced-motion: reduce) {
+  .tl-pulse, .track-in, .track-in .tl-step, .track-in .tl-fill { animation: none; }
+}
+
+/* ---------- loading shimmer + account list ---------- */
+@keyframes tj-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.skel {
+  background: linear-gradient(100deg, var(--color-brand-50) 30%, #ffffff 50%, var(--color-brand-50) 70%) 0 0 / 200% 100%;
+  animation: tj-shimmer 1.4s linear infinite;
+  animation-delay: calc(var(--k, 0) * 120ms);
+}
+.acc-in { animation: tj-rise 0.5s var(--ease-out-soft) calc(var(--i, 0) * 80ms) both; }
+@media (prefers-reduced-motion: reduce) { .skel, .acc-in { animation: none; } }

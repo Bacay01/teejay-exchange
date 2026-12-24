@@ -1,0 +1,55 @@
+import { Inter, Montserrat } from "next/font/google";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Splash from "@/components/Splash";
+import SiteOnly from "@/components/SiteOnly";
+import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
+
+export const metadata = {
+  title: {
+    default: "TeeJay Exchange: Gifts delivered worldwide",
+    template: "%s · TeeJay Exchange",
+  },
+  description:
+    "Send a gift to anyone, anywhere in the world. Tell us who it's for and your budget, see real photos, and we deliver it to their door.",
+  applicationName: "TeeJay Exchange",
+};
+
+export const viewport = {
+  themeColor: "#ffffff",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+// Runs before the first paint: marks that JavaScript is on (for entrance animations),
+// and plays the splash once per launch, never for reduced motion.
+const SPLASH_SCRIPT = `try{var d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("tj-splash")){sessionStorage.setItem("tj-splash","1");d.classList.add("tj-splash")}}catch(e){}`;
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className={`${inter.variable} ${montserrat.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
+      </head>
+      <body className="min-h-dvh">
+        <Splash />
+        <SiteOnly>
+          <Header />
+        </SiteOnly>
+        <main>{children}</main>
+        <SiteOnly>
+          <Footer />
+        </SiteOnly>
+      </body>
+    </html>
+  );
+}
