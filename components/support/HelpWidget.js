@@ -34,11 +34,15 @@ export default function HelpWidget() {
   }, [chats, user, hydrated]);
   const unread = mine.reduce((s, c) => s + unreadFor(c, "customer"), 0);
 
-  // other pages can open the chat (e.g. "Chat with support" in My account)
+  // other pages can open the chat (the menu's Gift Concierge, My account's Help)
+  const hasChats = useRef(false);
+  useEffect(() => {
+    hasChats.current = mine.length > 0;
+  }, [mine.length]);
   useEffect(() => {
     const onOpen = () => {
       setOpen(true);
-      setView("list");
+      setView(hasChats.current ? "list" : "new");
     };
     window.addEventListener("tj-open-help", onOpen);
     return () => window.removeEventListener("tj-open-help", onOpen);
