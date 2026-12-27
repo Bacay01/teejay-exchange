@@ -2,6 +2,7 @@ import Link from "next/link";
 import TJMark from "@/components/brand/TJMark";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import HelpWidget from "@/components/support/HelpWidget";
 
 export const metadata = { title: "Page not found" };
 
@@ -28,6 +29,7 @@ export default function NotFound() {
     </section>
       </main>
       <Footer />
+      <HelpWidget />
     </>
   );
 }

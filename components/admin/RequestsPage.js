@@ -1,5 +1,6 @@
 "use client";
 
+import { formatAddress } from "@/lib/address";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, MessageCircle, Search } from "lucide-react";
@@ -148,7 +149,7 @@ function Detail({ r, onBack }) {
             <Row label="For" value={[r.relation, r.recipientName && `(${r.recipientName})`].filter(Boolean).join(" ")} />
             <Row label="Age" value={r.age} />
             <Row label="Occasion" value={r.occasion} />
-            <Row label="Ship to" value={`${r.city}, ${r.country}`} />
+            <Row label="Ship to" value={formatAddress(r)} />
             <Row label="Arrive by" value={r.neededBy} />
             <Row label="Budget" value={r.budget} />
             <Row label="Pictures" value={r.photos ? `${r.photos} (uploads come with the backend)` : ""} />
@@ -158,15 +159,14 @@ function Detail({ r, onBack }) {
           <div className="md:col-span-2">
             <p className="text-sm font-semibold text-ink">Order from the shop</p>
             <ul className="mt-2 divide-y divide-line rounded-2xl border border-line">
-              {r.items.map((it) => (
-                <li key={it.id} className="flex justify-between gap-4 px-4 py-2.5 text-sm">
-                  <span className="text-ink">{it.qty} × {it.name}</span>
+              {r.items.map((it, i) => (
+                <li key={`${it.id}-${i}`} className="flex justify-between gap-4 px-4 py-2.5 text-sm">
+                  <span className="text-ink">{it.qty} × {it.name}{it.delivery && <span className="block text-xs text-muted">{it.delivery}</span>}</span>
                   <span className="font-semibold text-ink tabular-nums">{naira(it.price * it.qty)}</span>
                 </li>
               ))}
             </ul>
             <dl className="mt-3 divide-y divide-line">
-              <Row label="Address" value={r.address} />
               <Row label="Their phone" value={r.recipientPhone} />
               <Row label="Card message" value={r.cardMessage} />
               <Row label="Welcome gift" value={r.welcomeGift ? "Add gift wrap and card" : ""} />

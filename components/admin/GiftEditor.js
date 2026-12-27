@@ -3,8 +3,8 @@
 import { useRef, useState, useTransition } from "react";
 import { ArrowLeft, ImagePlus, Loader2, Star, X } from "lucide-react";
 import { Field, inputProps, textareaProps } from "../find/Field";
-import { CATEGORIES, MAX_GIFT_PHOTOS } from "@/lib/catalog";
-import { OCCASIONS, RECIPIENTS } from "@/lib/site";
+import { CATEGORIES, DEFAULT_STANDARD_DAYS, MAX_GIFT_PHOTOS } from "@/lib/catalog";
+import { OCCASIONS, RECIPIENTS, SECTIONS } from "@/lib/site";
 import { STORE_NAMES } from "@/lib/admin-schemas";
 import { PHOTO_TYPES, MAX_PHOTO_MB } from "@/lib/find-options";
 import { giftSchema } from "@/lib/gift-schema";
@@ -13,7 +13,7 @@ import { compressImage } from "@/lib/compress-image";
 import { newGiftId, saveGift } from "@/lib/gifts-store";
 import { checkGift } from "@/app/admin/(panel)/gifts/actions";
 
-const BLANK = { name: "", price: "", salePrice: "", category: "", occasions: [], recipients: [], description: "", inStock: true, visible: true, store: "", sourceUrl: "", photos: [] };
+const BLANK = { name: "", price: "", salePrice: "", category: "", occasions: [], recipients: [], section: "", standardDays: DEFAULT_STANDARD_DAYS, express: false, expressFee: "", expressDays: "1–2 days", editorsPick: false, description: "", inStock: true, visible: true, store: "", sourceUrl: "", photos: [] };
 
 function Toggle({ checked, onChange, label, hint }) {
   return (
@@ -51,7 +51,7 @@ function Multi({ legend, options, value, onChange, error, name }) {
 export default function GiftEditor({ gift, prefill, onDone }) {
   const [form, setForm] = useState(
     gift
-      ? { ...BLANK, ...gift, price: String(gift.price ?? ""), salePrice: gift.salePrice ? String(gift.salePrice) : "" }
+      ? { ...BLANK, ...gift, price: String(gift.price ?? ""), salePrice: gift.salePrice ? String(gift.salePrice) : "", expressFee: gift.expressFee ? String(gift.expressFee) : "", expressDays: gift.expressDays || BLANK.expressDays }
       : { ...BLANK, ...(prefill?.fields || {}) }
   );
   const ref = prefill?.reference;
@@ -190,11 +190,48 @@ export default function GiftEditor({ gift, prefill, onDone }) {
       </section>
 
       <section className="space-y-6 rounded-[1.5rem] border border-line bg-paper p-5 xs:p-6">
+        <fieldset aria-invalid={errors.section ? true : undefined}>
+          <legend className="text-[15px] font-semibold text-ink">Shop section</legend>
+          <p className="mt-1 text-sm text-muted">Where it shows in the shop: Him, Her or Everyone.</p>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {SECTIONS.map((o) => {
+              const on = form.section === o.slug;
+              return (
+                <button key={o.slug} type="button" name="section" aria-pressed={on} onClick={() => set("section", o.slug)} className={`min-h-11 rounded-2xl border px-2 text-sm font-semibold transition-colors ${on ? "border-brand bg-brand text-white" : "border-line text-body hover:border-brand/40"}`}>
+                  {o.short}
+                </button>
+              );
+            })}
+          </div>
+          {errors.section && <p className="mt-2 text-sm font-medium text-error">{errors.section}</p>}
+        </fieldset>
         <Multi name="occasions" legend="Occasions" options={OCCASIONS} value={form.occasions} onChange={(v) => set("occasions", v)} error={errors.occasions} />
         <Multi name="recipients" legend="Who it's for" options={RECIPIENTS} value={form.recipients} onChange={(v) => set("recipients", v)} error={errors.recipients} />
       </section>
 
+      <section className="space-y-5 rounded-[1.5rem] border border-line bg-paper p-5 xs:p-6">
+        <div>
+          <p className="text-[15px] font-semibold text-ink">Delivery</p>
+          <p className="mt-1 text-sm text-muted">Standard delivery is included in the price. Express adds a fee on top.</p>
+        </div>
+        <Field id="standardDays" label="Standard delivery time" error={errors.standardDays}>
+          <input {...inputProps("standardDays", errors.standardDays)} maxLength={24} value={form.standardDays} onChange={(e) => set("standardDays", e.target.value)} placeholder="e.g. 5–7 days" />
+        </Field>
+        <Toggle label="Offer express delivery" hint="Customers can pay more to get it sooner." checked={form.express} onChange={(v) => set("express", v)} />
+        {form.express && (
+          <div className="grid gap-5 min-[420px]:grid-cols-2">
+            <Field id="expressFee" label="Express fee (₦)" error={errors.expressFee}>
+              <input {...inputProps("expressFee", errors.expressFee)} inputMode="numeric" value={form.expressFee} onChange={(e) => set("expressFee", e.target.value.replace(/\D/g, ""))} placeholder="7500" />
+            </Field>
+            <Field id="expressDays" label="Express delivery time" error={errors.expressDays}>
+              <input {...inputProps("expressDays", errors.expressDays)} maxLength={24} value={form.expressDays} onChange={(e) => set("expressDays", e.target.value)} placeholder="e.g. 1–2 days" />
+            </Field>
+          </div>
+        )}
+      </section>
+
       <section className="grid gap-3 sm:grid-cols-2">
+        <Toggle label="Editor's pick" hint="Spotlight this gift on the home page. Only one at a time." checked={form.editorsPick} onChange={(v) => set("editorsPick", v)} />
         <Toggle label="In stock" hint="Out of stock gifts can't be added to a cart." checked={form.inStock} onChange={(v) => set("inStock", v)} />
         <Toggle label="Show in the shop" hint="Turn off to keep it as a draft." checked={form.visible} onChange={(v) => set("visible", v)} />
       </section>

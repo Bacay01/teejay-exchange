@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { Check, ChevronDown, Loader2, Lock, MessageCircle } from "lucide-react";
+import { Check, Loader2, Lock, MessageCircle } from "lucide-react";
 import { Field, inputProps, textareaProps } from "../find/Field";
+import AddressFields from "../AddressFields";
 import GiftImage from "./GiftImage";
 import { naira } from "../admin/ui";
 import { useCartLines } from "./CartPage";
-import { priceNow } from "@/lib/catalog";
-import { COUNTRIES, POPULAR_COUNTRIES } from "@/lib/find-options";
 import { orderSchema } from "@/lib/gift-schema";
 import { fieldErrors } from "@/lib/schemas";
 import { clearCart, useCart } from "@/lib/cart";
@@ -39,7 +38,7 @@ export default function CheckoutPage() {
   }
 
   const f = form ?? {
-    recipientName: "", country: "", city: "", address: "", recipientPhone: "", cardMessage: "",
+    recipientName: "", street: "", address2: "", state: "", city: "", country: "", recipientPhone: "", cardMessage: "",
     name: user?.name || "", phone: user?.phone || "", email: user?.email || "", consent: false,
   };
   const set = (k, v) => {
@@ -50,7 +49,7 @@ export default function CheckoutPage() {
 
   const submit = (e) => {
     e.preventDefault();
-    const payload = { ...f, items: cart.map(({ id, qty }) => ({ id, qty })) }; // no prices leave the browser
+    const payload = { ...f, items: cart.map(({ id, qty, delivery }) => ({ id, qty, delivery: delivery || "standard" })) }; // no prices leave the browser
     const local = orderSchema.safeParse(payload);
     if (!local.success) {
       const errs = fieldErrors(local);
@@ -69,9 +68,9 @@ export default function CheckoutPage() {
         saveRequest({
           code: res.code, kind: "order", phone: f.phone.replace(/\D/g, ""), name: f.name.trim(), email: f.email.trim(),
           relation: "Order", recipientName: f.recipientName.trim(), occasion: "Shop", age: "", budget: "",
-          country: f.country, city: f.city.trim(), address: f.address.trim(), recipientPhone: f.recipientPhone.trim(), cardMessage: f.cardMessage.trim(),
+          street: f.street.trim(), address2: f.address2.trim(), state: f.state.trim(), city: f.city.trim(), country: f.country, recipientPhone: f.recipientPhone.trim(), cardMessage: f.cardMessage.trim(),
           likes: "", photos: 0, welcomeGift: giftApplied,
-          items: lines.map((l) => ({ id: l.id, qty: l.qty, name: l.gift.name, price: priceNow(l.gift) })),
+          items: lines.map((l) => ({ id: l.id, qty: l.qty, name: l.gift.name, price: l.unit, delivery: `${l.ship.label}, ${l.ship.days}` })),
           options: [{ id: "order", title, price: subtotal, store: "Shop", note: `${count} item${count > 1 ? "s" : ""}`, photo: first.photos?.[0] || "" }],
           chosen: "order", status: "picked", createdAt: Date.now(), times: { picked: Date.now() },
         });
@@ -96,31 +95,14 @@ export default function CheckoutPage() {
     <div className="wrap max-w-6xl pt-8 pb-20 sm:pt-12 lg:pb-28">
       <h1 className="font-display text-[clamp(1.9rem,1.2rem+3vw,3rem)] leading-[1.08] font-bold tracking-[-0.025em] text-ink">Checkout</h1>
 
-      <form onSubmit={submit} noValidate className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
+      <form onSubmit={submit} noValidate className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start [&>*]:min-w-0">
         <div className="space-y-6">
           <section className="space-y-5 rounded-[1.5rem] border border-line bg-paper p-5 xs:p-7">
             <h2 className="font-display text-lg font-bold text-ink">Who it&apos;s going to</h2>
             <Field id="recipientName" label="Their name" error={errors.recipientName}>
               <input {...fp("recipientName")} autoComplete="off" maxLength={60} value={f.recipientName} onChange={(e) => set("recipientName", e.target.value)} />
             </Field>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <Field id="country" label="Country" error={errors.country}>
-                <div className="relative">
-                  <select {...fp("country")} value={f.country} onChange={(e) => set("country", e.target.value)} className={`${fp("country").className} appearance-none pr-12`}>
-                    <option value="" disabled>Choose a country</option>
-                    <optgroup label="Popular">{POPULAR_COUNTRIES.map((c) => <option key={`p-${c}`} value={c}>{c}</option>)}</optgroup>
-                    <optgroup label="All countries">{COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}</optgroup>
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute top-1/2 right-4 mt-1 size-5 -translate-y-1/2 text-muted" aria-hidden />
-                </div>
-              </Field>
-              <Field id="city" label="City or town" error={errors.city}>
-                <input {...fp("city")} autoComplete="off" maxLength={80} value={f.city} onChange={(e) => set("city", e.target.value)} />
-              </Field>
-            </div>
-            <Field id="address" label="Delivery address" error={errors.address}>
-              <textarea {...textareaProps("address", errors.address)} maxLength={200} value={f.address} onChange={(e) => set("address", e.target.value)} placeholder="House number, street, area, postcode" />
-            </Field>
+            <AddressFields value={f} set={set} errors={errors} />
             <Field id="recipientPhone" label="Their phone" optional hint="Helps the courier reach them." error={errors.recipientPhone}>
               <input {...fp("recipientPhone", true)} type="tel" inputMode="tel" maxLength={20} value={f.recipientPhone} onChange={(e) => set("recipientPhone", e.target.value)} />
             </Field>
@@ -157,24 +139,23 @@ export default function CheckoutPage() {
           <div className="rounded-[1.5rem] border border-line bg-brand-50/50 p-5 xs:p-6">
             <h2 className="font-display text-lg font-bold text-ink">Order summary</h2>
             <ul className="mt-4 space-y-3">
-              {lines.map(({ id, qty, gift }) => (
-                <li key={id} className="flex items-center gap-3">
+              {lines.map(({ key, qty, gift, ship, unit }) => (
+                <li key={key} className="flex items-center gap-3">
                   <div className="relative w-12 shrink-0">
                     <GiftImage src={gift.photos?.[0]} alt="" className="aspect-square rounded-lg" />
                     <span className="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-ink text-[10px] font-bold text-white">{qty}</span>
                   </div>
-                  <p className="min-w-0 flex-1 truncate text-sm text-ink">{gift.name}</p>
-                  <p className="text-sm font-semibold text-ink tabular-nums">{naira(priceNow(gift) * qty)}</p>
+                  <p className="min-w-0 flex-1 text-sm text-ink"><span className="block truncate">{gift.name}</span><span className="block text-xs text-muted">{ship.label} · {ship.days}</span></p>
+                  <p className="text-sm font-semibold text-ink tabular-nums">{naira(unit * qty)}</p>
                 </li>
               ))}
             </ul>
             <dl className="mt-5 space-y-2 border-t border-line pt-4 text-sm">
-              <div className="flex justify-between"><dt className="text-body">Gifts</dt><dd className="font-semibold text-ink tabular-nums">{naira(subtotal)}</dd></div>
-              <div className="flex justify-between gap-4"><dt className="text-body">Delivery</dt><dd className="text-right text-muted">We&apos;ll confirm it with you</dd></div>
+              <div className="flex justify-between"><dt className="text-body">Gifts &amp; delivery</dt><dd className="font-semibold text-ink tabular-nums">{naira(subtotal)}</dd></div>
               {user && user.welcomeGift !== "used" && <div className="flex justify-between gap-4"><dt className="text-body">Welcome gift</dt><dd className="text-right font-semibold text-gift">Included</dd></div>}
             </dl>
             <div className="mt-4 rounded-2xl border border-dashed border-brand/30 bg-paper px-4 py-3 text-sm leading-relaxed text-body">
-              <strong className="font-semibold text-ink">Payment:</strong> online payment is coming soon. We&apos;ll confirm the total, including delivery, on WhatsApp before you pay.
+              <strong className="font-semibold text-ink">Payment:</strong> online payment is coming soon. We&apos;ll confirm your order on WhatsApp before you pay.
             </div>
             {errors.items && <p className="mt-3 text-sm font-medium text-error">{errors.items}</p>}
             {errors.form && <p role="alert" className="mt-3 rounded-2xl bg-gift-50 px-4 py-3 text-sm font-medium text-error">{errors.form}</p>}

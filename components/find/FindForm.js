@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, ChevronDown, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import Choice from "./Choice";
 import { Field, inputProps, textareaProps } from "./Field";
 import PhotoPicker from "./PhotoPicker";
@@ -10,13 +10,14 @@ import Sent from "./Sent";
 import { createRequest } from "@/app/(site)/find/actions";
 import { saveRequest } from "@/lib/local-requests";
 import { requestSchema, fieldErrors, STEP_FIELDS } from "@/lib/schemas";
-import { AGES, BUDGETS, COUNTRIES, OCCASION_LABELS, POPULAR_COUNTRIES, RELATIONS } from "@/lib/find-options";
+import AddressFields from "../AddressFields";
+import { AGES, BUDGETS, OCCASION_LABELS, RELATIONS } from "@/lib/find-options";
 
 const STEPS = ["About them", "Where it's going", "Budget and ideas", "Your details"];
 
 const EMPTY = {
   relation: "", age: "", occasion: "", recipientName: "",
-  country: "", city: "", neededBy: "",
+  street: "", address2: "", state: "", city: "", country: "", neededBy: "",
   budget: "", likes: "",
   name: "", phone: "", email: "", consent: false,
 };
@@ -99,8 +100,11 @@ export default function FindForm({ onChange, onSent }) {
           relation: data.relation,
           recipientName: data.recipientName,
           occasion: data.occasion,
+          street: data.street.trim(),
+          address2: data.address2.trim(),
+          state: data.state.trim(),
+          city: data.city.trim(),
           country: data.country,
-          city: data.city,
           budget: data.budget,
           status: "received",
           createdAt: Date.now(),
@@ -174,23 +178,7 @@ export default function FindForm({ onChange, onSent }) {
 
             {step === 1 && (
               <>
-                <Field id="country" label="Which country are we sending to?" error={errors.country}>
-                  <div className="relative">
-                    <select {...field("country")} value={data.country} onChange={(e) => set("country", e.target.value)} className={`${field("country").className} appearance-none pr-12`}>
-                      <option value="" disabled>Choose a country</option>
-                      <optgroup label="Popular">
-                        {POPULAR_COUNTRIES.map((c) => <option key={`p-${c}`} value={c}>{c}</option>)}
-                      </optgroup>
-                      <optgroup label="All countries">
-                        {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
-                      </optgroup>
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-4 mt-1 size-5 -translate-y-1/2 text-muted" aria-hidden />
-                  </div>
-                </Field>
-                <Field id="city" label="City or town" error={errors.city}>
-                  <input {...field("city")} autoComplete="address-level2" maxLength={80} value={data.city} onChange={(e) => set("city", e.target.value)} placeholder="e.g. Manchester" />
-                </Field>
+                <AddressFields value={data} set={set} errors={errors} countryLabel="Which country are we sending to?" />
                 <Field id="neededBy" label="When should it arrive?" optional hint="Leave empty if there's no rush." error={errors.neededBy}>
                   <input {...field("neededBy", true)} type="date" min={today()} suppressHydrationWarning value={data.neededBy} onChange={(e) => set("neededBy", e.target.value)} />
                 </Field>

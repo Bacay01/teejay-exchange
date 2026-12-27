@@ -1,5 +1,6 @@
 "use client";
 
+import { SECTIONS } from "@/lib/site";
 import { useEffect, useMemo, useState } from "react";
 import { Eye, EyeOff, Link2, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import GiftEditor from "./GiftEditor";
@@ -113,6 +114,7 @@ export default function GiftsAdmin() {
                 <GiftImage src={g.photos?.[0]} alt={g.name} className="aspect-[4/3]" />
                 <span className={`absolute top-2.5 left-2.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${g.visible ? "bg-paper/90 text-brand" : "bg-ink/75 text-white"}`}>{g.visible ? "In the shop" : "Hidden"}</span>
                 {g.sample && <span className="absolute bottom-2.5 left-2.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700">Sample: set the real price</span>}
+                {g.editorsPick && g.inStock && <span className="absolute top-2.5 right-2.5 rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold text-white">Editor&apos;s pick</span>}
                 {!g.inStock && <span className="absolute top-2.5 right-2.5 rounded-full bg-gift px-2.5 py-1 text-[11px] font-semibold text-white">Out of stock</span>}
               </div>
               <div className="p-4">
@@ -121,7 +123,7 @@ export default function GiftsAdmin() {
                   {naira(priceNow(g))}
                   {g.salePrice && <span className="ml-1.5 text-muted line-through">{naira(g.price)}</span>}
                 </p>
-                <p className="mt-0.5 truncate text-xs text-muted">{labelOf(CATEGORIES, g.category)} · buys from {g.store}</p>
+                <p className="mt-0.5 truncate text-xs text-muted">{labelOf(SECTIONS, g.section)} · {labelOf(CATEGORIES, g.category)} · buys from {g.store}</p>
                 <div className="mt-3 flex items-center gap-2">
                   <button type="button" onClick={() => setEditing(g)} className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-brand-50 text-xs font-semibold text-brand hover:bg-brand hover:text-white">
                     <Pencil className="size-3.5" aria-hidden /> Edit

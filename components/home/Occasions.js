@@ -5,9 +5,10 @@ import { OCCASIONS } from "@/lib/site";
 import { BLUR } from "@/lib/sample-gifts";
 import Reveal from "../Reveal";
 
+// Round photo circles: a swipeable row on phones, one even row on bigger screens.
 export default function Occasions() {
   return (
-    <section aria-labelledby="occ-title" className="py-20 sm:py-24 lg:py-28">
+    <section aria-labelledby="occ-title" className="pt-20 pb-16 sm:pt-24 lg:pt-28">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
@@ -20,27 +21,27 @@ export default function Occasions() {
             All gifts <ArrowUpRight className="size-4" aria-hidden />
           </Link>
         </div>
-
-        <Reveal as="ul" className="mt-10 grid grid-cols-1 gap-3 min-[340px]:grid-cols-2 md:grid-cols-4 md:gap-4">
-          {OCCASIONS.map((o, i) => {
-            const src = `/occasions/${o.slug}.jpg`;
-            return (
-              <li key={o.slug} className="step" style={{ "--i": i }}>
-                <Link href={`/gifts?occasion=${o.slug}`} className="group relative block overflow-hidden rounded-[1.25rem]">
-                  <div className="relative aspect-[4/3]">
-                    <Image src={src} alt="" fill sizes="(min-width: 768px) 25vw, 50vw" placeholder="blur" blurDataURL={BLUR[src]} className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-                  </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" aria-hidden />
-                  <p className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 font-display text-[15px] font-bold text-white sm:inset-x-4 sm:bottom-4 sm:text-lg">
-                    {o.label}
-                    <ArrowUpRight className="size-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
-                  </p>
-                </Link>
-              </li>
-            );
-          })}
-        </Reveal>
       </div>
+
+      <Reveal
+        as="ul"
+        data-no-ptr
+        className="no-scrollbar mt-10 flex snap-x gap-4 overflow-x-auto px-[clamp(1rem,4vw,2.5rem)] scroll-px-[clamp(1rem,4vw,2.5rem)] pb-2 sm:gap-6 lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-8 lg:overflow-visible lg:px-6"
+      >
+        {OCCASIONS.map((o, i) => {
+          const src = `/occasions/${o.slug}.jpg`;
+          return (
+            <li key={o.slug} className="step shrink-0 snap-start" style={{ "--i": i }}>
+              <Link href={`/gifts?occasion=${o.slug}`} className="group flex w-[5.5rem] flex-col items-center gap-3 text-center sm:w-28 lg:w-auto">
+                <span className="relative block aspect-square w-full overflow-hidden rounded-full ring-2 ring-line ring-offset-4 ring-offset-paper transition-[box-shadow] duration-300 group-hover:ring-brand">
+                  <Image src={src} alt="" fill sizes="(min-width: 1024px) 120px, 112px" placeholder="blur" blurDataURL={BLUR[src]} className="object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+                </span>
+                <span className="text-sm font-semibold text-ink group-hover:text-brand sm:text-[15px]">{o.label}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </Reveal>
     </section>
   );
 }

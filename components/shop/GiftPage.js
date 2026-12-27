@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useRef, useState } from "react";
-import { ArrowLeft, Check, Heart, Minus, Plus, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Check, Heart, Minus, Plus, ShoppingBag, Truck, Zap } from "lucide-react";
+import TJMark from "../brand/TJMark";
 import GiftImage from "./GiftImage";
 import GiftCard from "./GiftCard";
 import { naira } from "../admin/ui";
-import { CATEGORIES, labelOf, priceNow } from "@/lib/catalog";
-import { OCCASIONS, RECIPIENTS } from "@/lib/site";
+import { CATEGORIES, deliveryOptionsOf, labelOf, linePrice } from "@/lib/catalog";
+import { OCCASIONS, RECIPIENTS, SECTIONS } from "@/lib/site";
 import { useGifts } from "@/lib/gifts-store";
 import { addToCart, toggleSaved, useSaved } from "@/lib/cart";
 import { useHydrated } from "@/lib/session";
@@ -22,6 +23,7 @@ export default function GiftPage() {
   const [qty, setQty] = useState(1);
   const [slide, setSlide] = useState(0);
   const [added, setAdded] = useState(false);
+  const [ship, setShip] = useState("standard");
   const track = useRef(null);
 
   if (!hydrated) return <GiftSkeleton />;
@@ -48,8 +50,12 @@ export default function GiftPage() {
     el?.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
   };
 
+  const options = deliveryOptionsOf(g);
+  const choice = options.find((o) => o.key === ship) || options[0];
+  const price = linePrice(g, choice.key);
+
   const add = () => {
-    addToCart(g.id, qty);
+    addToCart(g.id, qty, choice.key);
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };
@@ -89,14 +95,16 @@ export default function GiftPage() {
         </div>
 
         <div className="min-w-0 lg:pt-4">
-          <p className="text-sm font-medium text-muted">{labelOf(CATEGORIES, g.category)}</p>
+          <p className="text-sm font-medium text-muted">{labelOf(SECTIONS, g.section)} · {labelOf(CATEGORIES, g.category)}</p>
           <h1 className="mt-1 font-display text-[clamp(1.7rem,1.2rem+2vw,2.6rem)] leading-tight font-bold tracking-[-0.02em] text-ink">{g.name}</h1>
           <p className="mt-4 flex flex-wrap items-baseline gap-x-3">
-            <span className={`font-display text-3xl font-bold ${sale ? "text-gift" : "text-ink"}`}>{naira(priceNow(g))}</span>
-            {sale && <span className="text-lg text-muted line-through">{naira(g.price)}</span>}
+            <span className={`font-display text-3xl font-bold tabular-nums ${sale ? "text-gift" : "text-ink"}`} aria-live="polite">{naira(price)}</span>
+            {sale && <span className="text-lg text-muted line-through">{naira(g.price + choice.fee)}</span>}
           </p>
-          <p className={`mt-2 inline-flex items-center gap-1.5 text-sm font-semibold ${g.inStock ? "text-emerald-700" : "text-gift"}`}>
-            {g.inStock ? <><Check className="size-4" aria-hidden /> In stock</> : "Out of stock"}
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm font-semibold">
+            <span className="inline-flex items-center gap-1.5 text-brand"><Truck className="size-4" aria-hidden /> {choice.days}</span>
+            <span className="text-muted" aria-hidden>·</span>
+            <span className={g.inStock ? "text-emerald-700" : "text-gift"}>{g.inStock ? "In stock" : "Out of stock"}</span>
           </p>
 
           {g.description && <p className="mt-6 max-w-prose leading-relaxed whitespace-pre-line text-body">{g.description}</p>}
@@ -107,7 +115,41 @@ export default function GiftPage() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <fieldset className="mt-8">
+            <legend className="text-[15px] font-semibold text-ink">Delivery</legend>
+            <div className="mt-3 space-y-2.5">
+              {options.map((o) => {
+                const on = choice.key === o.key;
+                return (
+                  <label key={o.key} className={`flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3.5 transition-colors ${on ? "border-brand bg-brand-50/70 ring-1 ring-brand" : "border-line hover:border-brand/40"}`}>
+                    <input type="radio" name="delivery" value={o.key} checked={on} onChange={() => setShip(o.key)} className="size-4 shrink-0 accent-brand" />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-1.5 font-semibold text-ink">
+                        {o.key === "express" && <Zap className="size-4 text-gift" aria-hidden />}
+                        {o.label}
+                      </span>
+                      <span className="block text-sm text-muted">Delivered in {o.days}</span>
+                    </span>
+                    <span className="shrink-0 font-semibold text-ink tabular-nums">{naira(linePrice(g, o.key))}</span>
+                  </label>
+                );
+              })}
+            </div>
+            <p className="mt-2.5 text-sm text-muted">
+              {options.length > 1 ? `Express costs ${naira(options[1].fee)} more and arrives sooner.` : "Delivery is included in the price."}
+            </p>
+          </fieldset>
+
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-dashed border-brand/30 px-4 py-3.5">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-50"><TJMark className="h-4.5 w-auto text-brand" /></span>
+            <span className="min-w-[8rem] flex-1">
+              <span className="block font-semibold text-ink">Hand-tied ribbon</span>
+              <span className="block text-sm text-muted">Finished in our signature TeeJay blue</span>
+            </span>
+            <span className="shrink-0 basis-full pl-13 text-[11px] font-bold tracking-[0.12em] text-gift uppercase xs:basis-auto xs:pl-0">Complimentary</span>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <div className="inline-flex h-13 items-center rounded-full border border-line" role="group" aria-label="Quantity">
               <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="One less" className="grid size-13 place-items-center rounded-full text-ink hover:text-brand disabled:opacity-30" disabled={qty <= 1}><Minus className="size-4" aria-hidden /></button>
               <span className="w-8 text-center font-semibold text-ink tabular-nums" aria-live="polite">{qty}</span>

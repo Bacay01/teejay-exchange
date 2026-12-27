@@ -1,12 +1,12 @@
 import Link from "next/link";
 import TJMark from "./brand/TJMark";
-import { OCCASIONS, SITE, waLink } from "@/lib/site";
+import { SECTIONS, SITE, waLink } from "@/lib/site";
 
 const COLS = [
   {
     title: "Gifts",
     links: [
-      ...OCCASIONS.slice(0, 4).map((o) => ({ href: `/gifts?occasion=${o.slug}`, label: o.label })),
+      ...SECTIONS.map((o) => ({ href: `/gifts?section=${o.slug}`, label: o.label })),
       { href: "/gifts", label: "All gifts" },
     ],
   },

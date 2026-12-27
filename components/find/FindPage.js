@@ -1,5 +1,6 @@
 "use client";
 
+import { formatAddress } from "@/lib/address";
 import { useState } from "react";
 import { MessageCircle } from "lucide-react";
 import FindForm from "./FindForm";
@@ -10,7 +11,7 @@ const ROWS = [
   ["For", (d) => [d.relation, d.recipientName && `(${d.recipientName})`].filter(Boolean).join(" ")],
   ["Age", (d) => d.age],
   ["Occasion", (d) => d.occasion],
-  ["Ship to", (d) => [d.city, d.country].filter(Boolean).join(", ")],
+  ["Ship to", (d) => formatAddress(d)],
   ["Arrive by", (d) => (d.neededBy ? new Date(`${d.neededBy}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "")],
   ["Budget", (d) => d.budget],
 ];

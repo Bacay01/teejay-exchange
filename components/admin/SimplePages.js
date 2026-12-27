@@ -1,5 +1,6 @@
 "use client";
 
+import ReviewsAdmin from "./ReviewsAdmin";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { PageHead, ago } from "./ui";
@@ -84,6 +85,8 @@ export function SettingsAdmin() {
           <button type="button" onClick={clearDemoGifts} className="h-10 rounded-full border border-line px-4 text-sm font-semibold text-body hover:border-gift hover:text-gift">Remove demo gifts</button>
         </div>
       </div>
+
+      <ReviewsAdmin />
     </div>
   );
 }

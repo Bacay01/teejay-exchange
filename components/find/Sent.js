@@ -1,5 +1,6 @@
 "use client";
 
+import { formatAddress } from "@/lib/address";
 import Link from "next/link";
 import { useState } from "react";
 import { Check, Copy, MessageCircle } from "lucide-react";
@@ -24,7 +25,7 @@ export default function Sent({ result }) {
     `Hi TeeJay Exchange, I just sent a gift request.`,
     `Code: ${code}`,
     `For: ${data.relation}${data.recipientName ? ` (${data.recipientName})` : ""}, ${data.occasion}`,
-    `Ship to: ${data.city}, ${data.country}`,
+    `Ship to: ${formatAddress(data)}`,
     `Budget: ${data.budget}`,
     data.likes ? `They like: ${data.likes}` : "",
   ]
