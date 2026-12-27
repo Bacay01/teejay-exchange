@@ -161,7 +161,7 @@ function Detail({ r, onBack }) {
             <ul className="mt-2 divide-y divide-line rounded-2xl border border-line">
               {r.items.map((it, i) => (
                 <li key={`${it.id}-${i}`} className="flex justify-between gap-4 px-4 py-2.5 text-sm">
-                  <span className="text-ink">{it.qty} × {it.name}{it.delivery && <span className="block text-xs text-muted">{it.delivery}</span>}</span>
+                  <span className="text-ink">{it.qty} × {it.name}{it.delivery && <span className="block text-xs text-muted">{it.delivery}</span>}{it.note && <span className="block text-xs font-semibold text-brand">Personalise: &ldquo;{it.note}&rdquo;</span>}</span>
                   <span className="font-semibold text-ink tabular-nums">{naira(it.price * it.qty)}</span>
                 </li>
               ))}

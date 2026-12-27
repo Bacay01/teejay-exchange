@@ -8,6 +8,7 @@ import AddressFields from "../AddressFields";
 import GiftImage from "./GiftImage";
 import { naira } from "../admin/ui";
 import { useCartLines } from "./CartPage";
+import { SAME_DAY_PLACES, deliveryText } from "@/lib/catalog";
 import { orderSchema } from "@/lib/gift-schema";
 import { fieldErrors } from "@/lib/schemas";
 import { clearCart, useCart } from "@/lib/cart";
@@ -49,7 +50,7 @@ export default function CheckoutPage() {
 
   const submit = (e) => {
     e.preventDefault();
-    const payload = { ...f, items: cart.map(({ id, qty, delivery }) => ({ id, qty, delivery: delivery || "standard" })) }; // no prices leave the browser
+    const payload = { ...f, items: cart.map(({ id, qty, delivery, note }) => ({ id, qty, delivery: delivery || "standard", note: note || "" })) }; // no prices leave the browser
     const local = orderSchema.safeParse(payload);
     if (!local.success) {
       const errs = fieldErrors(local);
@@ -70,7 +71,7 @@ export default function CheckoutPage() {
           relation: "Order", recipientName: f.recipientName.trim(), occasion: "Shop", age: "", budget: "",
           street: f.street.trim(), address2: f.address2.trim(), state: f.state.trim(), city: f.city.trim(), country: f.country, recipientPhone: f.recipientPhone.trim(), cardMessage: f.cardMessage.trim(),
           likes: "", photos: 0, welcomeGift: giftApplied,
-          items: lines.map((l) => ({ id: l.id, qty: l.qty, name: l.gift.name, price: l.unit, delivery: `${l.ship.label}, ${l.ship.days}` })),
+          items: lines.map((l) => ({ id: l.id, qty: l.qty, name: l.gift.name, price: l.unit, delivery: deliveryText(l.ship), note: l.note || "" })),
           options: [{ id: "order", title, price: subtotal, store: "Shop", note: `${count} item${count > 1 ? "s" : ""}`, photo: first.photos?.[0] || "" }],
           chosen: "order", status: "picked", createdAt: Date.now(), times: { picked: Date.now() },
         });
@@ -102,6 +103,16 @@ export default function CheckoutPage() {
             <Field id="recipientName" label="Their name" error={errors.recipientName}>
               <input {...fp("recipientName")} autoComplete="off" maxLength={60} value={f.recipientName} onChange={(e) => set("recipientName", e.target.value)} />
             </Field>
+            {lines.some((l) => l.ship.key === "express") && (
+              <p className="rounded-2xl bg-brand-50 px-4 py-3 text-sm leading-relaxed text-brand-700">
+                <strong className="font-semibold">Fast delivery</strong> (2–5 days) is only to the USA.
+              </p>
+            )}
+            {lines.some((l) => l.ship.key === "same-day") && (
+              <p className="rounded-2xl bg-gift-50 px-4 py-3 text-sm leading-relaxed text-gift-700">
+                <strong className="font-semibold">Same-day delivery</strong> is only for the {SAME_DAY_PLACES}. It arrives today by a local courier.
+              </p>
+            )}
             <AddressFields value={f} set={set} errors={errors} />
             <Field id="recipientPhone" label="Their phone" optional hint="Helps the courier reach them." error={errors.recipientPhone}>
               <input {...fp("recipientPhone", true)} type="tel" inputMode="tel" maxLength={20} value={f.recipientPhone} onChange={(e) => set("recipientPhone", e.target.value)} />
@@ -139,13 +150,13 @@ export default function CheckoutPage() {
           <div className="rounded-[1.5rem] border border-line bg-brand-50/50 p-5 xs:p-6">
             <h2 className="font-display text-lg font-bold text-ink">Order summary</h2>
             <ul className="mt-4 space-y-3">
-              {lines.map(({ key, qty, gift, ship, unit }) => (
+              {lines.map(({ key, qty, gift, ship, unit, note }) => (
                 <li key={key} className="flex items-center gap-3">
                   <div className="relative w-12 shrink-0">
                     <GiftImage src={gift.photos?.[0]} alt="" className="aspect-square rounded-lg" />
                     <span className="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-ink text-[10px] font-bold text-white">{qty}</span>
                   </div>
-                  <p className="min-w-0 flex-1 text-sm text-ink"><span className="block truncate">{gift.name}</span><span className="block text-xs text-muted">{ship.label} · {ship.days}</span></p>
+                  <p className="min-w-0 flex-1 text-sm text-ink"><span className="block truncate">{gift.name}</span>{note && <span className="block truncate text-xs text-ink">&ldquo;{note}&rdquo;</span>}<span className={`block text-xs ${ship.key === "same-day" ? "font-semibold text-gift" : "text-muted"}`}>{deliveryText(ship)}</span></p>
                   <p className="text-sm font-semibold text-ink tabular-nums">{naira(unit * qty)}</p>
                 </li>
               ))}

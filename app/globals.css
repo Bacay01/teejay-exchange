@@ -29,6 +29,7 @@
 /* height kept clear for the floating nav bar */
 :root { --hdr: 4.5rem; }
 @media (min-width: 40rem) { :root { --hdr: 5.25rem; } }
+@media (min-width: 64rem) { :root { --hdr: 8rem; } }
 
 html {
   -webkit-text-size-adjust: 100%;

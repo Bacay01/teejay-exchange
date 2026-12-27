@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ChevronDown, ChevronRight, MessageCircle, UserRound, X } from "lucide-react";
 import TJMark from "./brand/TJMark";
 import { OCCASIONS, SECTIONS, waLink } from "@/lib/site";
+import { CATEGORIES } from "@/lib/catalog";
 import { useUser } from "@/lib/session";
 
 const LINK =
@@ -26,6 +27,7 @@ const Item = ({ href, onClose, children }) => (
 export default function MenuDrawer({ open, onClose }) {
   const panelRef = useRef(null);
   const [giftsOpen, setGiftsOpen] = useState(false);
+  const [catsOpen, setCatsOpen] = useState(false);
   const user = useUser();
 
   // Escape closes, focus stays inside, the page behind can't scroll
@@ -111,6 +113,32 @@ export default function MenuDrawer({ open, onClose }) {
               <Group title="Shop">
                 <Item href="/gifts" onClose={onClose}>All gifts</Item>
                 {SECTIONS.map((s) => <Item key={s.slug} href={`/gifts?section=${s.slug}`} onClose={onClose}>{s.label}</Item>)}
+                <Item href="/gifts?sameday=1" onClose={onClose}>
+                  Same-day delivery
+                  <span className="ml-auto rounded-full bg-gift px-2 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">Today</span>
+                </Item>
+                <Item href="/gifts?personal=1" onClose={onClose}>Personalised gifts</Item>
+                <Item href="/gifts?express=1" onClose={onClose}>
+                  Fast delivery
+                  <span className="ml-auto rounded-full bg-ink px-2 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">USA</span>
+                </Item>
+                <button type="button" onClick={() => setCatsOpen((v) => !v)} aria-expanded={catsOpen} aria-controls="menu-categories" className={`${LINK} w-full justify-between`}>
+                  By category
+                  <ChevronDown className={`size-5 text-muted transition-transform duration-300 ${catsOpen ? "rotate-180" : ""}`} aria-hidden />
+                </button>
+                <div id="menu-categories" className={`grid transition-[grid-template-rows] duration-300 ease-out ${catsOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                  <div className="overflow-hidden">
+                    <ul className="grid grid-cols-2 gap-x-1 px-1 pb-2">
+                      {CATEGORIES.map((c) => (
+                        <li key={c.slug}>
+                          <Link href={`/gifts?category=${c.slug}`} onClick={onClose} tabIndex={catsOpen ? 0 : -1} className="flex min-h-11 items-center rounded-lg px-2 text-[15px] text-body hover:bg-brand-50 hover:text-brand">
+                            {c.short}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
                 <button type="button" onClick={() => setGiftsOpen((v) => !v)} aria-expanded={giftsOpen} aria-controls="menu-occasions" className={`${LINK} w-full justify-between`}>
                   By occasion
                   <ChevronDown className={`size-5 text-muted transition-transform duration-300 ${giftsOpen ? "rotate-180" : ""}`} aria-hidden />

@@ -3,7 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import { ArrowLeft, ImagePlus, Loader2, Star, X } from "lucide-react";
 import { Field, inputProps, textareaProps } from "../find/Field";
-import { CATEGORIES, DEFAULT_STANDARD_DAYS, MAX_GIFT_PHOTOS } from "@/lib/catalog";
+import { CATEGORIES, DEFAULT_STANDARD_DAYS, FAST_DAYS, MAX_GIFT_PHOTOS, PERSONALISED_DAYS } from "@/lib/catalog";
 import { OCCASIONS, RECIPIENTS, SECTIONS } from "@/lib/site";
 import { STORE_NAMES } from "@/lib/admin-schemas";
 import { PHOTO_TYPES, MAX_PHOTO_MB } from "@/lib/find-options";
@@ -13,7 +13,7 @@ import { compressImage } from "@/lib/compress-image";
 import { newGiftId, saveGift } from "@/lib/gifts-store";
 import { checkGift } from "@/app/admin/(panel)/gifts/actions";
 
-const BLANK = { name: "", price: "", salePrice: "", category: "", occasions: [], recipients: [], section: "", standardDays: DEFAULT_STANDARD_DAYS, express: false, expressFee: "", expressDays: "1–2 days", editorsPick: false, description: "", inStock: true, visible: true, store: "", sourceUrl: "", photos: [] };
+const BLANK = { name: "", price: "", salePrice: "", category: "", occasions: [], recipients: [], section: "", standardDays: DEFAULT_STANDARD_DAYS, express: false, expressFee: "", expressDays: "", personalized: false, sameDay: false, sameDayFee: "", editorsPick: false, description: "", inStock: true, visible: true, store: "", sourceUrl: "", photos: [] };
 
 function Toggle({ checked, onChange, label, hint }) {
   return (
@@ -51,7 +51,7 @@ function Multi({ legend, options, value, onChange, error, name }) {
 export default function GiftEditor({ gift, prefill, onDone }) {
   const [form, setForm] = useState(
     gift
-      ? { ...BLANK, ...gift, price: String(gift.price ?? ""), salePrice: gift.salePrice ? String(gift.salePrice) : "", expressFee: gift.expressFee ? String(gift.expressFee) : "", expressDays: gift.expressDays || BLANK.expressDays }
+      ? { ...BLANK, ...gift, price: String(gift.price ?? ""), salePrice: gift.salePrice ? String(gift.salePrice) : "", expressFee: gift.expressFee ? String(gift.expressFee) : "", expressDays: "", sameDayFee: gift.sameDayFee ? String(gift.sameDayFee) : "" }
       : { ...BLANK, ...(prefill?.fields || {}) }
   );
   const ref = prefill?.reference;
@@ -212,21 +212,34 @@ export default function GiftEditor({ gift, prefill, onDone }) {
       <section className="space-y-5 rounded-[1.5rem] border border-line bg-paper p-5 xs:p-6">
         <div>
           <p className="text-[15px] font-semibold text-ink">Delivery</p>
-          <p className="mt-1 text-sm text-muted">Standard delivery is included in the price. Express adds a fee on top.</p>
+          <p className="mt-1 text-sm text-muted">
+            Standard delivery is included in the price: <strong className="text-ink">{form.personalized ? PERSONALISED_DAYS : DEFAULT_STANDARD_DAYS}</strong>, anywhere in the world.
+          </p>
         </div>
-        <Field id="standardDays" label="Standard delivery time" error={errors.standardDays}>
-          <input {...inputProps("standardDays", errors.standardDays)} maxLength={24} value={form.standardDays} onChange={(e) => set("standardDays", e.target.value)} placeholder="e.g. 5–7 days" />
-        </Field>
-        <Toggle label="Offer express delivery" hint="Customers can pay more to get it sooner." checked={form.express} onChange={(v) => set("express", v)} />
-        {form.express && (
-          <div className="grid gap-5 min-[420px]:grid-cols-2">
-            <Field id="expressFee" label="Express fee (₦)" error={errors.expressFee}>
-              <input {...inputProps("expressFee", errors.expressFee)} inputMode="numeric" value={form.expressFee} onChange={(e) => set("expressFee", e.target.value.replace(/\D/g, ""))} placeholder="7500" />
-            </Field>
-            <Field id="expressDays" label="Express delivery time" error={errors.expressDays}>
-              <input {...inputProps("expressDays", errors.expressDays)} maxLength={24} value={form.expressDays} onChange={(e) => set("expressDays", e.target.value)} placeholder="e.g. 1–2 days" />
-            </Field>
-          </div>
+        <Toggle
+          label="Personalised gift"
+          hint={`Made with their name, photo or message. Takes ${PERSONALISED_DAYS} and shows in the Personalised section. Customers type what to add.`}
+          checked={form.personalized}
+          onChange={(v) => setForm((f) => ({ ...f, personalized: v, express: v ? false : f.express }))}
+        />
+        {!form.personalized && (
+          <Toggle label="Offer fast delivery to the USA" hint={`${FAST_DAYS}, USA only. Customers pay the fast fee on top.`} checked={form.express} onChange={(v) => set("express", v)} />
+        )}
+        {form.express && !form.personalized && (
+          <Field id="expressFee" label="Fast delivery fee (₦)" error={errors.expressFee}>
+            <input {...inputProps("expressFee", errors.expressFee)} inputMode="numeric" value={form.expressFee} onChange={(e) => set("expressFee", e.target.value.replace(/\D/g, ""))} placeholder="7500" />
+          </Field>
+        )}
+        <Toggle
+          label="Offer same-day delivery"
+          hint="Only for fresh or edible gifts (flowers, cakes, treats). Delivered today in the USA, Canada, UK and Australia by local couriers like DoorDash or Uber Eats."
+          checked={form.sameDay}
+          onChange={(v) => set("sameDay", v)}
+        />
+        {form.sameDay && (
+          <Field id="sameDayFee" label="Same-day fee (₦)" error={errors.sameDayFee}>
+            <input {...inputProps("sameDayFee", errors.sameDayFee)} inputMode="numeric" value={form.sameDayFee} onChange={(e) => set("sameDayFee", e.target.value.replace(/\D/g, ""))} placeholder="15000" />
+          </Field>
         )}
       </section>
 

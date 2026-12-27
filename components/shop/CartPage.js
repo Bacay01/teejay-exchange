@@ -5,7 +5,7 @@ import { ArrowRight, Minus, Plus, Trash2 } from "lucide-react";
 import GiftImage from "./GiftImage";
 import { naira } from "../admin/ui";
 import { WELCOME_GIFT } from "../WelcomeGift";
-import { deliveryOf, linePrice } from "@/lib/catalog";
+import { deliveryOf, deliveryText, linePrice } from "@/lib/catalog";
 import { lineKey, setQty, useCart } from "@/lib/cart";
 import { useGifts } from "@/lib/gifts-store";
 import { useHydrated, useUser } from "@/lib/session";
@@ -43,7 +43,7 @@ export default function CartPage() {
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
           <ul className="divide-y divide-line rounded-[1.5rem] border border-line bg-paper">
-            {lines.map(({ id, key, qty, gift, ship, unit }, i) => (
+            {lines.map(({ id, key, qty, gift, ship, unit, note }, i) => (
               <li key={key} className="acc-in flex gap-4 p-4 xs:p-5" style={{ "--i": i }}>
                 <Link href={`/gifts/${id}`} className="w-20 shrink-0 xs:w-24">
                   <GiftImage src={gift.photos?.[0]} alt={gift.name} className="aspect-[4/5] rounded-xl" />
@@ -53,7 +53,8 @@ export default function CartPage() {
                     <Link href={`/gifts/${id}`} className="line-clamp-2 font-semibold text-ink hover:text-brand">{gift.name}</Link>
                     <button type="button" onClick={() => setQty(key, 0)} aria-label={`Remove ${gift.name}`} className="grid size-9 shrink-0 place-items-center rounded-full text-muted hover:bg-gift-50 hover:text-gift"><Trash2 className="size-4" aria-hidden /></button>
                   </div>
-                  <p className="text-sm text-body">{naira(unit)} · <span className={ship.key === "express" ? "font-semibold text-gift" : ""}>{ship.label} {ship.days}</span></p>
+                  {note && <p className="text-sm text-ink">&ldquo;{note}&rdquo;</p>}
+                    <p className="text-sm text-body">{naira(unit)} · <span className={ship.key !== "standard" ? "font-semibold text-gift" : ""}>{deliveryText(ship)}</span></p>
                   {!gift.inStock && <p className="mt-1 text-sm font-semibold text-gift">Out of stock. Remove it to check out.</p>}
                   <div className="mt-auto flex items-center justify-between gap-3 pt-3">
                     <div className="inline-flex h-10 items-center rounded-full border border-line" role="group" aria-label={`Quantity of ${gift.name}`}>

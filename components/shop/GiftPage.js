@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useRef, useState } from "react";
-import { ArrowLeft, Check, Heart, Minus, Plus, ShoppingBag, Truck, Zap } from "lucide-react";
+import { ArrowLeft, Check, Clock, Heart, Minus, Plus, ShoppingBag, Truck, Zap } from "lucide-react";
 import TJMark from "../brand/TJMark";
 import GiftImage from "./GiftImage";
 import GiftCard from "./GiftCard";
 import { naira } from "../admin/ui";
-import { CATEGORIES, deliveryOptionsOf, labelOf, linePrice } from "@/lib/catalog";
+import { CATEGORIES, PERSONALISED_DAYS, SAME_DAY_PLACES, deliveryOptionsOf, labelOf, linePrice } from "@/lib/catalog";
 import { OCCASIONS, RECIPIENTS, SECTIONS } from "@/lib/site";
 import { useGifts } from "@/lib/gifts-store";
 import { addToCart, toggleSaved, useSaved } from "@/lib/cart";
@@ -24,6 +24,8 @@ export default function GiftPage() {
   const [slide, setSlide] = useState(0);
   const [added, setAdded] = useState(false);
   const [ship, setShip] = useState("standard");
+  const [note, setNote] = useState("");
+  const [noteError, setNoteError] = useState("");
   const track = useRef(null);
 
   if (!hydrated) return <GiftSkeleton />;
@@ -55,7 +57,12 @@ export default function GiftPage() {
   const price = linePrice(g, choice.key);
 
   const add = () => {
-    addToCart(g.id, qty, choice.key);
+    if (g.personalized && note.trim().length < 2) {
+      setNoteError("Tell us what to add, like a name or a short message");
+      document.getElementById("note")?.focus();
+      return;
+    }
+    addToCart(g.id, qty, choice.key, g.personalized ? note : "");
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };
@@ -95,14 +102,17 @@ export default function GiftPage() {
         </div>
 
         <div className="min-w-0 lg:pt-4">
-          <p className="text-sm font-medium text-muted">{labelOf(SECTIONS, g.section)} · {labelOf(CATEGORIES, g.category)}</p>
+          <p className="text-sm font-medium text-muted">
+            {labelOf(SECTIONS, g.section)} · {labelOf(CATEGORIES, g.category)}
+            {g.personalized && <span className="ml-2 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-bold tracking-wider text-brand uppercase">Personalised</span>}
+          </p>
           <h1 className="mt-1 font-display text-[clamp(1.7rem,1.2rem+2vw,2.6rem)] leading-tight font-bold tracking-[-0.02em] text-ink">{g.name}</h1>
           <p className="mt-4 flex flex-wrap items-baseline gap-x-3">
             <span className={`font-display text-3xl font-bold tabular-nums ${sale ? "text-gift" : "text-ink"}`} aria-live="polite">{naira(price)}</span>
             {sale && <span className="text-lg text-muted line-through">{naira(g.price + choice.fee)}</span>}
           </p>
           <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm font-semibold">
-            <span className="inline-flex items-center gap-1.5 text-brand"><Truck className="size-4" aria-hidden /> {choice.days}</span>
+            <span className="inline-flex items-center gap-1.5 text-brand"><Truck className="size-4" aria-hidden /> {choice.key === "same-day" ? "Arrives today" : choice.days}</span>
             <span className="text-muted" aria-hidden>·</span>
             <span className={g.inStock ? "text-emerald-700" : "text-gift"}>{g.inStock ? "In stock" : "Out of stock"}</span>
           </p>
@@ -126,9 +136,10 @@ export default function GiftPage() {
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-1.5 font-semibold text-ink">
                         {o.key === "express" && <Zap className="size-4 text-gift" aria-hidden />}
+                        {o.key === "same-day" && <Clock className="size-4 text-gift" aria-hidden />}
                         {o.label}
                       </span>
-                      <span className="block text-sm text-muted">Delivered in {o.days}</span>
+                      <span className="block text-sm text-muted">{o.key === "same-day" ? `Delivered today · ${o.where} only` : o.key === "express" ? `Delivered in ${o.days} · USA only` : `Delivered in ${o.days}`}</span>
                     </span>
                     <span className="shrink-0 font-semibold text-ink tabular-nums">{naira(linePrice(g, o.key))}</span>
                   </label>
@@ -136,9 +147,33 @@ export default function GiftPage() {
               })}
             </div>
             <p className="mt-2.5 text-sm text-muted">
-              {options.length > 1 ? `Express costs ${naira(options[1].fee)} more and arrives sooner.` : "Delivery is included in the price."}
+              {options.length > 1 ? "Standard delivery is included. Faster options cost a little more." : "Delivery is included in the price."}
+              {options.some((o) => o.key === "express") && " Fast delivery is for the USA only."}
+              {options.some((o) => o.key === "same-day") && ` Same-day is for fresh and edible gifts in the ${SAME_DAY_PLACES}, delivered by local couriers like DoorDash and Uber Eats.`}
+              {g.personalized && ` Personalised gifts are made for you, so they take ${PERSONALISED_DAYS}.`}
             </p>
           </fieldset>
+
+          {g.personalized && (
+            <div className="mt-6">
+              <label htmlFor="note" className="text-[15px] font-semibold text-ink">What should we add?</label>
+              <p id="note-hint" className="mt-1 text-sm text-muted">A name, date or short message. If it needs a photo, we&apos;ll ask for it on WhatsApp.</p>
+              <input
+                id="note"
+                value={note}
+                maxLength={120}
+                onChange={(e) => {
+                  setNote(e.target.value);
+                  if (noteError) setNoteError("");
+                }}
+                aria-invalid={noteError ? true : undefined}
+                aria-describedby={noteError ? "note-error" : "note-hint"}
+                placeholder="e.g. Happy 30th, Amaka"
+                className={`mt-2.5 h-12 w-full rounded-2xl border bg-paper px-4 text-[15px] focus:ring-4 focus:outline-none ${noteError ? "border-error focus:ring-error/10" : "border-line focus:border-brand focus:ring-brand/10"}`}
+              />
+              {noteError && <p id="note-error" className="mt-2 text-sm font-medium text-error">{noteError}</p>}
+            </div>
+          )}
 
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-dashed border-brand/30 px-4 py-3.5">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-50"><TJMark className="h-4.5 w-auto text-brand" /></span>

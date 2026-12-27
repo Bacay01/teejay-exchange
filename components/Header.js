@@ -6,6 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import { Menu, MessageCircle, ShoppingBag } from "lucide-react";
 import Logo from "./brand/Logo";
 import MenuDrawer from "./MenuDrawer";
+import { CategoryLinks, CategoryLinksFallback } from "./shop/CategoryBar";
 import { useHydrated, useUser } from "@/lib/session";
 import { useCart } from "@/lib/cart";
 import { NAV, waLink } from "@/lib/site";
@@ -93,6 +94,14 @@ export default function Header() {
             </button>
           </div>
         </div>
+        {/* Kash-style category row on laptops */}
+        <nav aria-label="Gift categories" className="pointer-events-auto mx-auto mt-2 hidden w-fit max-w-full lg:block">
+          <div data-no-ptr className="no-scrollbar flex items-center overflow-x-auto rounded-full bg-paper/90 px-3 ring-1 ring-black/5 backdrop-blur-md">
+            <Suspense fallback={<CategoryLinksFallback variant="bar" />}>
+              <CategoryLinks variant="bar" />
+            </Suspense>
+          </div>
+        </nav>
       </header>
       <MenuDrawer open={open} onClose={() => setOpen(false)} />
     </>

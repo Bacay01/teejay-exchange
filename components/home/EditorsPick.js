@@ -36,7 +36,7 @@ export default function EditorsPick() {
               {sale && <span className="text-lg text-white/50 line-through">{naira(g.price)}</span>}
             </p>
             <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-white/70">
-              <Truck className="size-4" aria-hidden /> Delivered in {fastest.days}{fastest.key === "express" ? " with express" : ""}
+              <Truck className="size-4" aria-hidden /> {fastest.key === "same-day" ? "Can arrive today with same-day delivery" : `Delivered in ${fastest.days}${fastest.key === "express" ? " with fast delivery to the USA" : ""}`}
             </p>
             <Link href={`/gifts/${g.id}`} className="mt-8 inline-flex h-13 w-fit items-center gap-2 rounded-full bg-paper px-6 font-semibold text-ink transition-colors hover:bg-gift hover:text-white">
               View gift <ArrowRight className="size-5" aria-hidden />
