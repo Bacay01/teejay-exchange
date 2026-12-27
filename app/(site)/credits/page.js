@@ -13,7 +13,7 @@ export default function Page() {
         <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">Pexels</a>, used under the{" "}
         <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">Pexels licence</a>. Thank you to these photographers.
       </p>
-      {["occasions", "gifts"].map((group) => (
+      {["hero", "occasions", "gifts"].map((group) => (
         <div key={group} className="mt-10">
           <h2 className="font-display text-lg font-bold text-ink capitalize">{group}</h2>
           <ul className="mt-3 divide-y divide-line rounded-[1.25rem] border border-line">

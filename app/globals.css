@@ -227,3 +227,12 @@ html.tj-splash:not(.tj-done) [data-hmark] { opacity: 0; animation: tj-show 0.01s
 .chat-typing > span:nth-child(2) { animation-delay: 0.15s; }
 .chat-typing > span:nth-child(3) { animation-delay: 0.3s; }
 @media (prefers-reduced-motion: reduce) { .chat-typing > span { animation: none; } }
+
+/* ---------- hero slideshow ---------- */
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero-zoom { animation: hero-zoom var(--hero-dur, 8s) ease-out both; will-change: transform; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero-in { animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+@keyframes hero-progress { from { width: 0; } to { width: 100%; } }
+.hero-progress { animation: hero-progress var(--hero-dur, 6s) linear both; }
+@media (prefers-reduced-motion: reduce) { .hero-in, .hero-zoom, .hero-progress { animation: none; } }
