@@ -7,7 +7,7 @@ export default function SiteLayout({ children }) {
   return (
     <>
       <Header />
-      <main>{children}</main>
+      <main className="pt-[var(--hdr)]">{children}</main>
       <Footer />
       <HelpWidget />
     </>

@@ -126,7 +126,7 @@ export default function FindForm({ onChange, onSent }) {
   const field = (id, hint) => inputProps(id, errors[id], hint);
 
   return (
-    <form ref={formRef} onSubmit={submit} noValidate className="scroll-mt-24">
+    <form ref={formRef} onSubmit={submit} noValidate className="scroll-mt-[calc(var(--hdr)+1.5rem)]">
       {/* progress */}
       <div className="flex items-center justify-between text-sm">
         <p className="font-semibold text-brand">

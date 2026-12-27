@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <main>
+      <main className="pt-[var(--hdr)]">
     <section className="wrap grid min-h-[70dvh] place-items-center py-16 text-center">
       <div className="max-w-md">
         <TJMark className="rise mx-auto h-16 w-auto text-brand" />

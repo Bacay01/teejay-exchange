@@ -149,7 +149,7 @@ export default function ShopPage() {
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)]">
         <aside className="hidden lg:block" aria-label="Filters">
-          <div className="sticky top-24">
+          <div className="sticky top-[calc(var(--hdr)+1rem)]">
             <Filters f={f} set={set} />
             {active > 0 && <button type="button" onClick={reset} className="mt-6 text-sm font-semibold text-brand hover:underline">Clear filters</button>}
           </div>

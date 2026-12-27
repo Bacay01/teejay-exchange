@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight, Check, Pause, Play } from "lucide-react";
 import PhotoWall from "./PhotoWall";
+import HeroTitle from "./HeroTitle";
 import { HERO_BLUR, HERO_SLIDES } from "@/lib/hero-slides";
 import { OCCASIONS } from "@/lib/site";
 import { BLUR } from "@/lib/sample-gifts";
@@ -45,12 +46,12 @@ export default function Hero() {
   }, [at, n]);
 
   return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
+    <section aria-labelledby="hero-title" className="relative isolate -mt-[var(--hdr)] overflow-hidden">
       <PhotoWall />
       {/* light veil so the card and circles read clearly over the wall */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-paper/55 via-paper/35 to-paper/95" aria-hidden />
 
-      <div className="wrap flex min-h-[calc(100svh-4rem)] flex-col justify-center gap-5 py-4 sm:gap-8 sm:py-8 lg:min-h-[calc(100svh-4.5rem)] 3xl:max-w-[96rem]">
+      <div className="wrap flex min-h-[100svh] flex-col justify-center gap-5 pt-[calc(var(--hdr)+1rem)] pb-4 sm:gap-8 sm:pt-[calc(var(--hdr)+1.5rem)] sm:pb-8 3xl:max-w-[96rem]">
         <h1 id="hero-title" className="sr-only">TeeJay Exchange: gifts delivered to anyone, anywhere in the world</h1>
 
         {/* the card */}
@@ -95,8 +96,8 @@ export default function Hero() {
                 return (
                   <div key={sl.src} className={`[grid-area:1/1] transition-all duration-500 ${on ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"}`} aria-hidden={!on}>
                     <p className="text-[12px] font-bold tracking-[0.16em] text-gift uppercase">{sl.eyebrow}</p>
-                    <p className="mt-2 font-display text-[clamp(1.5rem,1.05rem+2.2vw,2.85rem)] sm:mt-3 leading-[1.06] font-bold tracking-[-0.025em] text-balance text-ink">
-                      {sl.title[0]} <span className="text-brand">{sl.title[1]}</span>
+                    <p className="mt-2 font-display text-[clamp(1.5rem,1.05rem+2.2vw,2.85rem)] leading-[1.1] font-bold tracking-[-0.025em] text-balance text-ink sm:mt-3">
+                      <HeroTitle key={on ? `on-${at}` : "off"} slide={sl} active={on} still={reduce} />
                     </p>
                     <p className="mt-2 text-[15px] leading-relaxed text-pretty text-body sm:mt-3 sm:text-base">{sl.body}</p>
                   </div>
@@ -115,6 +116,15 @@ export default function Hero() {
                 <ArrowRight className="hidden size-5 shrink-0 transition-transform group-hover:translate-x-0.5 lg:block" aria-hidden />
               </Link>
             </div>
+
+            <ul className="mt-4 hidden flex-wrap gap-x-4 gap-y-1.5 text-[13px] font-medium text-body md:flex">
+              {["Real photos first", "Trusted stores", "Tracked to their door"].map((t) => (
+                <li key={t} className="inline-flex items-center gap-1.5">
+                  <span className="grid size-4 place-items-center rounded-full bg-brand text-white"><Check className="size-2.5" strokeWidth={3.5} aria-hidden /></span>
+                  {t}
+                </li>
+              ))}
+            </ul>
 
             <div className="mt-3.5 flex items-center gap-3 sm:mt-5">
               <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play slideshow" : "Pause slideshow"} className="grid size-9 shrink-0 place-items-center rounded-full border border-line text-body transition-colors hover:border-brand hover:text-brand">
