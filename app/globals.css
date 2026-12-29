@@ -13,6 +13,8 @@
   --color-muted: #6b7080;
   --color-line: #e6e8f0;
   --color-paper: #ffffff;
+  /* page background: soft cloud, so white cards lift off it */
+  --color-canvas: #f5f6fa;
   --color-error: #b42318;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -41,7 +43,7 @@ html {
 @media (min-width: 2560px) { html { font-size: 131.25%; } }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-canvas);
   color: var(--color-body);
   font-family: var(--font-sans);
   overscroll-behavior-y: none; /* our own pull-to-refresh comes later */
