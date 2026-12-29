@@ -11,12 +11,12 @@ import { createRequest } from "@/app/(site)/find/actions";
 import { saveRequest } from "@/lib/local-requests";
 import { requestSchema, fieldErrors, STEP_FIELDS } from "@/lib/schemas";
 import AddressFields from "../AddressFields";
-import { AGES, BUDGETS, OCCASION_LABELS, RELATIONS } from "@/lib/find-options";
+import { AGES, BUDGETS, GENDERS, OCCASION_LABELS, RELATIONS } from "@/lib/find-options";
 
 const STEPS = ["About them", "Where it's going", "Budget and ideas", "Your details"];
 
 const EMPTY = {
-  relation: "", age: "", occasion: "", recipientName: "",
+  gender: "", relation: "", age: "", occasion: "", recipientName: "",
   street: "", address2: "", state: "", city: "", country: "", neededBy: "",
   budget: "", likes: "",
   name: "", phone: "", email: "", consent: false,
@@ -97,6 +97,7 @@ export default function FindForm({ onChange, onSent }) {
           neededBy: data.neededBy,
           likes: data.likes.trim(),
           photos: photos.length,
+          gender: data.gender,
           relation: data.relation,
           recipientName: data.recipientName,
           occasion: data.occasion,
@@ -167,6 +168,7 @@ export default function FindForm({ onChange, onSent }) {
 
             {step === 0 && (
               <>
+                <Choice name="gender" legend="Male or female?" options={GENDERS} value={data.gender} onChange={(v) => set("gender", v)} error={errors.gender} />
                 <Choice name="relation" legend="Who is the gift for?" options={RELATIONS} value={data.relation} onChange={(v) => set("relation", v)} error={errors.relation} />
                 <Choice name="age" legend="How old are they?" options={AGES} value={data.age} onChange={(v) => set("age", v)} error={errors.age} />
                 <Choice name="occasion" legend="What's the occasion?" options={OCCASION_LABELS} value={data.occasion} onChange={(v) => set("occasion", v)} error={errors.occasion} />

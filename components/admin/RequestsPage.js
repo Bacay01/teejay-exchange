@@ -146,7 +146,7 @@ function Detail({ r, onBack }) {
         <div>
           <p className="text-sm font-semibold text-ink">The gift</p>
           <dl className="mt-2 divide-y divide-line">
-            <Row label="For" value={[r.relation, r.recipientName && `(${r.recipientName})`].filter(Boolean).join(" ")} />
+            <Row label="For" value={[[r.gender, r.relation].filter(Boolean).join(" · "), r.recipientName && `(${r.recipientName})`].filter(Boolean).join(" ")} />
             <Row label="Age" value={r.age} />
             <Row label="Occasion" value={r.occasion} />
             <Row label="Ship to" value={formatAddress(r)} />

@@ -8,7 +8,7 @@ import WelcomeGift from "../WelcomeGift";
 import { waLink } from "@/lib/site";
 
 const ROWS = [
-  ["For", (d) => [d.relation, d.recipientName && `(${d.recipientName})`].filter(Boolean).join(" ")],
+  ["For", (d) => [[d.gender, d.relation].filter(Boolean).join(" · "), d.recipientName && `(${d.recipientName})`].filter(Boolean).join(" ")],
   ["Age", (d) => d.age],
   ["Occasion", (d) => d.occasion],
   ["Ship to", (d) => formatAddress(d)],

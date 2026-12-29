@@ -24,7 +24,7 @@ export default function Sent({ result }) {
   const message = [
     `Hi TeeJay Exchange, I just sent a gift request.`,
     `Code: ${code}`,
-    `For: ${data.relation}${data.recipientName ? ` (${data.recipientName})` : ""}, ${data.occasion}`,
+    `For: ${[data.gender, data.relation].filter(Boolean).join(", ")}${data.recipientName ? ` (${data.recipientName})` : ""}, ${data.occasion}`,
     `Ship to: ${formatAddress(data)}`,
     `Budget: ${data.budget}`,
     data.likes ? `They like: ${data.likes}` : "",
@@ -41,7 +41,7 @@ export default function Sent({ result }) {
         Request sent, {firstName}!
       </h2>
       <p className="mx-auto mt-3 max-w-md leading-relaxed text-body">
-        We&apos;ll message you on WhatsApp with real photos of gift ideas for your {data.relation.toLowerCase()}.
+        We&apos;ll message you on WhatsApp with real photos of gift ideas for {data.recipientName || "them"}.
       </p>
 
       <div className="mx-auto mt-8 max-w-sm rounded-[1.5rem] border border-line bg-brand-50/60 p-5">
