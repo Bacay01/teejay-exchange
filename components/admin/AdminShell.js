@@ -2,22 +2,20 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { Headset, Inbox, LayoutDashboard, LogOut, Menu, Package, Settings, Tags, Users } from "lucide-react";
 import TJMark from "../brand/TJMark";
-import { adminSignOut, useAdmin } from "@/lib/admin-session";
-import { useHydrated } from "@/lib/session";
+import { adminLogout } from "@/app/allwell-tj/login/actions";
 import { useRequests } from "@/lib/local-requests";
 import { unreadFor, useChats } from "@/lib/support-store";
 
 export const ADMIN_NAV = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/requests", label: "Requests", icon: Inbox, badge: "new" },
-  { href: "/admin/orders", label: "Orders", icon: Package },
-  { href: "/admin/support", label: "Support", icon: Headset, badge: "chats" },
-  { href: "/admin/gifts", label: "Gifts", icon: Tags },
-  { href: "/admin/customers", label: "Customers", icon: Users },
-  { href: "/admin/settings", label: "Settings", icon: Settings },
+  { href: "/allwell-tj", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/allwell-tj/requests", label: "Requests", icon: Inbox, badge: "new" },
+  { href: "/allwell-tj/orders", label: "Orders", icon: Package },
+  { href: "/allwell-tj/support", label: "Support", icon: Headset, badge: "chats" },
+  { href: "/allwell-tj/gifts", label: "Gifts", icon: Tags },
+  { href: "/allwell-tj/customers", label: "Customers", icon: Users },
+  { href: "/allwell-tj/settings", label: "Settings", icon: Settings },
 ];
 
 // Phones get five tabs; Gifts and Settings live under "More"
@@ -26,37 +24,29 @@ const MOBILE_NAV = [
   ADMIN_NAV[1],
   ADMIN_NAV[2],
   ADMIN_NAV[3],
-  { href: "/admin/settings", label: "More", icon: Menu, also: ["/admin/gifts", "/admin/customers"] },
+  { href: "/allwell-tj/settings", label: "More", icon: Menu, also: ["/allwell-tj/gifts", "/allwell-tj/customers"] },
 ];
 
-const isActive = (path, href) => (href === "/admin" ? path === "/admin" : path.startsWith(href));
+const isActive = (path, href) => (href === "/allwell-tj" ? path === "/allwell-tj" : path.startsWith(href));
 
-export default function AdminShell({ children }) {
+export default function AdminShell({ email, children }) {
   const path = usePathname();
   const router = useRouter();
-  const hydrated = useHydrated();
-  const admin = useAdmin();
   const requests = useRequests();
   const newCount = requests.filter((r) => r.status === "received").length;
   const chatCount = useChats().reduce((s, c) => s + unreadFor(c, "agent"), 0);
   const badgeFor = (b) => (b === "new" ? newCount : b === "chats" ? chatCount : 0);
 
-  useEffect(() => {
-    if (hydrated && !admin) router.replace("/admin/login");
-  }, [hydrated, admin, router]);
-
-  if (!hydrated || !admin) return <div className="min-h-dvh bg-brand-50/50" aria-busy="true" />;
-
-  const signOut = () => {
-    adminSignOut();
-    router.replace("/admin/login");
+  const signOut = async () => {
+    await adminLogout().catch(() => {});
+    router.replace("/allwell-tj/login");
   };
 
   return (
     <div className="min-h-dvh bg-brand-50/50">
       {/* Expanding icon rail: icons only, labels slide out on hover or keyboard focus */}
       <aside className="group/rail fixed inset-y-0 left-0 z-40 hidden w-[4.5rem] flex-col overflow-hidden border-r border-line bg-paper py-5 transition-[width,box-shadow] duration-300 ease-out hover:w-60 hover:shadow-2xl focus-within:w-60 focus-within:shadow-2xl lg:flex">
-        <Link href="/admin" className="mx-4 flex h-10 items-center gap-3 rounded-xl" aria-label="TeeJay Exchange admin">
+        <Link href="/allwell-tj" className="mx-4 flex h-10 items-center gap-3 rounded-xl" aria-label="TeeJay Exchange admin">
           <TJMark className="h-8 w-10 shrink-0 text-brand" />
           <span className="font-display text-sm font-bold whitespace-nowrap text-ink opacity-0 transition-opacity duration-200 group-hover/rail:opacity-100 group-focus-within/rail:opacity-100">
             TEEJAY ADMIN
@@ -87,6 +77,7 @@ export default function AdminShell({ children }) {
             );
           })}
         </nav>
+        <p className="mx-4 mb-2 truncate text-xs text-muted opacity-0 transition-opacity group-hover/rail:opacity-100 group-focus-within/rail:opacity-100">{email}</p>
         <button type="button" onClick={signOut} className="mx-3 flex h-12 items-center gap-4 rounded-xl px-3 text-body hover:bg-gift-50 hover:text-gift">
           <LogOut className="size-5 shrink-0" aria-hidden />
           <span className="text-[15px] font-medium whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover/rail:opacity-100 group-focus-within/rail:opacity-100">
@@ -97,7 +88,7 @@ export default function AdminShell({ children }) {
 
       {/* phones and tablets: top bar + bottom tabs */}
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-paper/90 px-4 pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden">
-        <Link href="/admin" className="flex items-center gap-2" aria-label="Admin home">
+        <Link href="/allwell-tj" className="flex items-center gap-2" aria-label="Admin home">
           <TJMark className="h-7 w-auto text-brand" />
           <span className="font-display text-sm font-bold text-ink">ADMIN</span>
         </Link>

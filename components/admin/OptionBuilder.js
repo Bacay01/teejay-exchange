@@ -8,7 +8,7 @@ import { STORE_NAMES, optionSchema } from "@/lib/admin-schemas";
 import { fieldErrors } from "@/lib/schemas";
 import { compressImage } from "@/lib/compress-image";
 import { PHOTO_TYPES, MAX_PHOTO_MB } from "@/lib/find-options";
-import { sendOptions } from "@/app/admin/(panel)/requests/actions";
+import { sendOptions } from "@/app/allwell-tj/(panel)/requests/actions";
 import { setStatus, updateRequest } from "@/lib/local-requests";
 
 const BLANK = { title: "", price: "", store: "", note: "", photo: "" };

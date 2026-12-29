@@ -19,7 +19,7 @@ export default function manifest() {
     ],
     // Lets TeeJay share a product from the Amazon/Shein app straight into "Add from link" (Android)
     share_target: {
-      action: "/admin/gifts/share",
+      action: "/share",
       method: "GET",
       params: { title: "title", text: "text", url: "url" },
     },

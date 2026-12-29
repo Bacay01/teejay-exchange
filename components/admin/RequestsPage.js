@@ -209,7 +209,7 @@ function Detail({ r, onBack }) {
               ))}
             </ul>
             {chosen && (
-              <Link href="/admin/orders" className="mt-5 inline-flex h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-700">
+              <Link href="/allwell-tj/orders" className="mt-5 inline-flex h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-700">
                 Go to orders
               </Link>
             )}

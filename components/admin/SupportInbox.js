@@ -9,7 +9,7 @@ import { PRIORITIES, STATUSES } from "@/lib/support-schema";
 import { agentSend, agentUpdate, isTyping, markSeen, setTyping, unreadFor, useChats } from "@/lib/support-store";
 import { useRequests } from "@/lib/local-requests";
 import { useNow } from "@/lib/use-now";
-import { checkAgentMessage, checkUpdate } from "@/app/admin/(panel)/support/actions";
+import { checkAgentMessage, checkUpdate } from "@/app/allwell-tj/(panel)/support/actions";
 
 const VIEWS = [
   { key: "open", label: "Needs reply", match: (c) => c.status === "open" },

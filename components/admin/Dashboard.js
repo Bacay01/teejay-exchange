@@ -160,7 +160,7 @@ export default function Dashboard() {
       <section className="mt-4 rounded-[1.5rem] border border-line bg-paper">
         <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
           <h2 className="font-display text-lg font-bold text-ink">Needs your attention</h2>
-          <Link href="/admin/requests" className="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
+          <Link href="/allwell-tj/requests" className="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
             All requests <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
@@ -180,7 +180,7 @@ export default function Dashboard() {
           <ul className="divide-y divide-line">
             {attention.map((r) => (
               <li key={r.code}>
-                <Link href={r.status === "received" ? `/admin/requests?code=${r.code}` : "/admin/orders"} className="flex items-center gap-4 px-5 py-4 hover:bg-brand-50/40">
+                <Link href={r.status === "received" ? `/allwell-tj/requests?code=${r.code}` : "/allwell-tj/orders"} className="flex items-center gap-4 px-5 py-4 hover:bg-brand-50/40">
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold text-ink">
                       {r.occasion} gift for {r.recipientName || r.relation.toLowerCase()}

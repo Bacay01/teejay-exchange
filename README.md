@@ -34,3 +34,17 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Backend (stage 1: database + admin sign-in)
+
+The database is Postgres (Neon in production) through Drizzle ORM. Admin sign-in is email + password (argon2) + a 6-digit code from an authenticator app. Each device gets its own session (httpOnly cookie, 30 days, sliding), listed in Admin (`/allwell-tj`) → Settings → Signed-in devices. Wrong passwords are limited to 5 per 15 minutes per email (and 20 per IP).
+
+Setup:
+
+1. Copy `.env.example` to `.env.local`, then fill in `DATABASE_URL` (Neon pooled connection string) and `AUTH_SECRET` (`openssl rand -base64 48`).
+2. `npm run db:migrate` creates the tables.
+3. `npm run admin:create` asks for the admin email and password in the terminal.
+4. Sign in at `/allwell-tj/login`. The first time, scan the QR code with an authenticator app.
+5. Add the same `DATABASE_URL` and `AUTH_SECRET` in Vercel → Settings → Environment Variables, and run `npm run db:migrate` against the production database once.
+
+Changed the schema in `db/schema.js`? Run `npm run db:generate` and then `npm run db:migrate`.

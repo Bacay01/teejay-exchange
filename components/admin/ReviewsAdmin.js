@@ -6,7 +6,7 @@ import { Field, inputProps, textareaProps } from "../find/Field";
 import { reviewSchema } from "@/lib/reviews";
 import { fieldErrors } from "@/lib/schemas";
 import { addReview, clearSampleReviews, loadSampleReviews, removeReview, useReviews } from "@/lib/reviews-store";
-import { checkReview } from "@/app/admin/(panel)/settings/actions";
+import { checkReview } from "@/app/allwell-tj/(panel)/settings/actions";
 
 const BLANK = { quote: "", name: "", place: "" };
 

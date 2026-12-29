@@ -1,6 +1,8 @@
 "use client";
 
 import ReviewsAdmin from "./ReviewsAdmin";
+import AdminDevices from "./AdminDevices";
+import ChangePassword from "./ChangePassword";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { PageHead, ago } from "./ui";
@@ -54,7 +56,7 @@ export function SettingsAdmin() {
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
       <PageHead eyebrow="Settings" title="Settings" />
       <div className="mt-8 space-y-2 lg:hidden">
-        {[["/admin/gifts", "Gift catalogue"], ["/admin/customers", "Customers"]].map(([href, label]) => (
+        {[["/allwell-tj/gifts", "Gift catalogue"], ["/allwell-tj/customers", "Customers"]].map(([href, label]) => (
           <Link key={href} href={href} className="flex items-center justify-between rounded-[1.5rem] border border-line bg-paper px-5 py-4 font-semibold text-ink hover:border-brand hover:text-brand">
             {label}
             <ChevronRight className="size-5" aria-hidden />
@@ -85,6 +87,9 @@ export function SettingsAdmin() {
           <button type="button" onClick={clearDemoGifts} className="h-10 rounded-full border border-line px-4 text-sm font-semibold text-body hover:border-gift hover:text-gift">Remove demo gifts</button>
         </div>
       </div>
+
+      <ChangePassword />
+      <AdminDevices />
 
       <ReviewsAdmin />
     </div>

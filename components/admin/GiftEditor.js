@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
-import { ArrowLeft, ImagePlus, Loader2, Star, X } from "lucide-react";
+import { ArrowLeft, Check, ImagePlus, Loader2, Plus, Star, X } from "lucide-react";
 import { Field, inputProps, textareaProps } from "../find/Field";
 import { CATEGORIES, DEFAULT_STANDARD_DAYS, FAST_DAYS, MAX_GIFT_PHOTOS, PERSONALISED_DAYS } from "@/lib/catalog";
 import { OCCASIONS, RECIPIENTS, SECTIONS } from "@/lib/site";
@@ -10,8 +10,9 @@ import { PHOTO_TYPES, MAX_PHOTO_MB } from "@/lib/find-options";
 import { giftSchema } from "@/lib/gift-schema";
 import { fieldErrors } from "@/lib/schemas";
 import { compressImage } from "@/lib/compress-image";
+import { fetchStorePhoto } from "@/app/allwell-tj/(panel)/gifts/import-actions";
 import { newGiftId, saveGift } from "@/lib/gifts-store";
-import { checkGift } from "@/app/admin/(panel)/gifts/actions";
+import { checkGift } from "@/app/allwell-tj/(panel)/gifts/actions";
 
 const BLANK = { name: "", price: "", salePrice: "", category: "", occasions: [], recipients: [], section: "", standardDays: DEFAULT_STANDARD_DAYS, express: false, expressFee: "", expressDays: "", personalized: false, sameDay: false, sameDayFee: "", editorsPick: false, description: "", inStock: true, visible: true, store: "", sourceUrl: "", photos: [] };
 
@@ -57,6 +58,8 @@ export default function GiftEditor({ gift, prefill, onDone }) {
   const ref = prefill?.reference;
   const [errors, setErrors] = useState({});
   const [busyPhoto, setBusyPhoto] = useState(false);
+  const [storeBusy, setStoreBusy] = useState(""); // the store photo being added
+  const [added, setAdded] = useState([]); // store photos already added
   const [pending, start] = useTransition();
   const fileRef = useRef(null);
 
@@ -78,6 +81,33 @@ export default function GiftEditor({ gift, prefill, onDone }) {
     setBusyPhoto(false);
     if (out.length) set("photos", [...form.photos, ...out]);
     if (fileRef.current) fileRef.current.value = "";
+  };
+
+  // Adds one of the store's photos: the server downloads it, then it's shrunk here like any upload
+  const addStorePhotos = async (list) => {
+    let room = MAX_GIFT_PHOTOS - form.photos.length;
+    if (room <= 0) return setErrors((e) => ({ ...e, photos: `${MAX_GIFT_PHOTOS} photos at most. Remove one first.` }));
+    let failed = "";
+    for (const src of list) {
+      if (room <= 0) break;
+      setStoreBusy(src);
+      try {
+        const res = await fetchStorePhoto({ url: src });
+        if (!res.ok) {
+          failed = res.reason;
+          continue;
+        }
+        const blob = await (await fetch(res.dataUrl)).blob();
+        const small = await compressImage(blob, 900, 0.74);
+        setForm((f) => ({ ...f, photos: [...f.photos, small].slice(0, MAX_GIFT_PHOTOS) }));
+        setAdded((a) => [...a, src]);
+        room--;
+      } catch {
+        failed = "Couldn't add a photo. Try again or upload your own.";
+      }
+    }
+    setStoreBusy("");
+    setErrors((e) => ({ ...e, photos: failed || undefined }));
   };
 
   const makeCover = (i) => set("photos", [form.photos[i], ...form.photos.filter((_, j) => j !== i)]);
@@ -110,25 +140,53 @@ export default function GiftEditor({ gift, prefill, onDone }) {
 
       {prefill?.note && <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-800">{prefill.note}</p>}
 
-      {ref && (ref.image || ref.price) && (
-        <section className="flex gap-4 rounded-[1.5rem] border border-dashed border-brand/30 bg-brand-50/50 p-4">
-          {ref.image && (
-            <div className="size-24 shrink-0 overflow-hidden rounded-xl bg-paper">
-              {/* eslint-disable-next-line @next/next/no-img-element -- the shop's photo, shown to the admin only as a reference */}
-              <img src={ref.image} alt="" referrerPolicy="no-referrer" className="size-full object-contain" />
-            </div>
+      {ref && (ref.images?.length || ref.image || ref.price) && (
+        <section className="rounded-[1.5rem] border border-dashed border-brand/30 bg-brand-50/50 p-4 xs:p-5">
+          <p className="font-semibold text-ink">From {ref.store}</p>
+          {ref.price && <p className="mt-1 text-sm text-body">Store price: <strong className="font-semibold text-ink">{ref.currency} {ref.price.toLocaleString("en-GB", { maximumFractionDigits: 2 })}</strong>. Set your own price in naira below.</p>}
+          {(ref.images?.length ? ref.images : ref.image ? [ref.image] : []).length > 0 && (
+            <>
+              {(() => {
+                const all = ref.images?.length ? ref.images : [ref.image];
+                const left = all.filter((src) => !added.includes(src));
+                return (
+                  <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-sm text-body">{all.length > 1 ? `The store has ${all.length} photos. Use all of them, or tap the ones you want.` : "Tap the photo to use it for this gift."}</p>
+                    {left.length > 1 && (
+                      <button type="button" onClick={() => addStorePhotos(left)} disabled={!!storeBusy} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
+                        {storeBusy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Plus className="size-4" aria-hidden />} Use all {left.length}
+                      </button>
+                    )}
+                  </div>
+                );
+              })()}
+              <ul className="mt-3 flex flex-wrap gap-3">
+                {(ref.images?.length ? ref.images : [ref.image]).map((src) => {
+                  const done = added.includes(src);
+                  const busy = storeBusy === src;
+                  return (
+                    <li key={src}>
+                      <button type="button" onClick={() => addStorePhotos([src])} disabled={done || !!storeBusy} aria-label={done ? "Photo added" : "Use this photo"} className="group relative block size-24 overflow-hidden rounded-xl bg-paper ring-1 ring-line hover:ring-2 hover:ring-brand disabled:cursor-default xs:size-28">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- preview straight from the store before it's added */}
+                        <img src={src} alt="" referrerPolicy="no-referrer" className="size-full object-contain" />
+                        <span className={`absolute inset-x-1.5 bottom-1.5 flex h-7 items-center justify-center gap-1 rounded-full text-xs font-semibold ${done ? "bg-brand text-white" : "bg-ink/75 text-white group-hover:bg-brand"}`}>
+                          {busy ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : done ? <Check className="size-3.5" aria-hidden /> : <Plus className="size-3.5" aria-hidden />}
+                          {busy ? "Adding" : done ? "Added" : "Use"}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="mt-3 text-xs leading-relaxed text-muted">These photos belong to {ref.store}. Your own photos of the gift are always the safest choice.</p>
+            </>
           )}
-          <div className="min-w-0 text-sm leading-relaxed">
-            <p className="font-semibold text-ink">From {ref.store}: for your reference only</p>
-            {ref.price && <p className="text-body">Store price: <strong className="font-semibold text-ink">{ref.currency} {ref.price.toLocaleString("en-GB", { maximumFractionDigits: 2 })}</strong>. Set your own price in naira below.</p>}
-            <p className="mt-1 text-muted">This photo isn&apos;t added to your shop. It belongs to the store, so upload your own photo of the gift.</p>
-          </div>
         </section>
       )}
 
       <section className="rounded-[1.5rem] border border-line bg-paper p-5 xs:p-6">
         <p className="text-[15px] font-semibold text-ink">Photos</p>
-        <p className="mt-1 text-sm text-muted">Up to 4. The first one is the cover.</p>
+        <p className="mt-1 text-sm text-muted">Up to {MAX_GIFT_PHOTOS}. The first one is the cover.</p>
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {form.photos.map((src, i) => (
             <li key={src.slice(-32) + i} className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-brand-50">

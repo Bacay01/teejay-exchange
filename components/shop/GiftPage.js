@@ -90,7 +90,7 @@ export default function GiftPage() {
             ))}
           </div>
           {photos.length > 1 && (
-            <div className="mt-3 flex items-center justify-center gap-2 sm:justify-start">
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
               {photos.map((src, i) => (
                 <button key={i} type="button" onClick={() => goTo(i)} aria-label={`Show photo ${i + 1}`} aria-current={slide === i} className={`overflow-hidden rounded-xl transition-all ${slide === i ? "ring-2 ring-brand" : "opacity-60 hover:opacity-100"}`}>
                   <GiftImage src={src} alt="" sizes="64px" className="hidden size-16 sm:block" />

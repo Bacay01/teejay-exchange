@@ -1,6 +1,6 @@
 // TeeJay Exchange service worker: fast repeat visits and an offline page.
-// Rules: never cache admin pages, server actions (POST) or other sites.
-const VERSION = "tj-v1";
+// Rules: only built files and icons are cached; pages always come from the network; never POSTs or other sites.
+const VERSION = "tj-v2";
 const SHELL = ["/offline", "/icons/icon-192.png", "/icons/icon-512.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
@@ -20,7 +20,6 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/admin")) return;
 
   // Built files never change once deployed: cache first
   if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/")) {

@@ -27,7 +27,7 @@ export default function GiftsAdmin() {
     if (shared) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- read the shared link once on arrival
       setImporting(shared.slice(0, 1000));
-      window.history.replaceState(null, "", "/admin/gifts");
+      window.history.replaceState(null, "", "/allwell-tj/gifts");
     }
   }, []);
   const [tab, setTab] = useState("all");

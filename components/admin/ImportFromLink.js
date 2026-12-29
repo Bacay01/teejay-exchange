@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { ArrowLeft, Link2, Loader2 } from "lucide-react";
 import { Field, inputProps } from "../find/Field";
-import { importFromLink } from "@/app/admin/(panel)/gifts/import-actions";
+import { importFromLink } from "@/app/allwell-tj/(panel)/gifts/import-actions";
 
 const firstUrl = (t) => String(t || "").match(/https:\/\/[^\s"'<>]+/)?.[0] ?? String(t || "").trim();
 
@@ -24,7 +24,7 @@ export default function ImportFromLink({ initial = "", onBack, onReady }) {
           const d = res.data;
           onReady({
             fields: { name: d.name, description: d.description, store: d.store, sourceUrl: d.url },
-            reference: { image: d.image, price: d.price, currency: d.currency, store: d.store },
+            reference: { image: d.image, images: d.images?.length ? d.images : d.image ? [d.image] : [], price: d.price, currency: d.currency, store: d.store },
           });
         } else if (res.url) {
           // the shop blocked us: still open the form with the link and store saved
