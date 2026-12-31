@@ -160,7 +160,7 @@ export default function CheckoutPage() {
             <div>
               <label className="flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed text-body">
                 <input type="checkbox" name="consent" checked={f.consent} onChange={(e) => set("consent", e.target.checked)} className="mt-1 size-5 shrink-0 accent-brand" />
-                TeeJay Exchange can message me on WhatsApp to confirm delivery and payment.
+                TeejayGifts can message me on WhatsApp to confirm delivery and payment.
               </label>
               {errors.consent && <p className="mt-2 text-sm font-medium text-error">{errors.consent}</p>}
               <p className="mt-3 pl-8 text-sm text-muted">We only use these details to deliver your gift. <Link href="/privacy" className="font-medium text-brand hover:underline">How we look after them</Link></p>
@@ -211,7 +211,7 @@ export default function CheckoutPage() {
 
 function Placed({ done }) {
   const pay = !!PAYMENT.accountNumber;
-  const msg = `Hi TeeJay Exchange, I just placed an order.\nCode: ${done.code}\n${done.title}${done.card ? "\nWith a greeting card" : ""}\nTotal: ${naira(done.total)}\nGoing to: ${done.city}, ${done.country}${pay ? "\nI'm sending the payment proof now." : ""}`;
+  const msg = `Hi TeejayGifts, I just placed an order.\nCode: ${done.code}\n${done.title}${done.card ? "\nWith a greeting card" : ""}\nTotal: ${naira(done.total)}\nGoing to: ${done.city}, ${done.country}${pay ? "\nI'm sending the payment proof now." : ""}`;
   return (
     <div role="status" className="wrap max-w-lg py-16 text-center">
       <div className="sent-pop mx-auto grid size-16 place-items-center rounded-full bg-brand text-white shadow-lg shadow-brand/30">

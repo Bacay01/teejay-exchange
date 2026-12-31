@@ -164,7 +164,7 @@ export default function AuthFlow({ mode }) {
               <div>
                 <label className="flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed text-body">
                   <input type="checkbox" name="terms" checked={form.terms} onChange={(e) => set("terms", e.target.checked)} aria-invalid={errors.terms ? true : undefined} className="mt-1 size-5 shrink-0 accent-brand" />
-                  I agree that TeeJay Exchange can contact me on WhatsApp about my gifts.
+                  I agree that TeejayGifts can contact me on WhatsApp about my gifts.
                 </label>
                 {errors.terms && <p className="mt-2 text-sm font-medium text-error">{errors.terms}</p>}
               </div>
@@ -202,7 +202,7 @@ export default function AuthFlow({ mode }) {
 
       {stage === "details" && (
         <p className="mt-8 text-center text-[15px] text-body">
-          {isSignup ? "Already have an account? " : "New to TeeJay Exchange? "}
+          {isSignup ? "Already have an account? " : "New to TeejayGifts? "}
           <Link href={isSignup ? "/login" : "/signup"} className="font-semibold text-brand hover:underline">
             {isSignup ? "Sign in" : "Create an account"}
           </Link>

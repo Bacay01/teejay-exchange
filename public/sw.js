@@ -1,4 +1,4 @@
-// TeeJay Exchange service worker: fast repeat visits and an offline page.
+// TeejayGifts service worker: fast repeat visits and an offline page.
 // Rules: only built files and icons are cached; pages always come from the network; never POSTs or other sites.
 const VERSION = "tj-v2";
 const SHELL = ["/offline", "/icons/icon-192.png", "/icons/icon-512.png", "/manifest.webmanifest"];

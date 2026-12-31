@@ -52,7 +52,7 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-paper/55 via-paper/35 to-paper/95" aria-hidden />
 
       <div className="wrap flex min-h-[100svh] flex-col justify-center gap-5 pt-[calc(var(--hdr)+1rem)] pb-4 sm:gap-8 sm:pt-[calc(var(--hdr)+1.5rem)] sm:pb-8 lg:pt-[calc(var(--hdr)+0.75rem)] lg:pb-5 lg:gap-6 3xl:max-w-[96rem]">
-        <h1 id="hero-title" className="sr-only">TeeJay Exchange: gifts delivered to anyone, anywhere in the world</h1>
+        <h1 id="hero-title" className="sr-only">TeejayGifts: gifts delivered to anyone, anywhere in the world</h1>
 
         {/* the card */}
         <div

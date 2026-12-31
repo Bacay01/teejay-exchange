@@ -141,7 +141,7 @@ function SignedIn({ user }) {
                           <div className="flex justify-between gap-4"><dt className="text-muted">For</dt><dd className="text-right font-semibold text-ink">{r.relation}</dd></div>
                         </dl>
                         <a
-                          href={waLink(`Hi TeeJay Exchange, a question about my request ${r.code}.`)}
+                          href={waLink(`Hi TeejayGifts, a question about my request ${r.code}.`)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="mt-5 inline-flex h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-ink hover:border-brand hover:text-brand"

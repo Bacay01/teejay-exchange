@@ -231,7 +231,7 @@ export default function FindForm({ onChange, onSent }) {
                       aria-describedby={errors.consent ? "consent-error" : undefined}
                       className="mt-1 size-5 shrink-0 accent-brand"
                     />
-                    TeeJay Exchange can message me on WhatsApp about this gift.
+                    TeejayGifts can message me on WhatsApp about this gift.
                   </label>
                   {errors.consent && <p id="consent-error" className="mt-2 text-sm font-medium text-error">{errors.consent}</p>}
                   <p className="mt-3 pl-8 text-sm text-muted">We only use these details for your gift. <Link href="/privacy" className="font-medium text-brand hover:underline">How we look after them</Link></p>

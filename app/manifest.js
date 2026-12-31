@@ -1,6 +1,6 @@
 export default function manifest() {
   return {
-    name: "TeeJay Exchange",
+    name: "TeejayGifts",
     short_name: "TeeJay",
     description: "Send a gift to anyone, anywhere in the world.",
     id: "/",

@@ -7,7 +7,7 @@ export async function generateMetadata({ params }) {
   const { id } = await params;
   const g = (await listPublicGifts()).find((x) => x.id === id);
   if (!g) return { title: "Gift" };
-  const description = (g.description || `${g.name}, delivered anywhere in the world by TeeJay Exchange.`).slice(0, 160);
+  const description = (g.description || `${g.name}, delivered anywhere in the world by TeejayGifts.`).slice(0, 160);
   const image = g.photos?.[0];
   return {
     title: g.name,

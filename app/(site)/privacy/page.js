@@ -3,7 +3,7 @@ import { SITE, waLink } from "@/lib/site";
 
 export const metadata = {
   title: "Privacy",
-  description: "What TeeJay Exchange collects when you send a gift, why, who it's shared with, and how to ask us to delete it.",
+  description: "What TeejayGifts collects when you send a gift, why, who it's shared with, and how to ask us to delete it.",
 };
 
 const UPDATED = "31 December 2026";
@@ -112,7 +112,7 @@ export default function Page() {
       <Section title="Talk to us">
         <p>
           Questions about your details? Message us on WhatsApp at{" "}
-          <a href={waLink("Hi TeeJay Exchange, I have a question about my details.")} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">{SITE.whatsappDisplay}</a>{" "}
+          <a href={waLink("Hi TeejayGifts, I have a question about my details.")} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">{SITE.whatsappDisplay}</a>{" "}
           or use our <Link href="/contact" className="font-semibold text-brand hover:underline">contact page</Link>.
         </p>
       </Section>

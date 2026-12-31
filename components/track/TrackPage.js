@@ -175,7 +175,7 @@ export default function TrackPage() {
           </div>
 
           <a
-            href={waLink(`Hi TeeJay Exchange, I have a question about my gift. Code: ${found.code}`)}
+            href={waLink(`Hi TeejayGifts, I have a question about my gift. Code: ${found.code}`)}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-8 inline-flex h-12 items-center gap-2 rounded-full border border-line px-5 text-[15px] font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
@@ -189,7 +189,7 @@ export default function TrackPage() {
       {!found && (
         <p className="mt-8 text-[15px] text-body">
           Lost your code?{" "}
-          <a href={waLink("Hi TeeJay Exchange, I lost my tracking code.")} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
+          <a href={waLink("Hi TeejayGifts, I lost my tracking code.")} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
             Chat with us
           </a>{" "}
           or{" "}

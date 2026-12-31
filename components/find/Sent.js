@@ -22,7 +22,7 @@ export default function Sent({ result }) {
   };
 
   const message = [
-    `Hi TeeJay Exchange, I just sent a gift request.`,
+    `Hi TeejayGifts, I just sent a gift request.`,
     `Code: ${code}`,
     `For: ${[data.gender, data.relation].filter(Boolean).join(", ")}${data.recipientName ? ` (${data.recipientName})` : ""}, ${data.occasion}`,
     `Ship to: ${formatAddress(data)}`,

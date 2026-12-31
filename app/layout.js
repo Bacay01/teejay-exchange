@@ -15,12 +15,12 @@ const montserrat = Montserrat({
 
 export const metadata = {
   title: {
-    default: "TeeJay Exchange: Gifts delivered worldwide",
-    template: "%s · TeeJay Exchange",
+    default: "TeejayGifts: Gifts delivered worldwide",
+    template: "%s · TeejayGifts",
   },
   description:
     "Send a gift to anyone, anywhere in the world. Tell us who it's for and your budget, see real photos, and we deliver it to their door.",
-  applicationName: "TeeJay Exchange",
+  applicationName: "TeejayGifts",
   appleWebApp: { capable: true, title: "TeeJay", statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };

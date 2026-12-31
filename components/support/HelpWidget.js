@@ -119,7 +119,7 @@ function Top({ title, sub, onBack, onClose }) {
 function ChatList({ chats, onOpen, onNew, onClose }) {
   return (
     <>
-      <Top title="Help" sub="Chat with TeeJay Exchange" onClose={onClose} />
+      <Top title="Help" sub="Chat with TeejayGifts" onClose={onClose} />
       <div className="flex-1 overflow-y-auto overscroll-contain p-3">
         <ul className="space-y-2">
           {chats.map((c) => {

@@ -24,7 +24,7 @@ export default function ContactForm() {
           tab?.close();
           return setErrors(res.errors);
         }
-        const url = waLink(`Hi TeeJay Exchange, this is ${res.name}.\n\n${res.message}`);
+        const url = waLink(`Hi TeejayGifts, this is ${res.name}.\n\n${res.message}`);
         if (tab) tab.location.href = url;
         else window.location.href = url;
       } catch {

@@ -139,7 +139,7 @@ function Detail({ r, onBack }) {
             <Row label="WhatsApp" value={`+${r.phone}`} />
             <Row label="Email" value={r.email} />
           </dl>
-          <a href={wa(r.phone, `Hi ${r.name?.split(" ")[0] || "there"}, this is TeeJay Exchange about your gift request ${r.code}.`)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-10 items-center gap-2 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-700">
+          <a href={wa(r.phone, `Hi ${r.name?.split(" ")[0] || "there"}, this is TeejayGifts about your gift request ${r.code}.`)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-10 items-center gap-2 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-700">
             <MessageCircle className="size-4" aria-hidden /> Message on WhatsApp
           </a>
         </div>

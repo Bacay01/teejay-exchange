@@ -69,7 +69,7 @@ export default function AdminLogin() {
         <div className="flex items-center gap-3">
           <TJMark className="h-10 w-auto text-brand" />
           <div>
-            <p className="font-display text-base font-bold text-ink">TEEJAY EXCHANGE</p>
+            <p className="font-display text-base font-bold text-ink">TeejayGifts</p>
             <p className="text-xs font-medium text-muted">Admin</p>
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function AdminLogin() {
               <div>
                 <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand"><Smartphone className="size-6" aria-hidden /></span>
                 <h1 className="mt-4 font-display text-2xl font-bold text-ink">Enter your code</h1>
-                <p className="mt-2 text-[15px] leading-relaxed text-body">Open your authenticator app and type the 6-digit code for TeeJay Exchange.</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-body">Open your authenticator app and type the 6-digit code for TeejayGifts.</p>
               </div>
             )}
             <Field id="code" label="6-digit code" error={errors.code}>

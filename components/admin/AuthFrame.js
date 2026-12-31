@@ -10,7 +10,7 @@ export default function AuthFrame({ children }) {
         <div className="flex items-center gap-3">
           <TJMark className="h-10 w-auto text-brand" />
           <div>
-            <p className="font-display text-base font-bold text-ink">TEEJAY EXCHANGE</p>
+            <p className="font-display text-base font-bold text-ink">TeejayGifts</p>
             <p className="text-xs font-medium text-muted">Admin</p>
           </div>
         </div>

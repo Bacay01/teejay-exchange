@@ -46,7 +46,7 @@ export default function AdminShell({ email, children }) {
     <div className="min-h-dvh bg-brand-50/50">
       {/* Expanding icon rail: icons only, labels slide out on hover or keyboard focus */}
       <aside className="group/rail fixed inset-y-0 left-0 z-40 hidden w-[4.5rem] flex-col overflow-hidden border-r border-line bg-paper py-5 transition-[width,box-shadow] duration-300 ease-out hover:w-60 hover:shadow-2xl focus-within:w-60 focus-within:shadow-2xl lg:flex">
-        <Link href="/allwell-tj" className="mx-4 flex h-10 items-center gap-3 rounded-xl" aria-label="TeeJay Exchange admin">
+        <Link href="/allwell-tj" className="mx-4 flex h-10 items-center gap-3 rounded-xl" aria-label="TeejayGifts admin">
           <TJMark className="h-8 w-10 shrink-0 text-brand" />
           <span className="font-display text-sm font-bold whitespace-nowrap text-ink opacity-0 transition-opacity duration-200 group-hover/rail:opacity-100 group-focus-within/rail:opacity-100">
             TEEJAY ADMIN

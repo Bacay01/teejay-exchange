@@ -26,9 +26,9 @@ export default function Footer() {
     <footer className="border-t border-line bg-brand-50/40 pb-[env(safe-area-inset-bottom)]">
       <div className="wrap grid grid-cols-2 gap-x-6 gap-y-12 py-14 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:py-16">
         <div className="col-span-2 lg:col-span-1">
-          <Link href="/" className="inline-flex items-center gap-2.5" aria-label="TeeJay Exchange, home">
+          <Link href="/" className="inline-flex items-center gap-2.5" aria-label="TeejayGifts, home">
             <TJMark className="h-9 w-auto text-brand" />
-            <span className="font-display text-base font-bold tracking-[-0.01em] text-ink">TEEJAY EXCHANGE</span>
+            <span className="font-display text-base font-bold tracking-[-0.01em] text-ink">TeejayGifts</span>
           </Link>
           <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-body">
             We find, buy and deliver gifts to the people you love, anywhere in the world.
@@ -66,7 +66,7 @@ export default function Footer() {
 
       <div className="border-t border-line">
         <div className="wrap flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© TeeJay Exchange</p>
+          <p>© TeejayGifts</p>
           <p>
             Gifts delivered worldwide · <Link href="/privacy" className="hover:text-brand">Privacy</Link> · <Link href="/credits" className="hover:text-brand">Photo credits</Link>
           </p>

@@ -4,7 +4,7 @@ import ContactForm from "@/components/ContactForm";
 import TJMark from "@/components/brand/TJMark";
 import { SITE, waLink } from "@/lib/site";
 
-export const metadata = { title: "Contact", description: "Talk to TeeJay Exchange on WhatsApp." };
+export const metadata = { title: "Contact", description: "Talk to TeejayGifts on WhatsApp." };
 
 export default function Page() {
   return (

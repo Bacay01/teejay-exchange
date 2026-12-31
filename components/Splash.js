@@ -65,7 +65,7 @@ export default function Splash() {
         </div>
         <div className="splash-word">
           <p className="font-display text-xl font-bold tracking-[-0.01em] text-ink xs:text-2xl">
-            TEEJAY EXCHANGE
+            TeejayGifts
           </p>
           <p className="mt-1 text-sm font-medium text-muted">Gifts delivered worldwide</p>
         </div>

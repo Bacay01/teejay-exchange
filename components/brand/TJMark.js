@@ -1,4 +1,4 @@
-// The TeeJay Exchange "TJ" mark, rebuilt from the original logo (viewBox 355 x 468).
+// The TeejayGifts "TJ" mark, rebuilt from the original logo (viewBox 355 x 468).
 export const TJ_PATHS = {
   bar: "M0 0H355V96H0Z",
   stem: "M129.5 95H225.5V290.5A48 48 0 0 1 129.5 290.5Z",
