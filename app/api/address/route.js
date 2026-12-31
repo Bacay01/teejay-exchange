@@ -10,13 +10,20 @@ const NO_STORE = { "Cache-Control": "private, no-store" };
 const DAILY_CAP = 2700;
 const none = (extra = {}) => NextResponse.json({ ok: true, results: [], ...extra }, { headers: NO_STORE });
 
-// Geoapify writes "Lagos State", "Greater Accra Region"; our lists say "Lagos", "Greater Accra".
-function matchRegion(fmt, raw) {
-  if (!fmt.region || !raw) return "";
-  if (!fmt.region.options) return raw;
+// Geoapify writes "Lagos State", "Greater Accra Region", "County Dublin"; our lists say "Lagos", "Greater Accra", "Dublin".
+// In the UK and Ireland the county is the useful part (their "state" is England / Leinster).
+const COUNTY_FIRST = new Set(["United Kingdom", "Ireland"]);
+function matchRegion(fmt, country, r) {
+  if (!fmt.region) return "";
+  const candidates = COUNTY_FIRST.has(country) ? [r.county] : [r.state, r.state_code, r.county];
+  const found = candidates.filter(Boolean);
+  if (!fmt.region.options) return found[0] || "";
   const clean = (s) => s.toLowerCase().replace(/\s+(state|region|province|county|emirate)$/, "").replace(/^county\s+/, "").trim();
-  const want = clean(raw);
-  return fmt.region.options.find((o) => clean(o) === want) || "";
+  for (const raw of found) {
+    const hit = fmt.region.options.find((o) => clean(o) === clean(raw));
+    if (hit) return hit;
+  }
+  return "";
 }
 
 export async function GET(request) {
@@ -66,7 +73,7 @@ export async function GET(request) {
       label: label.slice(0, 160),
       street: street.slice(0, 120),
       city: (r.city || r.town || r.village || r.suburb || r.county || "").slice(0, 80),
-      state: matchRegion(fmt, r.state || r.state_code || ""),
+      state: matchRegion(fmt, country, r).slice(0, 80),
       postcode: fmt.postcode ? String(r.postcode || "").slice(0, 12) : "",
     });
   }
