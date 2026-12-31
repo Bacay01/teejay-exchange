@@ -15,6 +15,13 @@
       "when": 1798486039417,
       "tag": "0001_admin_resets",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798670127484,
+      "tag": "0002_gifts_photos",
+      "breakpoints": true
     }
   ]
 }

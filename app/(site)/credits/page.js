@@ -6,7 +6,8 @@ const nice = (f) => f.replace(".jpg", "").replace(/-/g, " ");
 
 export default function Page() {
   return (
-    <section className="wrap max-w-3xl pt-10 pb-20 sm:pt-14">
+    <section className="wrap pt-10 pb-20 sm:pt-14">
+      <div className="mx-auto max-w-3xl">
       <h1 className="font-display text-[clamp(1.9rem,1.2rem+3vw,3rem)] font-bold tracking-[-0.025em] text-ink">Photo credits</h1>
       <p className="mt-4 leading-relaxed text-body">
         The sample photos on this site come from{" "}
@@ -26,6 +27,7 @@ export default function Page() {
           </ul>
         </div>
       ))}
+      </div>
     </section>
   );
 }

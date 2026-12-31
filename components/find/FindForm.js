@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, useTransition } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
@@ -9,7 +10,8 @@ import PhotoPicker from "./PhotoPicker";
 import Sent from "./Sent";
 import { createRequest } from "@/app/(site)/find/actions";
 import { saveRequest } from "@/lib/local-requests";
-import { requestSchema, fieldErrors, STEP_FIELDS } from "@/lib/schemas";
+import { requestBase, requestSchema, fieldErrors, STEP_FIELDS } from "@/lib/schemas";
+import { addressErrors } from "@/lib/address-formats";
 import AddressFields from "../AddressFields";
 import { AGES, BUDGETS, GENDERS, OCCASION_LABELS, RELATIONS } from "@/lib/find-options";
 
@@ -17,7 +19,7 @@ const STEPS = ["About them", "Where it's going", "Budget and ideas", "Your detai
 
 const EMPTY = {
   gender: "", relation: "", age: "", occasion: "", recipientName: "",
-  street: "", address2: "", state: "", city: "", country: "", neededBy: "",
+  street: "", address2: "", state: "", city: "", postcode: "", country: "", neededBy: "",
   budget: "", likes: "",
   name: "", phone: "", email: "", consent: false,
 };
@@ -41,6 +43,13 @@ export default function FindForm({ onChange, onSent }) {
     onChange?.(next);
     if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
   };
+  // several fields at once (e.g. picking a suggested address fills street, city, state and postcode)
+  const setMany = (patch) => {
+    const next = { ...data, ...patch };
+    setData(next);
+    onChange?.(next);
+    setErrors((e) => ({ ...e, ...Object.fromEntries(Object.keys(patch).map((k) => [k, undefined])) }));
+  };
 
   const focusFirstError = (errs) => {
     requestAnimationFrame(() => {
@@ -52,7 +61,8 @@ export default function FindForm({ onChange, onSent }) {
 
   const checkStep = (i) => {
     const pick = Object.fromEntries(STEP_FIELDS[i].map((k) => [k, true]));
-    return fieldErrors(requestSchema.pick(pick).safeParse(data));
+    const errs = fieldErrors(requestBase.pick(pick).safeParse(data));
+    return STEP_FIELDS[i].includes("country") ? { ...addressErrors(data), ...errs } : errs;
   };
 
   const go = (to) => {
@@ -104,6 +114,7 @@ export default function FindForm({ onChange, onSent }) {
           street: data.street.trim(),
           address2: data.address2.trim(),
           state: data.state.trim(),
+          postcode: data.postcode.trim(),
           city: data.city.trim(),
           country: data.country,
           budget: data.budget,
@@ -180,7 +191,7 @@ export default function FindForm({ onChange, onSent }) {
 
             {step === 1 && (
               <>
-                <AddressFields value={data} set={set} errors={errors} countryLabel="Which country are we sending to?" />
+                <AddressFields value={data} set={set} setMany={setMany} errors={errors} countryLabel="Which country are we sending to?" />
                 <Field id="neededBy" label="When should it arrive?" optional hint="Leave empty if there's no rush." error={errors.neededBy}>
                   <input {...field("neededBy", true)} type="date" min={today()} suppressHydrationWarning value={data.neededBy} onChange={(e) => set("neededBy", e.target.value)} />
                 </Field>
@@ -223,6 +234,7 @@ export default function FindForm({ onChange, onSent }) {
                     TeeJay Exchange can message me on WhatsApp about this gift.
                   </label>
                   {errors.consent && <p id="consent-error" className="mt-2 text-sm font-medium text-error">{errors.consent}</p>}
+                  <p className="mt-3 pl-8 text-sm text-muted">We only use these details for your gift. <Link href="/privacy" className="font-medium text-brand hover:underline">How we look after them</Link></p>
                 </div>
               </>
             )}

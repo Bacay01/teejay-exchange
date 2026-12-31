@@ -152,7 +152,7 @@ function Detail({ r, onBack }) {
             <Row label="Ship to" value={formatAddress(r)} />
             <Row label="Arrive by" value={r.neededBy} />
             <Row label="Budget" value={r.budget} />
-            <Row label="Pictures" value={r.photos ? `${r.photos} (uploads come with the backend)` : ""} />
+            <Row label="Pictures" value={r.photos ? `${r.photos} (the customer will share them on WhatsApp)` : ""} />
           </dl>
         </div>
         {r.items && (

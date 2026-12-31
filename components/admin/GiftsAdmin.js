@@ -1,14 +1,16 @@
 "use client";
 
 import { SECTIONS } from "@/lib/site";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Link2, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import GiftEditor from "./GiftEditor";
 import ImportFromLink from "./ImportFromLink";
 import GiftImage from "../shop/GiftImage";
 import { PageHead, naira } from "./ui";
 import { CATEGORIES, labelOf, priceNow } from "@/lib/catalog";
-import { loadDemoGifts, removeGift, setVisible, useGifts } from "@/lib/gifts-store";
+import { useGifts } from "@/lib/gifts-store";
+import { addSampleGifts, removeGift, toggleGiftVisible } from "@/app/allwell-tj/(panel)/gifts/actions";
 
 const TABS = [
   { key: "all", label: "All", match: () => true },
@@ -18,6 +20,21 @@ const TABS = [
 
 export default function GiftsAdmin() {
   const gifts = useGifts();
+  const router = useRouter();
+  const [busy, startBusy] = useTransition();
+  const [actionError, setActionError] = useState("");
+  // runs a server action, then reloads the list from the database
+  const run = (fn) =>
+    startBusy(async () => {
+      setActionError("");
+      try {
+        const res = await fn();
+        if (res && res.ok === false) setActionError("That didn't work. Refresh the page and try again.");
+      } catch {
+        setActionError("Couldn't reach the server. Check your connection and try again.");
+      }
+      router.refresh();
+    });
   const [editing, setEditing] = useState(null); // null | "new" | gift | { prefill }
   const [importing, setImporting] = useState(null); // null | "" | shared link
 
@@ -63,7 +80,7 @@ export default function GiftsAdmin() {
           key={isPrefill ? "prefill" : editing === "new" ? "new" : editing.id}
           gift={editing === "new" || isPrefill ? null : editing}
           prefill={isPrefill ? editing.prefill : undefined}
-          onDone={() => setEditing(null)}
+          onDone={() => { setEditing(null); router.refresh(); }}
         />
       </div>
     );
@@ -97,13 +114,15 @@ export default function GiftsAdmin() {
         </label>
       </div>
 
+      {actionError && <p role="alert" className="mt-4 rounded-2xl bg-gift/10 px-4 py-3 text-sm font-medium text-gift">{actionError}</p>}
+
       {gifts.length === 0 ? (
         <div className="mt-8 rounded-[1.5rem] border border-dashed border-line bg-paper px-6 py-14 text-center">
           <p className="font-display text-lg font-bold text-ink">No gifts yet</p>
           <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-body">Add your first gift with photos and a price. It shows in the shop straight away.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             <button type="button" onClick={() => setEditing("new")} className="h-11 rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-700">Add a gift</button>
-            <button type="button" onClick={loadDemoGifts} className="h-11 rounded-full border border-line px-5 text-sm font-semibold text-body hover:border-brand hover:text-brand">Load demo gifts</button>
+            <button type="button" onClick={() => run(addSampleGifts)} disabled={busy} className="h-11 rounded-full border border-line px-5 text-sm font-semibold text-body hover:border-brand hover:text-brand disabled:opacity-60">Load sample gifts</button>
           </div>
         </div>
       ) : (
@@ -128,11 +147,11 @@ export default function GiftsAdmin() {
                   <button type="button" onClick={() => setEditing(g)} className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-brand-50 text-xs font-semibold text-brand hover:bg-brand hover:text-white">
                     <Pencil className="size-3.5" aria-hidden /> Edit
                   </button>
-                  <button type="button" onClick={() => setVisible(g.id, !g.visible)} aria-label={g.visible ? `Hide ${g.name}` : `Show ${g.name}`} className="grid size-9 place-items-center rounded-full border border-line text-muted hover:border-brand hover:text-brand">
+                  <button type="button" onClick={() => run(() => toggleGiftVisible({ id: g.id, visible: !g.visible }))} disabled={busy} aria-label={g.visible ? `Hide ${g.name}` : `Show ${g.name}`} className="grid size-9 place-items-center rounded-full border border-line text-muted hover:border-brand hover:text-brand">
                     {g.visible ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
                   </button>
                   {confirm === g.id ? (
-                    <button type="button" onClick={() => { removeGift(g.id); setConfirm(null); }} onBlur={() => setConfirm(null)} autoFocus className="h-9 rounded-full bg-gift px-3 text-xs font-semibold text-white">Delete?</button>
+                    <button type="button" onClick={() => { run(() => removeGift({ id: g.id })); setConfirm(null); }} onBlur={() => setConfirm(null)} autoFocus className="h-9 rounded-full bg-gift px-3 text-xs font-semibold text-white">Delete?</button>
                   ) : (
                     <button type="button" onClick={() => setConfirm(g.id)} aria-label={`Delete ${g.name}`} className="grid size-9 place-items-center rounded-full border border-line text-muted hover:border-gift hover:text-gift">
                       <Trash2 className="size-4" aria-hidden />

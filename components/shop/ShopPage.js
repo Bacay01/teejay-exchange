@@ -236,7 +236,7 @@ export default function ShopPage() {
       <h1 className="mt-2 font-display text-[clamp(1.9rem,1.2rem+3vw,3rem)] leading-[1.08] font-bold tracking-[-0.025em] text-ink">{title}</h1>
       <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-body">
         {f.sameday === "1"
-          ? `Fresh flowers, cakes and treats delivered today in the ${SAME_DAY_PLACES}, by local couriers like DoorDash and Uber Eats.`
+          ? `Fresh flowers, cakes and treats delivered today in the ${SAME_DAY_PLACES}.`
           : f.personal === "1"
           ? `Made with their name, a date or a short message. Personalised gifts take ${PERSONALISED_DAYS}.`
           : f.express === "1"

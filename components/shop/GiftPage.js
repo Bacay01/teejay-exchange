@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { ArrowLeft, Check, Clock, Heart, Minus, Plus, ShoppingBag, Truck, Zap } from "lucide-react";
-import TJMark from "../brand/TJMark";
 import GiftImage from "./GiftImage";
 import GiftCard from "./GiftCard";
 import { naira } from "../admin/ui";
@@ -149,7 +148,7 @@ export default function GiftPage() {
             <p className="mt-2.5 text-sm text-muted">
               {options.length > 1 ? "Standard delivery is included. Faster options cost a little more." : "Delivery is included in the price."}
               {options.some((o) => o.key === "express") && " Fast delivery is for the USA only."}
-              {options.some((o) => o.key === "same-day") && ` Same-day is for fresh and edible gifts in the ${SAME_DAY_PLACES}, delivered by local couriers like DoorDash and Uber Eats.`}
+              {options.some((o) => o.key === "same-day") && ` Same-day is for fresh and edible gifts in the ${SAME_DAY_PLACES}.`}
               {g.personalized && ` Personalised gifts are made for you, so they take ${PERSONALISED_DAYS}.`}
             </p>
           </fieldset>
@@ -174,15 +173,6 @@ export default function GiftPage() {
               {noteError && <p id="note-error" className="mt-2 text-sm font-medium text-error">{noteError}</p>}
             </div>
           )}
-
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-dashed border-brand/30 px-4 py-3.5">
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-50"><TJMark className="h-4.5 w-auto text-brand" /></span>
-            <span className="min-w-[8rem] flex-1">
-              <span className="block font-semibold text-ink">Hand-tied ribbon</span>
-              <span className="block text-sm text-muted">Finished in our signature TeeJay blue</span>
-            </span>
-            <span className="shrink-0 basis-full pl-13 text-[11px] font-bold tracking-[0.12em] text-gift uppercase xs:basis-auto xs:pl-0">Complimentary</span>
-          </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <div className="inline-flex h-13 items-center rounded-full border border-line" role="group" aria-label="Quantity">

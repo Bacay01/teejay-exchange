@@ -41,3 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /_to_delete
+
+# local photo uploads (dev only; production uses Cloudinary)
+/.data

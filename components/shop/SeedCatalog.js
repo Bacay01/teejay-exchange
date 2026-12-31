@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import { ensureCatalog } from "@/lib/gifts-store";
 import { ensureReviews } from "@/lib/reviews-store";
 
+// Sample reviews still live in the browser until reviews move to the database (stage 2, part 4).
 export default function SeedCatalog() {
   useEffect(() => {
-    ensureCatalog();
     ensureReviews();
   }, []);
   return null;

@@ -7,7 +7,8 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { PageHead, ago } from "./ui";
 import { clearDemo, loadDemo, useRequests } from "@/lib/local-requests";
-import { clearDemoGifts, loadDemoGifts } from "@/lib/gifts-store";
+import { addSampleGifts, removeSampleGifts } from "@/app/allwell-tj/(panel)/gifts/actions";
+import { useRouter } from "next/navigation";
 import { SITE } from "@/lib/site";
 import { WELCOME_GIFT } from "../WelcomeGift";
 
@@ -52,6 +53,7 @@ export function CustomersAdmin() {
 }
 
 export function SettingsAdmin() {
+  const router = useRouter();
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
       <PageHead eyebrow="Settings" title="Settings" />
@@ -75,16 +77,16 @@ export function SettingsAdmin() {
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-sm text-muted">These become editable when the backend is ready.</p>
+      <p className="mt-3 text-sm text-muted">To change any of these, message your developer.</p>
 
       <div className="mt-10 rounded-[1.5rem] border border-line bg-paper p-5">
         <p className="font-semibold text-ink">Demo data</p>
-        <p className="mt-1 text-sm text-body">Add or remove demo requests and demo gifts on this device.</p>
+        <p className="mt-1 text-sm text-body">Demo requests are on this device only. Sample gifts go in the real shop for everyone, so remove them once your own gifts are in.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <button type="button" onClick={loadDemo} className="h-10 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-700">Load demo requests</button>
           <button type="button" onClick={clearDemo} className="h-10 rounded-full border border-line px-4 text-sm font-semibold text-body hover:border-gift hover:text-gift">Remove demo requests</button>
-          <button type="button" onClick={loadDemoGifts} className="h-10 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-700">Load demo gifts</button>
-          <button type="button" onClick={clearDemoGifts} className="h-10 rounded-full border border-line px-4 text-sm font-semibold text-body hover:border-gift hover:text-gift">Remove demo gifts</button>
+          <button type="button" onClick={async () => { await addSampleGifts(); router.refresh(); }} className="h-10 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-700">Load sample gifts</button>
+          <button type="button" onClick={async () => { await removeSampleGifts(); router.refresh(); }} className="h-10 rounded-full border border-line px-4 text-sm font-semibold text-body hover:border-gift hover:text-gift">Remove sample gifts</button>
         </div>
       </div>
 

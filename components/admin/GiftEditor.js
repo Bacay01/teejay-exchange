@@ -11,8 +11,22 @@ import { giftSchema } from "@/lib/gift-schema";
 import { fieldErrors } from "@/lib/schemas";
 import { compressImage } from "@/lib/compress-image";
 import { fetchStorePhoto } from "@/app/allwell-tj/(panel)/gifts/import-actions";
-import { newGiftId, saveGift } from "@/lib/gifts-store";
-import { checkGift } from "@/app/allwell-tj/(panel)/gifts/actions";
+import { saveGift } from "@/app/allwell-tj/(panel)/gifts/actions";
+
+// A photo in the form is either a new picture (data URL, not uploaded yet)
+// or one already stored: { id, url } for uploads, { site, url } for the sample photos.
+const srcOf = (p) => (typeof p === "string" ? p : p.url);
+const fromSaved = (g) => (g.photoRefs || []).map((p) => (p.id ? { id: p.id, url: p.url } : { site: p.url, url: p.url }));
+
+async function uploadPhoto(dataUrl) {
+  const blob = await (await fetch(dataUrl)).blob();
+  const body = new FormData();
+  body.append("file", blob, "photo.jpg");
+  const res = await fetch("/api/admin/photos", { method: "POST", body });
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok || !out.ok) throw new Error(out.reason || "Couldn't upload a photo. Try again.");
+  return out.photo;
+}
 
 const BLANK = { name: "", price: "", salePrice: "", category: "", occasions: [], recipients: [], section: "", standardDays: DEFAULT_STANDARD_DAYS, express: false, expressFee: "", expressDays: "", personalized: false, sameDay: false, sameDayFee: "", editorsPick: false, description: "", inStock: true, visible: true, store: "", sourceUrl: "", photos: [] };
 
@@ -52,7 +66,7 @@ function Multi({ legend, options, value, onChange, error, name }) {
 export default function GiftEditor({ gift, prefill, onDone }) {
   const [form, setForm] = useState(
     gift
-      ? { ...BLANK, ...gift, price: String(gift.price ?? ""), salePrice: gift.salePrice ? String(gift.salePrice) : "", expressFee: gift.expressFee ? String(gift.expressFee) : "", expressDays: "", sameDayFee: gift.sameDayFee ? String(gift.sameDayFee) : "" }
+      ? { ...BLANK, ...gift, photos: fromSaved(gift), price: String(gift.price ?? ""), salePrice: gift.salePrice ? String(gift.salePrice) : "", expressFee: gift.expressFee ? String(gift.expressFee) : "", expressDays: "", sameDayFee: gift.sameDayFee ? String(gift.sameDayFee) : "" }
       : { ...BLANK, ...(prefill?.fields || {}) }
   );
   const ref = prefill?.reference;
@@ -61,6 +75,7 @@ export default function GiftEditor({ gift, prefill, onDone }) {
   const [storeBusy, setStoreBusy] = useState(""); // the store photo being added
   const [added, setAdded] = useState([]); // store photos already added
   const [pending, start] = useTransition();
+  const [uploading, setUploading] = useState(""); // "Uploading photo 2 of 5"
   const fileRef = useRef(null);
 
   const set = (k, v) => {
@@ -76,7 +91,7 @@ export default function GiftEditor({ gift, prefill, onDone }) {
     for (const f of picked) {
       if (!PHOTO_TYPES.includes(f.type)) { setErrors((e) => ({ ...e, photos: "Use JPG, PNG or WEBP pictures." })); continue; }
       if (f.size > MAX_PHOTO_MB * 1024 * 1024) { setErrors((e) => ({ ...e, photos: `Each picture must be under ${MAX_PHOTO_MB} MB.` })); continue; }
-      try { out.push(await compressImage(f, 900, 0.74)); } catch {}
+      try { out.push(await compressImage(f, 1600, 0.85)); } catch {}
     }
     setBusyPhoto(false);
     if (out.length) set("photos", [...form.photos, ...out]);
@@ -98,7 +113,7 @@ export default function GiftEditor({ gift, prefill, onDone }) {
           continue;
         }
         const blob = await (await fetch(res.dataUrl)).blob();
-        const small = await compressImage(blob, 900, 0.74);
+        const small = await compressImage(blob, 1600, 0.85);
         setForm((f) => ({ ...f, photos: [...f.photos, small].slice(0, MAX_GIFT_PHOTOS) }));
         setAdded((a) => [...a, src]);
         room--;
@@ -123,10 +138,34 @@ export default function GiftEditor({ gift, prefill, onDone }) {
       return;
     }
     start(async () => {
-      const res = await checkGift(payload);
+      // 1. upload the new pictures (each one once, even if saving is tried again)
+      let list = form.photos;
+      const fresh = list.filter((p) => typeof p === "string").length;
+      let n = 0;
+      try {
+        for (let i = 0; i < list.length; i++) {
+          if (typeof list[i] !== "string") continue;
+          setUploading(`Uploading photo ${++n} of ${fresh}`);
+          const up = await uploadPhoto(list[i]);
+          list = list.map((p, j) => (j === i ? up : p));
+          setForm((f) => ({ ...f, photos: list }));
+        }
+      } catch (err) {
+        setUploading("");
+        return setErrors({ photos: err.message });
+      }
+      setUploading("Saving");
+      // 2. save the gift: the server checks everything again
+      const photoIds = list.map((p) => (p.site ? `site:${p.site}` : p.id));
+      const { photos: _p, ...fields } = payload;
+      let res;
+      try {
+        res = await saveGift({ ...fields, id: gift?.id ?? null, photoIds });
+      } catch {
+        res = { ok: false, errors: { form: "Couldn't reach the server. Check your connection and try again." } };
+      }
+      setUploading("");
       if (!res.ok) return setErrors(res.errors);
-      const ok = saveGift({ ...res.gift, id: gift?.id || newGiftId(), photos: form.photos, sample: false });
-      if (!ok) return setErrors({ form: "This browser is out of space for photos. Remove a few gifts or use smaller photos. (The backend removes this limit.)" });
       onDone();
     });
   };
@@ -188,10 +227,10 @@ export default function GiftEditor({ gift, prefill, onDone }) {
         <p className="text-[15px] font-semibold text-ink">Photos</p>
         <p className="mt-1 text-sm text-muted">Up to {MAX_GIFT_PHOTOS}. The first one is the cover.</p>
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {form.photos.map((src, i) => (
-            <li key={src.slice(-32) + i} className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-brand-50">
+          {form.photos.map((p, i) => (
+            <li key={srcOf(p).slice(-32) + i} className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-brand-50">
               {/* eslint-disable-next-line @next/next/no-img-element -- admin's own upload */}
-              <img src={src} alt="" className="size-full object-cover" />
+              <img src={srcOf(p)} alt="" className="size-full object-cover" />
               {i === 0 ? (
                 <span className="absolute bottom-2 left-2 rounded-full bg-ink/75 px-2 py-0.5 text-[11px] font-semibold text-white">Cover</span>
               ) : (
@@ -290,7 +329,7 @@ export default function GiftEditor({ gift, prefill, onDone }) {
         )}
         <Toggle
           label="Offer same-day delivery"
-          hint="Only for fresh or edible gifts (flowers, cakes, treats). Delivered today in the USA, Canada, UK and Australia by local couriers like DoorDash or Uber Eats."
+          hint="Only for fresh or edible gifts (flowers, cakes, treats). Delivered today in the USA, Canada, UK and Australia."
           checked={form.sameDay}
           onChange={(v) => set("sameDay", v)}
         />
@@ -312,7 +351,7 @@ export default function GiftEditor({ gift, prefill, onDone }) {
       <div className="sticky bottom-20 z-10 flex gap-3 lg:bottom-4">
         <button type="submit" disabled={pending || busyPhoto} className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-white shadow-lg shadow-brand/20 hover:bg-brand-700 disabled:opacity-60 sm:flex-none">
           {pending && <Loader2 className="size-5 animate-spin" aria-hidden />}
-          {gift ? "Save changes" : "Add gift"}
+          <span aria-live="polite">{uploading || (gift ? "Save changes" : "Add gift")}</span>
         </button>
         <button type="button" onClick={onDone} className="h-12 rounded-full border border-line bg-paper px-5 font-semibold text-body hover:border-brand hover:text-brand">Cancel</button>
       </div>

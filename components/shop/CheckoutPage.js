@@ -10,6 +10,7 @@ import { naira } from "../admin/ui";
 import { useCartLines } from "./CartPage";
 import { SAME_DAY_PLACES, deliveryText } from "@/lib/catalog";
 import { orderSchema } from "@/lib/gift-schema";
+import { addressErrors } from "@/lib/address-formats";
 import { fieldErrors } from "@/lib/schemas";
 import { clearCart, useCart } from "@/lib/cart";
 import { saveRequest } from "@/lib/local-requests";
@@ -39,12 +40,16 @@ export default function CheckoutPage() {
   }
 
   const f = form ?? {
-    recipientName: "", street: "", address2: "", state: "", city: "", country: "", recipientPhone: "", cardMessage: "",
+    recipientName: "", street: "", address2: "", state: "", city: "", postcode: "", country: "", recipientPhone: "", cardMessage: "",
     name: user?.name || "", phone: user?.phone || "", email: user?.email || "", consent: false,
   };
   const set = (k, v) => {
     setForm({ ...f, [k]: v });
     if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));
+  };
+  const setMany = (patch) => {
+    setForm({ ...f, ...patch });
+    setErrors((e) => ({ ...e, ...Object.fromEntries(Object.keys(patch).map((k) => [k, undefined])) }));
   };
   const fp = (id, hint) => inputProps(id, errors[id], hint);
 
@@ -53,7 +58,8 @@ export default function CheckoutPage() {
     const payload = { ...f, items: cart.map(({ id, qty, delivery, note }) => ({ id, qty, delivery: delivery || "standard", note: note || "" })) }; // no prices leave the browser
     const local = orderSchema.safeParse(payload);
     if (!local.success) {
-      const errs = fieldErrors(local);
+      // the country checks (postcode, state) show at the same time as the other errors
+      const errs = { ...addressErrors(payload), ...fieldErrors(local) };
       setErrors(errs);
       requestAnimationFrame(() => document.querySelector(`[name="${Object.keys(errs)[0]}"]`)?.focus());
       return;
@@ -69,7 +75,7 @@ export default function CheckoutPage() {
         saveRequest({
           code: res.code, kind: "order", phone: f.phone.replace(/\D/g, ""), name: f.name.trim(), email: f.email.trim(),
           relation: "Order", recipientName: f.recipientName.trim(), occasion: "Shop", age: "", budget: "",
-          street: f.street.trim(), address2: f.address2.trim(), state: f.state.trim(), city: f.city.trim(), country: f.country, recipientPhone: f.recipientPhone.trim(), cardMessage: f.cardMessage.trim(),
+          street: f.street.trim(), address2: f.address2.trim(), state: f.state.trim(), city: f.city.trim(), postcode: f.postcode.trim(), country: f.country, recipientPhone: f.recipientPhone.trim(), cardMessage: f.cardMessage.trim(),
           likes: "", photos: 0, welcomeGift: giftApplied,
           items: lines.map((l) => ({ id: l.id, qty: l.qty, name: l.gift.name, price: l.unit, delivery: deliveryText(l.ship), note: l.note || "" })),
           options: [{ id: "order", title, price: subtotal, store: "Shop", note: `${count} item${count > 1 ? "s" : ""}`, photo: first.photos?.[0] || "" }],
@@ -113,7 +119,7 @@ export default function CheckoutPage() {
                 <strong className="font-semibold">Same-day delivery</strong> is only for the {SAME_DAY_PLACES}. It arrives today by a local courier.
               </p>
             )}
-            <AddressFields value={f} set={set} errors={errors} />
+            <AddressFields value={f} set={set} setMany={setMany} errors={errors} />
             <Field id="recipientPhone" label="Their phone" optional hint="Helps the courier reach them." error={errors.recipientPhone}>
               <input {...fp("recipientPhone", true)} type="tel" inputMode="tel" maxLength={20} value={f.recipientPhone} onChange={(e) => set("recipientPhone", e.target.value)} />
             </Field>
@@ -142,6 +148,7 @@ export default function CheckoutPage() {
                 TeeJay Exchange can message me on WhatsApp to confirm delivery and payment.
               </label>
               {errors.consent && <p className="mt-2 text-sm font-medium text-error">{errors.consent}</p>}
+              <p className="mt-3 pl-8 text-sm text-muted">We only use these details to deliver your gift. <Link href="/privacy" className="font-medium text-brand hover:underline">How we look after them</Link></p>
             </div>
           </section>
         </div>
