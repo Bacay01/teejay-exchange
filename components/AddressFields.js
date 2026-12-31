@@ -88,7 +88,7 @@ export default function AddressFields({ value, set, setMany, errors, countryLabe
 
       <StreetField value={value} set={set} patch={patch} errors={errors} fmt={fmt} />
 
-      <Field id="address2" label="Additional address" optional hint={fmt.address2 + "."} error={errors.address2}>
+      <Field id="address2" label="Additional address" hint={fmt.address2 + ", if there is one."} error={errors.address2}>
         <input {...fp("address2", true)} autoComplete="address-line2" maxLength={120} value={value.address2} onChange={(e) => set("address2", e.target.value)} />
       </Field>
 

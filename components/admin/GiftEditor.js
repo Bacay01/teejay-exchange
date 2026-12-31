@@ -3,7 +3,8 @@
 import { useRef, useState, useTransition } from "react";
 import { ArrowLeft, Check, ImagePlus, Loader2, Plus, Star, X } from "lucide-react";
 import { Field, inputProps, textareaProps } from "../find/Field";
-import { CATEGORIES, DEFAULT_STANDARD_DAYS, FAST_DAYS, MAX_GIFT_PHOTOS, PERSONALISED_DAYS } from "@/lib/catalog";
+import { naira } from "./ui";
+import { CATEGORIES, DEFAULT_STANDARD_DAYS, FAST_DAYS, FAST_FEE, MAX_GIFT_PHOTOS, PERSONALISED_DAYS } from "@/lib/catalog";
 import { OCCASIONS, RECIPIENTS, SECTIONS } from "@/lib/site";
 import { STORE_NAMES } from "@/lib/admin-schemas";
 import { PHOTO_TYPES, MAX_PHOTO_MB } from "@/lib/find-options";
@@ -319,22 +320,19 @@ export default function GiftEditor({ gift, prefill, onDone }) {
           checked={form.personalized}
           onChange={(v) => setForm((f) => ({ ...f, personalized: v, express: v ? false : f.express }))}
         />
-        {!form.personalized && (
-          <Toggle label="Offer fast delivery to the USA" hint={`${FAST_DAYS}, USA only. Customers pay the fast fee on top.`} checked={form.express} onChange={(v) => set("express", v)} />
-        )}
-        {form.express && !form.personalized && (
-          <Field id="expressFee" label="Fast delivery fee (₦)" error={errors.expressFee}>
-            <input {...inputProps("expressFee", errors.expressFee)} inputMode="numeric" value={form.expressFee} onChange={(e) => set("expressFee", e.target.value.replace(/\D/g, ""))} placeholder="7500" />
-          </Field>
-        )}
+        <p className="rounded-2xl bg-brand-50 px-4 py-3 text-sm leading-relaxed text-brand-700">
+          {form.personalized
+            ? "Personalised gifts don't get fast delivery."
+            : `Fast delivery to the USA (${FAST_DAYS}) is offered automatically for +${naira(FAST_FEE)}.`}
+        </p>
         <Toggle
           label="Offer same-day delivery"
-          hint="Only for fresh or edible gifts (flowers, cakes, treats). Delivered today in the USA, Canada, UK and Australia."
+          hint="For fresh flowers and food (cakes, fruit, pizza, chocolate). Delivered today in the USA, Canada, UK and Australia."
           checked={form.sameDay}
           onChange={(v) => set("sameDay", v)}
         />
         {form.sameDay && (
-          <Field id="sameDayFee" label="Same-day fee (₦)" error={errors.sameDayFee}>
+          <Field id="sameDayFee" label="Same-day fee (₦)" optional hint="Leave empty if same-day is free." error={errors.sameDayFee}>
             <input {...inputProps("sameDayFee", errors.sameDayFee)} inputMode="numeric" value={form.sameDayFee} onChange={(e) => set("sameDayFee", e.target.value.replace(/\D/g, ""))} placeholder="15000" />
           </Field>
         )}

@@ -1,0 +1,1406 @@
+[
+ {
+  "id": "g-wa-women-s-gift-combo-3",
+  "name": "Women's Gift Combo 3",
+  "price": 60000,
+  "category": "hampers",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "birthday",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "01-women-s-gift-combo-3.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-women-s-gift-combo-2",
+  "name": "Women's Gift Combo 2",
+  "price": 70000,
+  "category": "hampers",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "birthday",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "02-women-s-gift-combo-2.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-men-s-gift-set",
+  "name": "Men's Gift Set",
+  "price": 80000,
+  "category": "hampers",
+  "section": "him",
+  "occasions": [
+   "valentines",
+   "birthday",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "03-men-s-gift-set.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-women-s-gift-combo-1",
+  "name": "Women's Gift Combo 1",
+  "price": 80000,
+  "category": "hampers",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "birthday",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "04-women-s-gift-combo-1.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-valentine-s-scented-candles",
+  "name": "Valentine's Scented Candles",
+  "price": 50000,
+  "category": "home",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "05-valentine-s-scented-candles.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-valentine-s-pair-of-socks",
+  "name": "Valentine's Pair of Socks",
+  "price": 45000,
+  "category": "fashion",
+  "section": "everyone",
+  "occasions": [
+   "valentines",
+   "just-because"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "06-valentine-s-pair-of-socks.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-special-valentine-day-card-for-him",
+  "name": "Special Valentine Day Card for Him",
+  "price": 30000,
+  "category": "home",
+  "section": "him",
+  "occasions": [
+   "valentines",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Celebrate your love with our special Valentine's Day card for him! This uniquely designed card is filled with heartfelt messages and charming illustrations, making it the perfect way to show your affection.",
+  "photo": "07-special-valentine-day-card-for-him.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-i-love-you-teddy-bear",
+  "name": "\"I Love You\" Teddy Bear",
+  "price": 60000,
+  "category": "kids",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "birthday"
+  ],
+  "recipients": [
+   "for-her",
+   "for-kids"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Express your love with our \"I Love You\" teddy bear! This soft and cuddly bear features a sweet message, making it the perfect gift for Valentine's Day or any special occasion, whether for a partner, friend, or family member.",
+  "photo": "08-i-love-you-teddy-bear.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-love-shaped-gift-box-for-her",
+  "name": "Love Shaped Gift Box for Her",
+  "price": 65000,
+  "category": "hampers",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "anniversary",
+   "birthday"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "A love-shaped gift box for her is such a sweet and thoughtful choice! It's a perfect way to surprise her with a special gift that shows your love and care. The unique shape adds an extra touch of romance to the present.",
+  "photo": "09-love-shaped-gift-box-for-her.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-valentine-mug",
+  "name": "Valentine Mug",
+  "price": 50000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "valentines",
+   "just-because"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Celebrate love this Valentine's Day with our charming Valentine Mug! Designed with romance in mind, this mug features sweet and playful designs, perfect for sipping your favorite beverages.",
+  "photo": "10-valentine-mug.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-ultimate-love-box",
+  "name": "Ultimate Love Box",
+  "price": 80000,
+  "category": "hampers",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "anniversary",
+   "birthday"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "A teddy bear for cuddles, a mug for warm drinks, a heartfelt card and a beautiful glass flower. A perfect way to express love and affection on Valentine's Day.",
+  "photo": "11-ultimate-love-box.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-rose-bear-with-box",
+  "name": "Rose Bear with Box",
+  "price": 80000,
+  "category": "hampers",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "anniversary",
+   "birthday"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Includes a rose bear, necklace, card and artificial flowers. A charming and elegant gift, perfect for expressing love and making someone feel special.",
+  "photo": "12-rose-bear-with-box.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-mini-christmas-tree",
+  "name": "Mini Christmas Tree",
+  "price": 80000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "just-because"
+  ],
+  "recipients": [
+   "for-parents"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "13-mini-christmas-tree.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-christmas-necklace",
+  "name": "Christmas Necklace",
+  "price": 40000,
+  "category": "jewellery-watches",
+  "section": "her",
+  "occasions": [
+   "just-because"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "14-christmas-necklace.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-christmas-lanterns",
+  "name": "Christmas Lanterns",
+  "price": 60000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "just-because"
+  ],
+  "recipients": [
+   "for-parents",
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "15-christmas-lanterns.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-christmas-cozy-slippers",
+  "name": "Christmas Cozy Slippers",
+  "price": 50000,
+  "category": "fashion",
+  "section": "everyone",
+  "occasions": [
+   "just-because"
+  ],
+  "recipients": [
+   "for-her",
+   "for-kids"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "16-christmas-cozy-slippers.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-christmas-fleece-throw-blanket",
+  "name": "Christmas Fleece Throw Blanket",
+  "price": 50000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "just-because"
+  ],
+  "recipients": [
+   "for-parents"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "17-christmas-fleece-throw-blanket.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-christmas-cap",
+  "name": "Christmas Cap",
+  "price": 30000,
+  "category": "fashion",
+  "section": "everyone",
+  "occasions": [
+   "just-because"
+  ],
+  "recipients": [
+   "for-kids",
+   "for-her",
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "18-christmas-cap.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-christmas-essential-oil-diffuser",
+  "name": "Christmas Essential Oil Diffuser",
+  "price": 70000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "just-because"
+  ],
+  "recipients": [
+   "for-her",
+   "for-parents"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "19-christmas-essential-oil-diffuser.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-christmas-tablecloth",
+  "name": "Christmas Tablecloth",
+  "price": 40000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "just-because"
+  ],
+  "recipients": [
+   "for-parents"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "20-christmas-tablecloth.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-luxury-christmas-tree",
+  "name": "Luxury Christmas Tree",
+  "price": 200000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "just-because"
+  ],
+  "recipients": [
+   "for-parents"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "21-luxury-christmas-tree.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-paper-star-lantern",
+  "name": "Paper Star Lantern",
+  "price": 60000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "just-because"
+  ],
+  "recipients": [
+   "for-parents"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "22-paper-star-lantern.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-tabletop-christmas-tree",
+  "name": "Tabletop Christmas Tree",
+  "price": 60000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "just-because"
+  ],
+  "recipients": [
+   "for-parents"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "23-tabletop-christmas-tree.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-christmas-chocolate",
+  "name": "Christmas Chocolate",
+  "price": 50000,
+  "category": "treats",
+  "section": "everyone",
+  "occasions": [
+   "just-because",
+   "thank-you"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him",
+   "for-parents"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "24-christmas-chocolate.jpg",
+  "sameDay": true
+ },
+ {
+  "id": "g-wa-christmas-tree-building-block",
+  "name": "Christmas Tree Building Block",
+  "price": 70000,
+  "category": "kids",
+  "section": "everyone",
+  "occasions": [
+   "just-because",
+   "birthday"
+  ],
+  "recipients": [
+   "for-kids"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "25-christmas-tree-building-block.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-explosion-box-with-cake-and-personalised-photo",
+  "name": "Explosion Box with Cake and Personalised Photo",
+  "price": 200000,
+  "category": "hampers",
+  "section": "everyone",
+  "occasions": [
+   "birthday",
+   "anniversary",
+   "valentines"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him"
+  ],
+  "personalized": true,
+  "visible": true,
+  "description": "",
+  "photo": "26-explosion-box-with-cake-and-personalised-photo.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-preserved-rose-with-necklace-in-a-box",
+  "name": "Preserved Rose with Necklace in a Box",
+  "price": 60000,
+  "category": "jewellery-watches",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "anniversary",
+   "birthday"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "27-preserved-rose-with-necklace-in-a-box.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-sapphire-necklace-preserved-rose",
+  "name": "Sapphire Necklace & Preserved Rose",
+  "price": 60000,
+  "category": "jewellery-watches",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "anniversary",
+   "birthday"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Comes in a wooden gift box. A custom small note can be added.",
+  "photo": "28-sapphire-necklace-preserved-rose.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-jewelry-box-immortal-flower-box",
+  "name": "Jewelry Box & Immortal Flower Box",
+  "price": 50000,
+  "category": "jewellery-watches",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "anniversary",
+   "birthday"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "29-jewelry-box-immortal-flower-box.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-fruit-basket",
+  "name": "Fruit Basket",
+  "price": 65000,
+  "category": "treats",
+  "section": "everyone",
+  "occasions": [
+   "thank-you",
+   "just-because",
+   "birthday"
+  ],
+  "recipients": [
+   "for-parents",
+   "for-her",
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "A basket of fresh fruits, available for same-day delivery to the USA and Canada.",
+  "photo": "30-fruit-basket.jpg",
+  "sameDay": true
+ },
+ {
+  "id": "g-wa-bra",
+  "name": "Bra",
+  "price": 50000,
+  "category": "fashion",
+  "section": "her",
+  "occasions": [
+   "valentines"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": false,
+  "description": "Discover ultimate comfort and support with our premium bras! Designed to fit perfectly and enhance your natural shape, our bras offer a blend of style and functionality, made from high-quality, breathable fabrics.",
+  "photo": "31-bra.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-men-s-boxers",
+  "name": "Men's Boxers",
+  "price": 50000,
+  "category": "fashion",
+  "section": "him",
+  "occasions": [
+   "valentines",
+   "just-because"
+  ],
+  "recipients": [
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Experience ultimate comfort with our men's boxers! Made from premium, breathable fabrics, they offer a perfect fit and all-day comfort. Stylish and durable, designed to keep you feeling fresh.",
+  "photo": "32-men-s-boxers.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-explosive-box-with-flying-butterfly",
+  "name": "Explosive Box with Flying Butterfly",
+  "price": 180000,
+  "category": "hampers",
+  "section": "everyone",
+  "occasions": [
+   "birthday",
+   "anniversary",
+   "valentines"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Surprise your loved one with our enchanting explosion box gift featuring a flying butterfly! This unique and creative gift unfolds to reveal a beautiful array of memories, messages, and heartfelt surprises.",
+  "photo": "33-explosive-box-with-flying-butterfly.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-custom-acrylic-heart-picture-frame",
+  "name": "Custom Acrylic Heart Picture Frame",
+  "price": 60000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "anniversary",
+   "valentines",
+   "wedding"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him"
+  ],
+  "personalized": true,
+  "visible": true,
+  "description": "Capture your cherished moments with our Custom Acrylic Heart Picture Frame! Elegantly designed to showcase your favorite photo, this frame adds a touch of love and personalization to any space.",
+  "photo": "34-custom-acrylic-heart-picture-frame.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-unique-preserved-rose-sapphire-necklace",
+  "name": "Unique Preserved Rose & Sapphire Necklace",
+  "price": 80000,
+  "category": "jewellery-watches",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "anniversary",
+   "birthday"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "The Unique Preserved Rose with Sapphire Necklace is a beautiful gift set. The preserved rose symbolizes eternal love.",
+  "photo": "35-unique-preserved-rose-sapphire-necklace.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-male-necklace",
+  "name": "Male Necklace",
+  "price": 50000,
+  "category": "jewellery-watches",
+  "section": "him",
+  "occasions": [
+   "birthday",
+   "valentines",
+   "just-because"
+  ],
+  "recipients": [
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Elevate your style with our sleek male necklaces.",
+  "photo": "36-male-necklace.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-panties",
+  "name": "Panties",
+  "price": 40000,
+  "category": "fashion",
+  "section": "her",
+  "occasions": [
+   "valentines"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": false,
+  "description": "Experience ultimate comfort and style with our premium female panties! Soft, breathable, and available in various colors and styles, they offer a perfect fit for all-day wear.",
+  "photo": "37-panties.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-luxe-bubble-surprise-gift-box",
+  "name": "Luxe Bubble Surprise Gift Box",
+  "price": 200000,
+  "category": "hampers",
+  "section": "everyone",
+  "occasions": [
+   "valentines",
+   "anniversary",
+   "birthday"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Elevate your gift-giving this Valentine's Day with our Luxe Bubble Surprise Gift Box! This sophisticated and elegant box is filled with delightful surprises, from luxurious treats to personalized keepsakes.",
+  "photo": "38-luxe-bubble-surprise-gift-box.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-face-cap",
+  "name": "Face Cap",
+  "price": 45000,
+  "category": "fashion",
+  "section": "everyone",
+  "occasions": [
+   "just-because",
+   "birthday"
+  ],
+  "recipients": [
+   "for-him",
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Trendy caps that are not only fashionable but also functional for everyday use.",
+  "photo": "39-face-cap.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-beanie",
+  "name": "Beanie",
+  "price": 45000,
+  "category": "fashion",
+  "section": "everyone",
+  "occasions": [
+   "just-because",
+   "birthday"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him",
+   "for-kids"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Stay warm and stylish with our beanies! Perfect for any occasion, they offer top-notch comfort and come in a variety of colors and patterns.",
+  "photo": "40-beanie.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-everlasting-wooden-flower-bouquet",
+  "name": "Everlasting Wooden Flower Bouquet",
+  "price": 100000,
+  "category": "flowers-plants",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "anniversary",
+   "birthday",
+   "just-because"
+  ],
+  "recipients": [
+   "for-her",
+   "for-parents"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Brighten your space with our everlasting wooden flower bouquet! These unique blooms never wilt, making them perfect for decor or gifting.",
+  "photo": "41-everlasting-wooden-flower-bouquet.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-fresh-cut-flowers",
+  "name": "Fresh Cut Flowers",
+  "price": 60000,
+  "category": "flowers-plants",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "anniversary",
+   "birthday",
+   "thank-you",
+   "just-because"
+  ],
+  "recipients": [
+   "for-her",
+   "for-parents"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Capture the essence of love with our exquisite fresh flowers. Same-day delivery and an unforgettable experience for you and your loved ones.",
+  "photo": "42-fresh-cut-flowers.jpg",
+  "sameDay": true
+ },
+ {
+  "id": "g-wa-engagement-ring",
+  "name": "Engagement Ring",
+  "price": 40000,
+  "category": "jewellery-watches",
+  "section": "her",
+  "occasions": [
+   "anniversary",
+   "valentines"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Make her feel loved with our original non-tarnish ring.",
+  "photo": "43-engagement-ring.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-beautiful-necklace",
+  "name": "Beautiful Necklace",
+  "price": 40000,
+  "category": "jewellery-watches",
+  "section": "her",
+  "occasions": [
+   "birthday",
+   "valentines",
+   "just-because"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Our bracelets are the perfect accessory to show your affection to friends and loved ones. We have a range of elegant designs and heartfelt charms.",
+  "photo": "44-beautiful-necklace.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-delicious-pizza",
+  "name": "Delicious Pizza",
+  "price": 25000,
+  "category": "treats",
+  "section": "everyone",
+  "occasions": [
+   "birthday",
+   "just-because"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him",
+   "for-kids"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Craving something delicious? Dive into the mouthwatering world of our pizza. Order now and experience the joy of pizza like never before.",
+  "photo": "45-delicious-pizza.jpg",
+  "sameDay": true
+ },
+ {
+  "id": "g-wa-rose-flowers-with-necklace",
+  "name": "Rose Flowers with Necklace",
+  "price": 50000,
+  "category": "flowers-plants",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "anniversary",
+   "birthday"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Gift your loved one nine beautiful roses with an \"I Love You\" necklace in a lovely jewelry box. Perfect for any occasion.",
+  "photo": "46-rose-flowers-with-necklace.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-men-leather-shoes",
+  "name": "Men's Leather Shoes",
+  "price": 60000,
+  "category": "fashion",
+  "section": "him",
+  "occasions": [
+   "birthday",
+   "graduation",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Step up your look with our men's leather shoes! Crafted for elegance and comfort, they're perfect for both formal and casual occasions.",
+  "photo": "47-men-leather-shoes.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-customized-mug",
+  "name": "Customized Mug",
+  "price": 50000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "birthday",
+   "anniversary",
+   "thank-you"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him",
+   "for-parents"
+  ],
+  "personalized": true,
+  "visible": true,
+  "description": "Looking for a unique gift? Our customized mugs are perfect! Personalize with a name, message, or photo for that special touch.",
+  "photo": "48-customized-mug.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-original-female-necklace",
+  "name": "Original Female Necklace",
+  "price": 40000,
+  "category": "jewellery-watches",
+  "section": "her",
+  "occasions": [
+   "birthday",
+   "valentines",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "A necklace gift never fails to impress! Make a bold gesture with our original non-tarnish necklaces.",
+  "photo": "49-original-female-necklace.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-big-teddy-bear",
+  "name": "Big Teddy Bear",
+  "price": 90000,
+  "category": "kids",
+  "section": "her",
+  "occasions": [
+   "birthday",
+   "valentines",
+   "anniversary",
+   "just-because"
+  ],
+  "recipients": [
+   "for-her",
+   "for-kids"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Our big teddy bear is not just a toy, it's a fluffy companion that brings joy and comfort to any space. Ideal for birthdays, anniversaries, or a just-because gift.",
+  "photo": "50-big-teddy-bear.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-chocolate",
+  "name": "Chocolate",
+  "price": 50000,
+  "category": "treats",
+  "section": "everyone",
+  "occasions": [
+   "valentines",
+   "birthday",
+   "thank-you",
+   "just-because"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him",
+   "for-parents"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Does your loved one have a sweet tooth? Treat yourself or someone special to a piece of our mouth-watering chocolates.",
+  "photo": "51-chocolate.jpg",
+  "sameDay": true
+ },
+ {
+  "id": "g-wa-female-handbag",
+  "name": "Female Handbag",
+  "price": 65000,
+  "category": "bags-wallets",
+  "section": "her",
+  "occasions": [
+   "birthday",
+   "anniversary",
+   "graduation"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Handbags for the modern woman to reflect her elegance and sophistication wherever she goes. We can help you find the perfect match for her style.",
+  "photo": "52-female-handbag.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-love-card-with-photo",
+  "name": "Love Card with Photo",
+  "price": 25000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "valentines",
+   "anniversary",
+   "birthday"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him"
+  ],
+  "personalized": true,
+  "visible": true,
+  "description": "Express your feelings in a heartfelt way with our personalized love card featuring your favorite photo. Customize it with your image of choice.",
+  "photo": "53-love-card-with-photo.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-holy-bible",
+  "name": "Holy Bible",
+  "price": 50000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "birthday",
+   "graduation",
+   "thank-you",
+   "just-because"
+  ],
+  "recipients": [
+   "for-parents",
+   "for-her",
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Perfect for personal reflection, study, or as a meaningful gift, we have the Holy Bible available to help enrich your spiritual journey.",
+  "photo": "54-holy-bible.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-original-perfumes",
+  "name": "Original Perfumes",
+  "price": 60000,
+  "category": "perfume-beauty",
+  "section": "everyone",
+  "occasions": [
+   "birthday",
+   "valentines",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Elevate your daily routine and make every moment memorable with our luxurious perfumes. Let us help your loved ones find their signature scent.",
+  "photo": "55-original-perfumes.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-cake",
+  "name": "Cake",
+  "price": 75000,
+  "category": "treats",
+  "section": "everyone",
+  "occasions": [
+   "birthday",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him",
+   "for-kids",
+   "for-parents"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Indulge in the sweetest of treats with our delectable cakes. Made with love and the finest ingredients, our cakes are the perfect way to celebrate.",
+  "photo": "56-cake.jpg",
+  "sameDay": true
+ },
+ {
+  "id": "g-wa-frame",
+  "name": "Frame",
+  "price": 50000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "anniversary",
+   "wedding",
+   "thank-you"
+  ],
+  "recipients": [
+   "for-parents",
+   "for-her",
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Pictures document the special moments in our lives, and a framed picture tells a more special story. Tell a special story with our framed pictures.",
+  "photo": "57-frame.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-male-wristwatch",
+  "name": "Male Wristwatch",
+  "price": 40000,
+  "category": "jewellery-watches",
+  "section": "him",
+  "occasions": [
+   "birthday",
+   "graduation",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "From classic designs to modern and trendy options, our collection of men's watches has something for everyone.",
+  "photo": "58-male-wristwatch.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-female-wristwatch",
+  "name": "Female Wristwatch",
+  "price": 45000,
+  "category": "jewellery-watches",
+  "section": "her",
+  "occasions": [
+   "birthday",
+   "valentines",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "A timeless love deserves a timeless gift. Our female watches are the perfect way to show your loved ones how much you care.",
+  "photo": "59-female-wristwatch.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-customized-pillow",
+  "name": "Customized Pillow",
+  "price": 50000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "birthday",
+   "anniversary",
+   "valentines"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him",
+   "for-parents"
+  ],
+  "personalized": true,
+  "visible": true,
+  "description": "Our customized pillows will transform any space by adding a unique, personal touch.",
+  "photo": "60-customized-pillow.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-customized-blanket",
+  "name": "Customized Blanket",
+  "price": 60000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "birthday",
+   "anniversary",
+   "valentines"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him",
+   "for-parents"
+  ],
+  "personalized": true,
+  "visible": true,
+  "description": "A customised blanket not only enhances your living space but also keeps your favourite memories close.",
+  "photo": "61-customized-blanket.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-night-wear",
+  "name": "Night Wear",
+  "price": 45000,
+  "category": "fashion",
+  "section": "her",
+  "occasions": [
+   "valentines"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": false,
+  "description": "Female nightwear designed to provide comfort and style.",
+  "photo": "62-night-wear.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-customized-hoodie",
+  "name": "Customized Hoodie",
+  "price": 60000,
+  "category": "fashion",
+  "section": "everyone",
+  "occasions": [
+   "birthday",
+   "graduation"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him"
+  ],
+  "personalized": true,
+  "visible": true,
+  "description": "Our hoodies allow you to showcase your personality with your own design.",
+  "photo": "63-customized-hoodie.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-business-luxury-company-men-s-set",
+  "name": "Business Luxury Men's Set",
+  "price": 50000,
+  "category": "hampers",
+  "section": "him",
+  "occasions": [
+   "birthday",
+   "graduation",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "",
+  "photo": "64-business-luxury-company-men-s-set.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-women-heels-corporate-office-shoes",
+  "name": "Women's Heels & Office Shoes",
+  "price": 60000,
+  "category": "fashion",
+  "section": "her",
+  "occasions": [
+   "birthday",
+   "graduation"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Elevate your office style with our stunning women's heels and office shoes! Designed for comfort and sophistication.",
+  "photo": "65-women-heels-corporate-office-shoes.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-women-sneakers",
+  "name": "Women's Sneakers",
+  "price": 60000,
+  "category": "fashion",
+  "section": "her",
+  "occasions": [
+   "birthday",
+   "just-because"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Step into style with our women's sneakers! Combining comfort and chic design, these sneakers are perfect for any outfit.",
+  "photo": "66-women-sneakers.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-men-sneakers",
+  "name": "Men's Sneakers",
+  "price": 60000,
+  "category": "fashion",
+  "section": "him",
+  "occasions": [
+   "birthday",
+   "just-because"
+  ],
+  "recipients": [
+   "for-him"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Elevate your style with our men's sneakers! Perfect for any occasion.",
+  "photo": "67-men-sneakers.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-women-luxury-gift-set",
+  "name": "Women's Luxury Gift Set",
+  "price": 60000,
+  "category": "jewellery-watches",
+  "section": "her",
+  "occasions": [
+   "birthday",
+   "valentines",
+   "anniversary"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "This jewelry set is versatile enough to be worn with both formal and casual outfits.",
+  "photo": "68-women-luxury-gift-set.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-birthday-cards-normal-3d",
+  "name": "Birthday Cards (Normal & 3D)",
+  "price": 35000,
+  "category": "home",
+  "section": "everyone",
+  "occasions": [
+   "birthday"
+  ],
+  "recipients": [
+   "for-her",
+   "for-him",
+   "for-kids",
+   "for-parents"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Celebrate your special day with our unique birthday cards! Choose from eye-catching 3D designs or classic styles. A short custom message can be written inside the card.",
+  "photo": "69-birthday-cards-normal-3d.jpg",
+  "sameDay": false
+ },
+ {
+  "id": "g-wa-rose-in-glass-light",
+  "name": "Rose in Glass Light",
+  "price": 45000,
+  "category": "flowers-plants",
+  "section": "her",
+  "occasions": [
+   "valentines",
+   "anniversary",
+   "birthday"
+  ],
+  "recipients": [
+   "for-her"
+  ],
+  "personalized": false,
+  "visible": true,
+  "description": "Surprise your loved one with our beautiful glass flower. You don't have to worry about wilting. This one is a love that lasts forever!",
+  "photo": "70-rose-in-glass-light.jpg",
+  "sameDay": false
+ }
+]

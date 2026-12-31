@@ -44,3 +44,6 @@ next-env.d.ts
 
 # local photo uploads (dev only; production uses Cloudinary)
 /.data
+
+# catalogue photos for the one-time import (kept out of git)
+/catalog-import

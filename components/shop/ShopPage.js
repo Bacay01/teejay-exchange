@@ -8,7 +8,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import GiftCard, { GiftCardSkeleton } from "./GiftCard";
 import { CategoryLinks } from "./CategoryBar";
 import { naira } from "../admin/ui";
-import { CATEGORIES, PRICE_MAX, PRICE_STEP, PERSONALISED_DAYS, SAME_DAY_PLACES, SORTS, hasExpress, hasSameDay, labelOf, priceNow } from "@/lib/catalog";
+import { CATEGORIES, FAST_DAYS, FAST_FEE, PRICE_MAX, PRICE_STEP, PERSONALISED_DAYS, SAME_DAY_PLACES, SORTS, hasExpress, hasSameDay, labelOf, priceNow } from "@/lib/catalog";
 import { OCCASIONS, RECIPIENTS, SECTIONS } from "@/lib/site";
 import { useGifts } from "@/lib/gifts-store";
 import { useRequests } from "@/lib/local-requests";
@@ -117,7 +117,7 @@ function Filters({ f, set, setMany, counts }) {
 
       <div className="space-y-1">
         <Check checked={f.sameday === "1"} onChange={(v) => set("sameday", v ? "1" : "")} hint={`Fresh & edible gifts · ${SAME_DAY_PLACES}`}>Same-day delivery</Check>
-        <Check checked={f.express === "1"} onChange={(v) => set("express", v ? "1" : "")} hint="2–5 days, USA only, for a small fee">Fast delivery to the USA</Check>
+        <Check checked={f.express === "1"} onChange={(v) => set("express", v ? "1" : "")} hint={`${FAST_DAYS}, USA only, +${naira(FAST_FEE)}`}>Fast delivery to the USA</Check>
         <Check checked={f.personal === "1"} onChange={(v) => set("personal", v ? "1" : "")} hint={`With their name, photo or message · ${PERSONALISED_DAYS}`}>Personalised gifts</Check>
         <Check checked={f.sale === "1"} onChange={(v) => set("sale", v ? "1" : "")}>On sale only</Check>
       </div>
