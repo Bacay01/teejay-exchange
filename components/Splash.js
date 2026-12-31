@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { TJ_PATHS } from "./brand/TJMark";
+import Wordmark from "./brand/Wordmark";
 
 // Plays once per app launch (set up by the inline script in layout.js).
 // Works without this file too: CSS fades it out on its own.
@@ -64,8 +65,8 @@ export default function Splash() {
           </svg>
         </div>
         <div className="splash-word">
-          <p className="font-display text-xl font-bold tracking-[-0.01em] text-ink xs:text-2xl">
-            TeejayGifts
+          <p className="text-[28px] xs:text-[32px]">
+            <Wordmark />
           </p>
           <p className="mt-1 text-sm font-medium text-muted">Gifts delivered worldwide</p>
         </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import TJMark from "./brand/TJMark";
 import { SECTIONS, SITE, waLink } from "@/lib/site";
+import Wordmark from "./brand/Wordmark";
 
 const COLS = [
   {
@@ -28,7 +29,7 @@ export default function Footer() {
         <div className="col-span-2 lg:col-span-1">
           <Link href="/" className="inline-flex items-center gap-2.5" aria-label="TeejayGifts, home">
             <TJMark className="h-9 w-auto text-brand" />
-            <span className="font-display text-base font-bold tracking-[-0.01em] text-ink">TeejayGifts</span>
+            <Wordmark className="text-[21px]" />
           </Link>
           <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-body">
             We find, buy and deliver gifts to the people you love, anywhere in the world.

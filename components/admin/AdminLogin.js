@@ -8,6 +8,7 @@ import TJMark from "../brand/TJMark";
 import { Field, inputProps } from "../find/Field";
 import { adminCode, adminLogin } from "@/app/allwell-tj/login/actions";
 import PasswordInput from "./PasswordInput";
+import Wordmark from "../brand/Wordmark";
 
 // Sign in: email + password, then the 6-digit code from the authenticator app.
 // The first time, the admin links the app by scanning a QR code.
@@ -69,7 +70,7 @@ export default function AdminLogin() {
         <div className="flex items-center gap-3">
           <TJMark className="h-10 w-auto text-brand" />
           <div>
-            <p className="font-display text-base font-bold text-ink">TeejayGifts</p>
+            <p className="text-xl"><Wordmark /></p>
             <p className="text-xs font-medium text-muted">Admin</p>
           </div>
         </div>

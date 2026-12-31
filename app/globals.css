@@ -19,6 +19,7 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-montserrat), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-script: var(--font-pacifico), "Brush Script MT", cursive;
 
   --breakpoint-xs: 22.5rem; /* 360px: most phones, above the Fold cover screen */
   --breakpoint-3xl: 120rem; /* 1920px: TVs and big monitors */

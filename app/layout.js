@@ -1,4 +1,4 @@
-import { Inter, Montserrat } from "next/font/google";
+import { Inter, Montserrat, Pacifico } from "next/font/google";
 import Splash from "@/components/Splash";
 import RegisterSW from "@/components/pwa/RegisterSW";
 import PullToRefresh from "@/components/pwa/PullToRefresh";
@@ -6,6 +6,8 @@ import SeedCatalog from "@/components/shop/SeedCatalog";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+// handwritten style for the TeejayGifts name
+const pacifico = Pacifico({ subsets: ["latin"], weight: "400", variable: "--font-pacifico", display: "swap" });
 const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["600", "700"],
@@ -38,7 +40,7 @@ const SPLASH_SCRIPT = `try{var d=document.documentElement;d.classList.add("js");
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${montserrat.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${montserrat.variable} ${pacifico.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
       </head>
